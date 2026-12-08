@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototyping services: nonfinite</title>
+<meta name="description" content="Rapid prototyping, 3D modeling and printing, electronics design and custom installer parts. Start a project with nonfinite.">
+<link rel="canonical" href="https://nonfinite.io/services/">
+<meta property="og:title" content="Prototyping services: nonfinite">
+<meta property="og:description" content="Rapid prototyping, 3D modeling and printing, electronics design and custom installer parts. Start a project with nonfinite.">
+<meta property="og:url" content="https://nonfinite.io/services/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/monitor/live.webp">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/baby-monitor/">Baby Monitor</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/" aria-current=page>Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap hero">
+    <div>
+      <div class="label">Services / Prototyping</div>
+      <h1>From a sketch to a part you can install.</h1>
+      <p class="lede">Rapid prototyping, 3D modeling, 3D printing and electronics design. You bring the problem: a bracket that doesn't exist, a board that should, a fixture that saves an hour on every job. You get a working part.</p>
+      <div class="btns"><a class="btn primary" href="#start">Start a project</a></div>
+    </div>
+    <figure style="margin:0" class="product"><div class="plate"><img src="/assets/img/parts/m1g2g.webp" width="900" height="707" alt="CAD render of the M1G-2G adapter plate"></div><figcaption class="cap" style="padding:8px 12px">The M1G-2G started as a one-off for one job.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="label">What you can get</div>
+    <h2>Deliverables, not decks</h2>
+    <div class="grid">
+      <div class="card"><h3>3D model and print</h3><p>A CAD model you own, and printed parts to test. Revisions until it fits.</p></div>
+      <div class="card"><h3>Electronics design</h3><p>Schematic, board layout and a built, tested board. ESP32, relays, sensors, 12 and 24 V systems.</p></div>
+      <div class="card"><h3>Custom mounts and adapters</h3><p>Parts for installers when the catalog doesn't have one. Small runs and crew packs.</p></div>
+      <div class="card"><h3>Firmware and integration</h3><p>Firmware, Home Assistant and Klipper configs, written so you can change them later.</p></div>
+      <div class="card"><h3>Design review</h3><p>A review of your design with a written punch list of what to fix before you build.</p></div>
+      <div class="card"><h3>Small production</h3><p>When a prototype works, short runs printed and assembled to order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="label">How it works</div>
+    <h2>Four steps</h2>
+    <ol class="steps">
+      <li><b>Tell me the problem</b>What it has to do, what it has to fit, and any photos or drawings.</li>
+      <li><b>Quote</b>A fixed price and date for the first prototype, in writing.</li>
+      <li><b>Prototype</b>A part in your hands to test. Changes go into the next revision.</li>
+      <li><b>Hand-off</b>Final files are yours. Order more parts any time.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap split">
+    <div>
+      <div class="label">Start a project</div>
+      <h2>Tell me what you're building</h2>
+      <p class="intro">This opens an email with your answers filled in. Attach photos or drawings before you send it. You'll get a reply within two business days.</p>
+    </div>
+    <div>
+      <form data-mailto="New project request">
+        <div class="field"><label for="p-name">Name</label><input id="p-name" name="Name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="p-company">Company (optional)</label><input id="p-company" name="Company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="p-type">Kind of project</label><select id="p-type" name="Kind"><option>Custom mount or adapter</option><option>3D model and print</option><option>Electronics design</option><option>Firmware or integration</option><option>Design review</option><option>Something else</option></select></div>
+        <div class="field"><label for="p-desc">What it has to do</label><textarea id="p-desc" name="Details" rows="5" required placeholder="What it fits, how many, when you need it"></textarea></div>
+        <button class="btn primary" type="submit">Write the email</button>
+      </form>
+      <div class="note" role="status"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO, Marietta, GA.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/baby-monitor/">Baby Monitor</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/shop/#printer">Printer upgrades</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span><span>Checkout is handled by Square.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

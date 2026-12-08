@@ -1,0 +1,54 @@
+/* nonfinite.io site config. Edit this block, commit, and the site updates.
+   PAY: one Square payment link per product, keyed by the data-pay value on its button.
+   Leave a link empty ("") and that button becomes "Order by email" instead. */
+const SITE = {
+  email: "ryan@smartwareio.com",
+  pay: {
+    "m1g2g": "",
+    "m675-a": "",
+    "m675-b": "",
+    "kt-lk-14": "",
+    "db9f": "",
+    "telecor": ""
+  }
+};
+
+(() => {
+  const mail = (subject, body = "") =>
+    `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? "&body=" + encodeURIComponent(body) : ""}`;
+
+  // Buy buttons: Square payment link if set, otherwise an order email.
+  document.querySelectorAll("[data-pay]").forEach(a => {
+    const link = SITE.pay[a.dataset.pay];
+    if (link) {
+      a.href = link;
+      a.rel = "noopener";
+    } else {
+      a.href = mail(`Order: ${a.dataset.name || a.dataset.pay}`, "Quantity:\nShip to:\n");
+      a.textContent = "Order by email";
+      a.classList.remove("primary");
+    }
+  });
+
+  // Plain email links.
+  document.querySelectorAll("[data-email]").forEach(a => {
+    a.href = mail(a.dataset.email || "Hello from nonfinite.io");
+    if (!a.textContent.trim()) a.textContent = SITE.email;
+  });
+
+  // Forms that turn into an email (waitlist, start a project). No server, no tracking.
+  document.querySelectorAll("form[data-mailto]").forEach(f => {
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const data = new FormData(f);
+      const lines = [];
+      for (const [k, v] of data) if (String(v).trim()) lines.push(`${k}: ${v}`);
+      location.href = mail(f.dataset.mailto, lines.join("\n"));
+      const note = f.parentElement.querySelector(".note");
+      if (note) note.textContent = "Your email app should open with the message ready to send.";
+    });
+  });
+
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
