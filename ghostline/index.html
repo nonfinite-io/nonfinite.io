@@ -42,16 +42,10 @@
       <p class="lede">Ghostline is a compact inline box that sits on any RS-232 (DB9) serial link and records the traffic in both directions to a Windows PC, without disturbing the link. Both directions are timestamped to the microsecond from one clock.</p>
       <div class="btns"><a class="btn primary" data-email="Ghostline order" href="/contact/">Email to order</a><a class="btn" href="#app">See the app</a></div>
     </div>
-    <div class="term" aria-label="Example Ghostline capture, illustrative">
-      <div class="label" style="margin-bottom:12px">Capture / 9600 8N1</div>
-      <div><b>12:04:31.218406</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 03 00 00 00 0A C5 CD</div>
-      <div><span style="color:var(--signal-text)">12:04:31.241977</span> DEVICE 01 03 14 00 64 00 C8 ...</div>
-      <div style="color:var(--muted)">12:04:32.500000 MARK &nbsp;&nbsp;pressed reset</div>
-      <div><b>12:04:33.902115</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 06 00 01 00 03 98 0B</div>
-      <div style="color:var(--warn)">! bad CRC-16/MODBUS, expected 0x0B98</div>
-      <div>&gt; capturing<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></div>
-      <div class="cap" style="margin-top:12px">Illustration of a capture. Not real device data.</div>
-    </div>
+    <figure style="margin:0">
+      <img src="/assets/img/ghostline/hero.webp" width="1516" height="1128" alt="Ghostline app capturing a Modbus link at 19200 8E1, with PC and DEVICE traffic in two colors, a marker reading Opened damper 2, and the CRC calculator open showing CRC-16/MODBUS matches">
+      <figcaption class="cap">Ghostline app, build 36, capturing a Modbus link.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -68,7 +62,20 @@
   </div>
 </section>
 
-<section class="band alt">
+<section class="band alt" id="screens">
+  <div class="wrap">
+    <div class="label">The app</div>
+    <h2>What you see on the PC</h2>
+    <div class="shots">
+      <figure class="shot"><img src="/assets/img/ghostline/capture.webp" width="1282" height="844" loading="lazy" alt="Live Modbus capture with PC and DEVICE lines in two colors, a marker, and a frame flagged CRC BAD, should be 1A B9"><figcaption><b>Live capture.</b> PC and DEVICE in two colors, hex and ASCII side by side, and a bad frame flagged with the CRC it should have had.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/ghostline/search.webp" width="1282" height="844" loading="lazy" alt="Hex search for 02 04 04 highlighting 14 matching lines in the capture"><figcaption><b>Hex search.</b> Find a byte pattern and step through every match, 14 here.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/ghostline/ascii.webp" width="1282" height="844" loading="lazy" alt="ASCII view of a scale talking at 9600 baud, with control characters shown as CR and LF and a marker reading Placed reference weight"><figcaption><b>ASCII view.</b> A scale's text protocol, with control characters spelled out and a marker for the reference weight.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/ghostline/crc.webp" width="702" height="504" loading="lazy" alt="CRC calculator listing 13 checksum algorithms for 17 selected bytes, with CRC-16/MODBUS highlighted as the match"><figcaption><b>CRC calculator.</b> Paste or select bytes and see which of 13 checksums the frame ends with.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap split">
     <div>
       <div class="label">The hardware</div>
@@ -87,7 +94,7 @@
   </div>
 </section>
 
-<section class="band" id="app">
+<section class="band alt" id="app">
   <div class="wrap">
     <div class="label">The Windows app</div>
     <h2>Built for reading traffic</h2>
@@ -106,11 +113,12 @@
   </div>
 </section>
 
-<section class="band alt">
+<section class="band dots">
   <div class="wrap split">
     <div>
       <div class="label">Ordering</div>
       <h2>Get a Ghostline</h2>
+      <img src="/assets/img/ghostline/about.webp" width="367" height="470" loading="lazy" style="margin-top:24px;max-width:280px;border-radius:8px" alt="Ghostline About box: passive RS-232 sniffer, app and firmware build 36, made by nonfinite">
     </div>
     <div>
       <p class="intro">Ghostline is ordered by email for now. Tell me how many and where they ship, and I'll reply with price and lead time.</p>
