@@ -101,6 +101,40 @@
   </div>
 </section>
 
+<section class="band alt" id="pricing">
+  <div class="wrap">
+    <div class="label ion">Launch pricing / Coming soon</div>
+    <h2>Pick your setup</h2>
+    <p class="intro">Prices at launch. Nothing is for sale yet, so join the waitlist and you'll get one email when ordering opens.</p>
+    <div class="grid plans">
+      <div class="card plan"><span class="sku">Bring your own camera</span><h3>Display only</h3><p>The display with the app preloaded. Works with popular Wi-Fi cameras you already own.</p><div class="price big">$229</div></div>
+      <div class="card plan pick"><span class="sku">Recommended</span><h3>Kit</h3><p>The display and one Wi-Fi camera, ready to set up in the nursery.</p><div class="price big">$349</div></div>
+      <div class="card plan"><span class="sku">Saves $19</span><h3>Kit and 1 sensor pod</h3><p>The display, one camera and one full sensor pod with microphone and air sensor.</p><div class="price big">$399</div></div>
+    </div>
+
+    <div class="split" style="margin-top:48px">
+      <div>
+        <div class="label">Add-ons</div>
+        <h3 style="margin-top:8px">Build a sensor pod</h3>
+        <p class="intro" style="font-size:16px;line-height:24px">Each pod mounts on the wall and connects to the display over Wi-Fi or Bluetooth. Start with the base pod and add the sensors you want.</p>
+        <div class="card" style="margin-top:24px;flex-direction:row;justify-content:space-between;align-items:center;gap:16px">
+          <div><h3 style="margin:0">Extra camera</h3><p style="margin:4px 0 0">Another Wi-Fi camera for one more room.</p></div>
+          <div class="price">$109</div>
+        </div>
+      </div>
+      <form class="card pod" id="pod" aria-labelledby="pod-title">
+        <h3 id="pod-title">Sensor pod</h3>
+        <label class="opt-row"><input type="checkbox" checked disabled data-price="25"><span><b>Base pod</b>Wall mount, Wi-Fi and Bluetooth, set up by QR code.</span><span class="price">$25</span></label>
+        <label class="opt-row"><input type="checkbox" name="mic" checked data-price="9"><span><b>Microphone</b>Audio and cry detection.</span><span class="price">+$9</span></label>
+        <label class="opt-row"><input type="checkbox" name="air" checked data-price="35"><span><b>Air sensor</b>Temperature, humidity and air quality.</span><span class="price">+$35</span></label>
+        <div class="pod-total"><span class="label">Your pod</span><output class="price big" id="pod-total" aria-live="polite">$69</output></div>
+        <p class="small" style="margin:0">Launch pricing. A full pod with both sensors is $69.</p>
+      </form>
+    </div>
+    <div class="btns" style="margin-top:32px"><a class="btn primary" href="#waitlist">Join the waitlist</a></div>
+  </div>
+</section>
+
 <section class="band" id="kit">
   <div class="wrap">
     <div class="label">In the kit</div>
@@ -115,7 +149,7 @@
         <tr><td>Updates and support</td><td>Signed automatic updates from nonfinite, pod firmware through the app, and a one-tap Send diagnostics button.</td><td class="opt">Included</td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-top:16px">Each kit is licensed and activated to its own display device. Price and specs are announced at launch.</p>
+    <p class="small" style="margin-top:16px">Each kit is licensed and activated to its own display device. Specs are announced at launch.</p>
   </div>
 </section>
 

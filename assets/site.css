@@ -129,3 +129,18 @@ footer.site .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top
 @media (max-width:900px){.hero,.feature,.split{grid-template-columns:minmax(0,1fr)}.grid,.products{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer.site .wrap{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.grid,.grid.two,.products,.shots,.steps{grid-template-columns:minmax(0,1fr)}nav.main{margin-left:0;width:100%}td:first-child{width:auto}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}}
+
+/* Baby Monitor pricing */
+.price.big{font-size:32px;line-height:1;margin-top:auto;padding-top:16px}
+.plan .sku{margin-bottom:8px}
+.plan.pick{border-color:var(--signal)}
+.plan.pick .sku{color:var(--signal-text)}
+.pod{gap:4px}
+.opt-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.opt-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--signal)}
+.opt-row input:disabled{cursor:default}
+.opt-row b{display:block;color:var(--ink);font-weight:600}
+.opt-row span{color:var(--muted);font-size:15px;line-height:22px}
+.opt-row .price{font-size:16px;color:var(--ink)}
+.pod-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px}
+.pod-total .price.big{padding-top:0;margin-top:0}

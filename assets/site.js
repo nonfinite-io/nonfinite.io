@@ -49,6 +49,20 @@ const SITE = {
     });
   });
 
+  // Sensor pod configurator: base price plus each ticked option.
+  const pod = document.getElementById("pod");
+  if (pod) {
+    const total = document.getElementById("pod-total");
+    const update = () => {
+      let sum = 0;
+      pod.querySelectorAll("input[data-price]").forEach(i => { if (i.checked) sum += Number(i.dataset.price); });
+      total.textContent = "$" + sum;
+    };
+    pod.addEventListener("change", update);
+    pod.addEventListener("submit", e => e.preventDefault());
+    update();
+  }
+
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
