@@ -39,16 +39,33 @@
     <div>
       <div class="label">Hardware / Software / Services</div>
       <h1>Build past the limit.<span class="cursor" aria-hidden="true"></span></h1>
-      <p class="lede">nonfinite makes practical technology that is built to be extended: a private baby monitor, installer parts that fix real job-site problems, and prototypes built to order.</p>
+      <p class="lede">nonfinite makes practical technology that is built to be extended: a private baby monitor, the Ghostline serial sniffer, installer parts that fix real job-site problems, and prototypes built to order.</p>
       <div class="btns">
         <a class="btn primary" href="/baby-monitor/">See the Baby Monitor</a>
         <a class="btn" href="/shop/">Shop hardware</a>
       </div>
     </div>
-    <figure style="margin:0">
-      <img src="/assets/img/monitor/live.webp" width="1400" height="944" alt="The nonfinite Baby Monitor display showing a live view of the nursery with an Asleep badge, recent events, and room temperature, humidity and air readings">
-      <figcaption class="cap">nonfinite Baby Monitor, app render with demo data.</figcaption>
-    </figure>
+    <div class="carousel" aria-roledescription="carousel" aria-label="Featured products">
+      <div class="track" tabindex="0">
+        <a class="slide" href="/baby-monitor/" role="group" aria-roledescription="slide" aria-label="1 of 3: nonfinite Baby Monitor">
+          <div class="slide-visual"><img src="/assets/img/monitor/live.webp" width="1400" height="944" alt="The Baby Monitor display showing a live nursery view with an Asleep badge and room readings"></div>
+          <div class="slide-body"><span class="label">Coming soon / Hardware</span><h3>nonfinite Baby Monitor</h3><p>A private display with a camera for every room. Sleep and cry detection on the device, no cloud video.</p><span class="arrow">&gt; See the Baby Monitor</span></div>
+        </a>
+        <a class="slide" href="/ghostline/" role="group" aria-roledescription="slide" aria-label="2 of 3: Ghostline">
+          <div class="slide-visual"><div class="term slide-term" aria-label="Example Ghostline capture, illustrative"><div class="label" style="margin-bottom:12px">Capture / 9600 8N1</div><div><b>12:04:31.218406</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 03 00 00 00 0A C5 CD</div><div><span style="color:var(--signal-text)">12:04:31.241977</span> DEVICE 01 03 14 00 64 00 C8</div><div style="color:var(--muted)">12:04:32.500000 MARK &nbsp;&nbsp;pressed reset</div><div><b>12:04:33.902115</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 06 00 01 00 03 98 0B</div><div style="color:var(--warn)">! bad CRC-16/MODBUS, expected 0x0B98</div></div></div>
+          <div class="slide-body"><span class="label">Tools / RS-232</span><h3>Ghostline</h3><p>A passive RS-232 sniffer that records both directions to a Windows PC, timestamped to the microsecond.</p><span class="arrow">&gt; See Ghostline</span></div>
+        </a>
+        <a class="slide" href="/shop/#installer" role="group" aria-roledescription="slide" aria-label="3 of 3: Installer parts">
+          <div class="slide-visual"><div class="plate slide-plate"><img src="/assets/img/parts/m1g2g.webp" width="900" height="707" alt="M1G-2G single to double gang adapter plate"></div></div>
+          <div class="slide-body"><span class="label">For installers</span><h3>Installer parts</h3><p>Adapters, mounts and boards made to order for the jobs the catalog forgot.</p><span class="arrow">&gt; Shop installer parts</span></div>
+        </a>
+      </div>
+      <div class="controls">
+        <button class="nav-btn prev" type="button" aria-label="Previous product">&larr;</button>
+        <div class="dots" role="tablist"></div>
+        <button class="nav-btn next" type="button" aria-label="Next product">&rarr;</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -75,22 +92,6 @@
         <a class="btn primary" href="/baby-monitor/#waitlist">Join the waitlist</a>
         <a class="btn" href="/baby-monitor/#pricing">See launch pricing</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="band dots">
-  <div class="wrap feature">
-    <div>
-      <div class="label">Hardware / Tools</div>
-      <h2>Ghostline</h2>
-      <p class="intro">A passive RS-232 sniffer. It sits inline on any DB9 link and records both directions to a Windows PC, timestamped to the microsecond, with automatic checksum detection.</p>
-      <div class="btns" style="margin-top:24px"><a class="btn primary" href="/ghostline/">See Ghostline</a><a class="btn" data-email="Ghostline order" href="/contact/">Email to order</a></div>
-    </div>
-    <div class="term" aria-label="Example Ghostline capture, illustrative">
-      <div><b>12:04:31.218406</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 03 00 00 00 0A C5 CD</div>
-      <div><span style="color:var(--signal-text)">12:04:31.241977</span> DEVICE 01 03 14 00 64 00 C8 ...</div>
-      <div style="color:var(--warn)">! bad CRC-16/MODBUS, expected 0x0B98</div>
     </div>
   </div>
 </section>

@@ -63,6 +63,35 @@ const SITE = {
     update();
   }
 
+  // Featured product cards: arrows, dots and swipe (native scroll-snap).
+  document.querySelectorAll(".carousel").forEach(c => {
+    const track = c.querySelector(".track");
+    const slides = [...track.children];
+    const dots = c.querySelector(".dots");
+    const prev = c.querySelector(".prev"), next = c.querySelector(".next");
+    const go = i => track.scrollTo({ left: slides[Math.max(0, Math.min(i, slides.length - 1))].offsetLeft - slides[0].offsetLeft });
+    const current = () => Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1));
+    slides.forEach((s, i) => {
+      const d = document.createElement("button");
+      d.type = "button"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", s.querySelector("h3").textContent);
+      d.addEventListener("click", () => go(i));
+      dots.appendChild(d);
+    });
+    const sync = () => {
+      const i = current();
+      [...dots.children].forEach((d, j) => d.setAttribute("aria-selected", String(i === j)));
+      prev.disabled = i <= 0; next.disabled = i >= slides.length - 1;
+    };
+    prev.addEventListener("click", () => go(current() - 1));
+    next.addEventListener("click", () => go(current() + 1));
+    track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+    });
+    sync();
+  });
+
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
