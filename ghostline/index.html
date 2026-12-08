@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostline: passive RS-232 sniffer by nonfinite</title>
+<meta name="description" content="Ghostline is an inline, listen-only RS-232 (DB9) sniffer that records both directions to a Windows PC with microsecond timestamps, checksum detection and CSV export.">
+<link rel="canonical" href="https://nonfinite.io/ghostline/">
+<meta property="og:title" content="Ghostline: passive RS-232 sniffer by nonfinite">
+<meta property="og:description" content="Ghostline is an inline, listen-only RS-232 (DB9) sniffer that records both directions to a Windows PC with microsecond timestamps, checksum detection and CSV export.">
+<meta property="og:url" content="https://nonfinite.io/ghostline/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/monitor/live.webp">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/baby-monitor/">Baby Monitor</a>
+      <a href="/ghostline/" aria-current=page>Ghostline</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap hero">
+    <div>
+      <div class="label">Hardware / Tools / RS-232</div>
+      <h1>See who said what on the wire.</h1>
+      <p class="lede">Ghostline is a compact inline box that sits on any RS-232 (DB9) serial link and records the traffic in both directions to a Windows PC, without disturbing the link. Both directions are timestamped to the microsecond from one clock.</p>
+      <div class="btns"><a class="btn primary" data-email="Ghostline order" href="/contact/">Email to order</a><a class="btn" href="#app">See the app</a></div>
+    </div>
+    <div class="term" aria-label="Example Ghostline capture, illustrative">
+      <div class="label" style="margin-bottom:12px">Capture / 9600 8N1</div>
+      <div><b>12:04:31.218406</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 03 00 00 00 0A C5 CD</div>
+      <div><span style="color:var(--signal-text)">12:04:31.241977</span> DEVICE 01 03 14 00 64 00 C8 ...</div>
+      <div style="color:var(--muted)">12:04:32.500000 MARK &nbsp;&nbsp;pressed reset</div>
+      <div><b>12:04:33.902115</b> PC &nbsp;&nbsp;&nbsp;&nbsp;01 06 00 01 00 03 98 0B</div>
+      <div style="color:var(--warn)">! bad CRC-16/MODBUS, expected 0x0B98</div>
+      <div>&gt; capturing<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></div>
+      <div class="cap" style="margin-top:12px">Illustration of a capture. Not real device data.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="label">Who it's for</div>
+    <h2>For when the device won't talk</h2>
+    <p class="intro">Technicians, integrators and embedded engineers who need to see what's really going over the wire.</p>
+    <div class="grid">
+      <div class="card"><h3>Debug a silent link</h3><p>Find out why a device won't talk to its controller by watching both sides at once.</p></div>
+      <div class="card"><h3>Work out a protocol</h3><p>Reverse an undocumented protocol with timing, hex and ASCII side by side.</p></div>
+      <div class="card"><h3>Prove the fault</h3><p>Capture timestamped evidence and a CSV for the vendor ticket.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <div class="label">The hardware</div>
+      <h2>Inline, listen-only</h2>
+      <p class="intro">Plug it in between the PC and the device. Both sides keep talking as if it weren't there.</p>
+    </div>
+    <table class="stack" style="margin-top:0">
+      <tbody>
+        <tr><td>Connectors</td><td>Male DB9 on one end, female DB9 on the other.</td></tr>
+        <tr><td>Line</td><td>Listen-only. It never drives or interferes with the line.</td></tr>
+        <tr><td>To the PC</td><td>USB-C.</td></tr>
+        <tr><td>Status LED</td><td>Power, connection and live traffic.</td></tr>
+        <tr><td>Timing</td><td>Both directions timestamped to the microsecond from a single clock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="app">
+  <div class="wrap">
+    <div class="label">The Windows app</div>
+    <h2>Built for reading traffic</h2>
+    <p class="intro">A clean dark interface with a monospaced view of the data. One .exe, nothing to install.</p>
+    <div class="grid">
+      <div class="card"><h3>Live capture</h3><p>PC and DEVICE traffic in two colors. Baud rate, data bits, parity and stop bits: 8N1, 7E1, 8E1 and others.</p></div>
+      <div class="card"><h3>One-click Swap</h3><p>Swap PC and DEVICE for null-modem cables or reversed links, with no rewiring.</p></div>
+      <div class="card"><h3>Hex, ASCII or both</h3><p>Side by side, with control characters spelled out.</p></div>
+      <div class="card"><h3>Search, filter, mark</h3><p>Live search by text or hex bytes, filters, a pause that keeps capturing in the background, and timestamped markers on F2 for events like "pressed reset".</p></div>
+      <div class="card"><h3>Checksum detection</h3><p>Finds which CRC or checksum the protocol uses and flags bad frames with the value they should have had. Modbus, XMODEM, CCITT, CRC-8/32, sums, LRC and XOR.</p></div>
+      <div class="card"><h3>CRC calculator</h3><p>A built-in calculator to identify an unknown device's checksum.</p></div>
+      <div class="card"><h3>Save and export</h3><p>Log to file, reopen saved captures, and export CSV that opens straight in Excel.</p></div>
+      <div class="card"><h3>Firmware updates</h3><p>One click, from inside the app.</p></div>
+      <div class="card"><h3>Requirements</h3><p>A Windows PC with a USB port. Handshake lines (RTS/CTS, DTR/DSR) pass through but aren't logged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <div class="label">Ordering</div>
+      <h2>Get a Ghostline</h2>
+    </div>
+    <div>
+      <p class="intro">Ghostline is ordered by email for now. Tell me how many and where they ship, and I'll reply with price and lead time.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" data-email="Ghostline order" href="/contact/">Email to order</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO, Marietta, GA.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/baby-monitor/">Baby Monitor</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/shop/#printer">Printer upgrades</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span><span>Checkout is handled by Square.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

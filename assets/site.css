@@ -158,3 +158,5 @@ header.site{background:var(--surface)}
   nav.main::-webkit-scrollbar{display:none}
   nav.main a{white-space:nowrap;padding:8px 0 10px;font-size:15px}
 }
+nav.main a{flex:none}
+.term div{white-space:nowrap}
