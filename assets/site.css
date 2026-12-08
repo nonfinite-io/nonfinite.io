@@ -207,9 +207,11 @@ body.nk{--surface:#0b0d13;--raised:#141824;--sunken:#07090d;--line:#262b38;--lin
 
 body.nk .cursor{background:var(--signal)}
 .nk-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.nk-mark{width:52px;height:52px;border-radius:12px;background:var(--raised);border:1px dashed var(--line-strong);display:grid;place-items:center}
-.nk-mark svg{width:34px;height:34px;fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round}
-.nk-mark svg circle{fill:var(--signal);stroke:none}
-.nk-brand b{display:block;font:600 28px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.nk-mark{width:64px;height:64px;flex:none}
+.nk-brand b{display:block;font:400 34px/1 var(--display,var(--sans));letter-spacing:-.01em;color:var(--ink)}
+body.nk{--display:Fraunces,Georgia,serif}
+body.nk h1,body.nk h2{font-family:var(--display);font-weight:400;letter-spacing:-.015em}
+.nk-phone{margin:0 auto 24px;max-width:240px}
+.nk-phone .cap{text-align:center}
 .nk-brand small{display:block;margin-top:6px;font:500 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
