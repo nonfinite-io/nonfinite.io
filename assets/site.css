@@ -184,3 +184,17 @@ nav.main a{flex:none}
 .dots{display:flex;gap:8px}
 .dots button{width:10px;height:10px;padding:0;border-radius:2px;border:1px solid var(--line-strong);background:transparent;cursor:pointer}
 .dots button[aria-selected=true]{background:var(--signal);border-color:var(--signal)}
+
+/* home top: short intro + featured cards as one section */
+.home-top{padding-top:clamp(32px,5vw,56px)}
+.intro-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;margin-bottom:32px}
+.intro-row h1{font-size:clamp(40px,6vw,64px);margin:0}
+.intro-row .lede{margin:0;max-width:36ch}
+@media (min-width:901px){
+  .home-top .slide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .home-top .slide-visual{border-bottom:0;border-right:1px solid var(--line);aspect-ratio:auto;min-height:380px}
+  .home-top .slide-body{justify-content:center;padding:40px}
+  .home-top .slide-body h3{font-size:32px;line-height:38px;letter-spacing:-.02em}
+}
+@media (min-width:901px){.home-top .slide-visual>img{object-fit:contain;padding:16px}}
+.controls .nav-btn{border:1px solid var(--line-strong)!important;display:grid;place-items:center}
