@@ -67,7 +67,7 @@ const SITE = {
   document.querySelectorAll(".carousel").forEach(c => {
     const track = c.querySelector(".track");
     const slides = [...track.children];
-    const dots = c.querySelector(".dots");
+    const dots = c.querySelector(".pager");
     const prev = c.querySelector(".prev"), next = c.querySelector(".next");
     const go = i => track.scrollTo({ left: slides[Math.max(0, Math.min(i, slides.length - 1))].offsetLeft - slides[0].offsetLeft });
     const current = () => Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1));

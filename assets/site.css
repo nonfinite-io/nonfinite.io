@@ -181,9 +181,9 @@ nav.main a{flex:none}
 .nav-btn{width:44px;height:44px;border-radius:4px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:600 18px/1 var(--sans);cursor:pointer}
 .nav-btn:hover{border-color:var(--ink)}
 .nav-btn:disabled{opacity:.35;cursor:default}
-.dots{display:flex;gap:8px}
-.dots button{width:10px;height:10px;padding:0;border-radius:2px;border:1px solid var(--line-strong);background:transparent;cursor:pointer}
-.dots button[aria-selected=true]{background:var(--signal);border-color:var(--signal)}
+.pager{display:flex;gap:8px}
+.pager button{width:10px;height:10px;padding:0;border-radius:2px;border:1px solid var(--line-strong);background:transparent;cursor:pointer}
+.pager button[aria-selected=true]{background:var(--signal);border-color:var(--signal)}
 
 /* home top: short intro + featured cards as one section */
 .home-top{padding-top:clamp(32px,5vw,56px)}
@@ -198,3 +198,18 @@ nav.main a{flex:none}
 }
 @media (min-width:901px){.home-top .slide-visual>img{object-fit:contain;padding:16px}}
 .controls .nav-btn{border:1px solid var(--line-strong)!important;display:grid;place-items:center}
+
+/* Nightkeep: warm amber on a deep night palette. Lime belongs only to the nonfinite mark. */
+.logo i,.nf-cursor{background:#d4f53c!important}
+.nf-cursor{display:inline-block;width:6px;height:11px;border-radius:1px;margin-left:3px;vertical-align:-1px}
+body.nk{--surface:#0b0d13;--raised:#141824;--sunken:#07090d;--line:#262b38;--line-strong:#6c7385;
+--signal:#f2b872;--on-signal:#1a1208;--signal-text:#f2b872;--ion:#9fc0e6;--ion-text:#a9c8ea;--plate:#f6efe6}
+
+body.nk .cursor{background:var(--signal)}
+.nk-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.nk-mark{width:52px;height:52px;border-radius:12px;background:var(--raised);border:1px dashed var(--line-strong);display:grid;place-items:center}
+.nk-mark svg{width:34px;height:34px;fill:none;stroke:var(--signal);stroke-width:2;stroke-linecap:round}
+.nk-mark svg circle{fill:var(--signal);stroke:none}
+.nk-brand b{display:block;font:600 28px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.nk-brand small{display:block;margin-top:6px;font:500 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+

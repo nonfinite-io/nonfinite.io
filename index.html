@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nonfinite: hardware, software and services</title>
-<meta name="description" content="nonfinite builds practical technology made to be extended: the nonfinite Baby Monitor, installer parts and rapid prototyping. Formerly SmartwareIO.">
+<meta name="description" content="nonfinite builds practical technology made to be extended: Nightkeep, a private baby monitor, the Ghostline serial sniffer, installer parts and rapid prototyping. Formerly SmartwareIO.">
 <link rel="canonical" href="https://nonfinite.io/">
 <meta property="og:title" content="nonfinite: hardware, software and services">
-<meta property="og:description" content="nonfinite builds practical technology made to be extended: the nonfinite Baby Monitor, installer parts and rapid prototyping. Formerly SmartwareIO.">
+<meta property="og:description" content="nonfinite builds practical technology made to be extended: Nightkeep, a private baby monitor, the Ghostline serial sniffer, installer parts and rapid prototyping. Formerly SmartwareIO.">
 <meta property="og:url" content="https://nonfinite.io/">
 <meta property="og:image" content="https://nonfinite.io/assets/img/monitor/live.webp">
 <meta name="theme-color" content="#0c0f12">
@@ -24,7 +24,7 @@
     <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
     <nav class="main" aria-label="Main">
       <a href="/" aria-current=page>Home</a>
-      <a href="/baby-monitor/">Baby Monitor</a>
+      <a href="/nightkeep/">Nightkeep</a>
       <a href="/ghostline/">Ghostline</a>
       <a href="/shop/">Hardware</a>
       <a href="/services/">Services</a>
@@ -43,9 +43,9 @@
     <div class="label" style="margin-bottom:12px">Featured</div>
     <div class="carousel" aria-roledescription="carousel" aria-label="Featured products">
       <div class="track" tabindex="0">
-        <a class="slide" href="/baby-monitor/" role="group" aria-roledescription="slide" aria-label="1 of 3: nonfinite Baby Monitor">
-          <div class="slide-visual"><img src="/assets/img/monitor/live.webp" width="1400" height="944" alt="The Baby Monitor display showing a live nursery view with an Asleep badge and room readings"></div>
-          <div class="slide-body"><span class="label">Coming soon / Hardware</span><h3>nonfinite Baby Monitor</h3><p>A private display with a camera for every room. Sleep and cry detection on the device, no cloud video.</p><span class="arrow">&gt; See the Baby Monitor</span></div>
+        <a class="slide" href="/nightkeep/" role="group" aria-roledescription="slide" aria-label="1 of 3: Nightkeep">
+          <div class="slide-visual"><img src="/assets/img/monitor/live.webp" width="1400" height="944" alt="The Nightkeep display showing a live nursery view with an Asleep badge and room readings"></div>
+          <div class="slide-body"><span class="label">Coming soon / A baby monitor by nonfinite</span><h3>Nightkeep</h3><p>Keeps watch overnight so you can rest. Cry and person detection, sleep tracking and room alerts on the device, with no cloud.</p><span class="arrow">&gt; See Nightkeep</span></div>
         </a>
         <a class="slide" href="/ghostline/" role="group" aria-roledescription="slide" aria-label="2 of 3: Ghostline">
           <div class="slide-visual"><img src="/assets/img/ghostline/capture.webp" width="1282" height="844" alt="Ghostline app capturing a Modbus link with PC and DEVICE traffic in two colors"></div>
@@ -58,7 +58,7 @@
       </div>
       <div class="controls">
         <button class="nav-btn prev" type="button" aria-label="Previous product">&larr;</button>
-        <div class="dots" role="tablist"></div>
+        <div class="pager" role="tablist"></div>
         <button class="nav-btn next" type="button" aria-label="Next product">&rarr;</button>
       </div>
     </div>
@@ -70,7 +70,7 @@
     <div class="label">Three lines of work</div>
     <h2>One shop, no ceiling</h2>
     <div class="grid">
-      <a class="card" href="/shop/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><h3>Hardware</h3><p>The nonfinite Baby Monitor, plus made-to-order mounts, adapters and boards for low-voltage and security installers.</p><span class="more arrow">&gt; Shop hardware</span></a>
+      <a class="card" href="/shop/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><h3>Hardware</h3><p>Nightkeep, our baby monitor, plus made-to-order mounts, adapters and boards for low-voltage and security installers.</p><span class="more arrow">&gt; Shop hardware</span></a>
       <a class="card" href="/#software"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Software</h3><p>Firmware, configs and tools written in the open, like the Klipper setup for the Kobra Max kits.</p><span class="more arrow">&gt; See the projects</span></a>
       <a class="card" href="/services/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7l3-3 3 3-3 3M17 4v9a4 4 0 0 1-4 4H4"/><path d="M7 14l-3 3 3 3"/></svg><h3>Services</h3><p>Rapid prototyping: 3D modeling, printing and electronics design, from a sketch to a part you can install.</p><span class="more arrow">&gt; Start a project</span></a>
     </div>
@@ -82,11 +82,11 @@
     <figure style="margin:0"><img src="/assets/img/monitor/sleep.webp" width="1100" height="742" loading="lazy" alt="Sleep screen with the current Asleep status, a seven-day timeline of nights and naps, and recent sleeps"></figure>
     <div>
       <div class="label ion">Coming soon / Hardware</div>
-      <h2>nonfinite Baby Monitor</h2>
+      <h2>Nightkeep</h2>
       <p class="intro">A display with the app already on it and a supported Wi-Fi camera for each room, plus optional room sensor pods. Sleep tracking runs on the device. No account, no app store, no cloud video.</p>
       <div class="btns" style="margin-top:24px">
-        <a class="btn primary" href="/baby-monitor/#waitlist">Join the waitlist</a>
-        <a class="btn" href="/baby-monitor/#pricing">See launch pricing</a>
+        <a class="btn primary" href="/nightkeep/#waitlist">Join the waitlist</a>
+        <a class="btn" href="/nightkeep/#pricing">See launch pricing</a>
       </div>
     </div>
   </div>
@@ -133,7 +133,7 @@
       <a class="logo" href="/">nonfinite<i></i></a>
       <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO, Marietta, GA.</p>
     </div>
-    <div><h4>Hardware</h4><ul><li><a href="/baby-monitor/">Baby Monitor</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/shop/#printer">Printer upgrades</a></li></ul></div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/shop/#printer">Printer upgrades</a></li></ul></div>
     <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
     <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span><span>Checkout is handled by Square.</span></div>
