@@ -4,7 +4,7 @@
    Add to cart button becomes "Order by email" instead. */
 const SITE = {
   email: "sales@nonfinite.io",
-  cart: ""
+  cart: "https://nonfinite-cart.ryanpie86.workers.dev"
 };
 
 (() => {
