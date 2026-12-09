@@ -54,10 +54,10 @@
     <div>
       <div class="label ion">Software / Free and open source</div>
       <h1>faceplate</h1>
-      <p class="lede">An Android app that turns an old Fire HD 10 into a Home Assistant wall panel. One dashboard, full screen, all day. It wakes when you walk up, speaks what your house tells it to, and never needs the internet.</p>
+      <p class="lede">An Android app that turns an old Fire HD 10 into a Home Assistant wall panel. It shows up in Home Assistant as a real MQTT device with every setting exposed, and its camera becomes an ONVIF network camera your recorder can find. No cloud, no internet needed.</p>
       <div class="btns"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a></div>
       <ul class="chips">
-        <li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li><li>No cloud account</li>
+        <li>MQTT discovery</li><li>ONVIF camera</li><li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li>
       </ul>
     </div>
     <div class="term fp-term" aria-label="Example: make the tablet speak from Home Assistant">
@@ -73,10 +73,42 @@
   </div>
 </section>
 
+<section class="band alt" id="big-two">
+  <div class="wrap">
+    <div class="label">The big two</div>
+    <h2>A Home Assistant device and a network camera, in one old tablet</h2>
+    <p class="intro">faceplate does more than show a web page. It bolts the tablet into Home Assistant over MQTT and turns its camera into one your recorder can use.</p>
+    <div class="grid two">
+      <div class="card fp-big">
+        <div class="label ion">MQTT / Home Assistant</div>
+        <h3>Shows up as a real device, in seconds</h3>
+        <p>No YAML and no custom component to get started. faceplate uses Home Assistant's own MQTT discovery, so the tablet appears on its own device page, named after the tablet, with dozens of entities ready for dashboards and automations.</p>
+        <ul class="fp-list">
+          <li><b>Control it</b> with switches and numbers for the screen, screensaver, brightness, volume, wake triggers, kiosk mode, power saving and the camera stream.</li>
+          <li><b>Automate on it</b> with sensors for motion, sound, room light, battery, tilt, Wi-Fi and more. Motion, sound and bumps arrive at once.</li>
+          <li><b>Talk through it</b> with notify entities that speak a line, show a message card or play a chime.</li>
+          <li><b>Every setting works both ways.</b> Change it on the tablet or in Home Assistant and the other side follows. Secrets never travel over MQTT.</li>
+        </ul>
+      </div>
+      <div class="card fp-big">
+        <div class="label ion">ONVIF / RTSP camera</div>
+        <h3>Your recorder finds it like any IP camera</h3>
+        <p>Switch on the camera stream and the tablet's camera becomes a network camera on your home network. It answers ONVIF camera searches, so Blue Iris and other recorders can discover it and set it up for you.</p>
+        <ul class="fp-list">
+          <li><b>RTSP stream</b> with H.264 video and AAC sound, for recording and live view.</li>
+          <li><b>Snapshots and Motion JPEG</b> for anything that wants a still or a simple feed.</li>
+          <li><b>Tuned from the tablet</b>: picture size, frame rate, bit rate and ports.</li>
+          <li><b>Behind a login.</b> The stream is off until you set a user name and password, and ten wrong logins lock an address out for five minutes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="what">
   <div class="wrap">
     <div class="label">01 / What it does</div>
-    <h2>The handful of things a wall tablet needs</h2>
+    <h2>And everything else a wall tablet needs</h2>
     <p class="intro">I built it for a tablet in my kitchen that only ever talks to Home Assistant. Everything below runs on the tablet and on your own network.</p>
     <div class="grid">
       <div class="card"><div class="label">Dashboard</div><h3>One page, full screen</h3><p>Your Home Assistant dashboard with no browser bars. The login survives reboots. If the page cannot load, it says so and retries by itself.</p></div>

@@ -229,3 +229,5 @@ body.nk h1,body.nk h2{font-family:var(--display);font-weight:400;letter-spacing:
 .fp-list li::before{content:"/";position:absolute;left:0;font-family:var(--mono);color:var(--ion-text)}
 .fp-list b{color:var(--ink);font-weight:600}
 .steps code{font:13px/20px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:2px;padding:0 4px}
+.fp-big h3{font-size:26px;line-height:32px;margin-top:8px}
+.fp-big .fp-list{margin-top:8px}
