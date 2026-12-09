@@ -17,7 +17,7 @@ the same key (`add_btn("key", "Name", cents)`), and redeploy.
 
 ## Settings in `CONFIG`
 
-- Shipping: flat $15 UPS Ground (what the old Square Online store charged). No local pickup.
+- Shipping: flat $15 UPS Ground, free when the subtotal before tax is $100 or more (what the old Square Online store charged). No local pickup.
 - Sales tax: the Square "Cobb" 6% tax, on Georgia orders only.
 - After paying, Square sends the buyer to `https://nonfinite.io/cart/?paid=1`, which empties the cart.
 

@@ -255,3 +255,4 @@ select.variant{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:15px}
 .cart-sum .note{margin-top:0;min-height:0;color:var(--warn)}
 @media (max-width:820px){.cart-grid{grid-template-columns:minmax(0,1fr)}.cart-sum{position:static}}
 @media (max-width:600px){header.site .cart-link{margin-left:auto}header.site nav.main{order:2}}
+.ship-hint{margin:0;font:500 13px/18px var(--mono);color:var(--ion-text)}

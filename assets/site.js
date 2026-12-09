@@ -213,11 +213,14 @@ function makeCart() {
     const taxStates = live ? live.tax_states : ["GA"];
     const taxPct = live ? live.tax_percent : 6;
     const sub = lines.reduce((t, l) => t + l.cents * l.qty, 0);
-    const ship = shipC;
+    const freeFrom = live ? live.free_shipping_from_cents : 10000;
+    const ship = sub >= freeFrom ? 0 : shipC;
+    const hint = $("[data-free-ship]");
+    if (hint) hint.textContent = ship ? `Add ${money(freeFrom - sub)} more for free shipping.` : "You get free shipping.";
     const taxed = taxStates.includes(form.state.value);
     const tax = taxed ? Math.round(sub * taxPct / 100) : 0;
     $("[data-sum-sub]").textContent = money(sub);
-    $("[data-sum-ship]").textContent = money(ship);
+    $("[data-sum-ship]").textContent = ship ? money(ship) : "Free";
     $("[data-sum-tax]").textContent = !form.state.value ? "Choose a state" : money(tax);
     $("[data-sum-total]").textContent = money(sub + ship + tax);
   }

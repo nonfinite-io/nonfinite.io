@@ -31,7 +31,7 @@ const CONFIG = {
   location: "L7C7BMVJ8ZWYM",
   tax: "SXAFVTU5KNY3TS6J3QNDUEMG",          // the Square "Cobb" 6% sales tax
   taxStates: ["GA"],                         // charge sales tax when shipping here
-  shipping: { name: "Shipping (UPS Ground, insured, tracking)", cents: 1500 },
+  shipping: { name: "Shipping (UPS Ground, insured, tracking)", cents: 1500, freeFromCents: 10000 }, // free at $100+ before tax
   returnUrl: "https://nonfinite.io/cart/?paid=1",
   supportEmail: "sales@nonfinite.io",
   maxQty: 99,
@@ -61,7 +61,7 @@ export default {
     try {
       if (path === "/products" && request.method === "GET") {
         const { [TAX_KEY]: taxPercent, ...products } = await catalog(env);
-        return json({ products, shipping_cents: CONFIG.shipping.cents, tax_states: CONFIG.taxStates, tax_percent: taxPercent }, 200,
+        return json({ products, shipping_cents: CONFIG.shipping.cents, free_shipping_from_cents: CONFIG.shipping.freeFromCents, tax_states: CONFIG.taxStates, tax_percent: taxPercent }, 200,
                     { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/checkout" && request.method === "POST") {
@@ -149,6 +149,8 @@ async function checkout(request, env, json) {
   }
   if (problems.length) return json({ error: problems.map(p => p.message).join(" "), problems }, 409);
 
+  const subtotal = [...lines].reduce((t, [key, qty]) => t + live[key].cents * qty, 0);
+  const freeShip = subtotal >= CONFIG.shipping.freeFromCents;
   const taxed = live[TAX_KEY] > 0 && CONFIG.taxStates.includes(state);
   const order = {
     location_id: CONFIG.location,
@@ -158,14 +160,14 @@ async function checkout(request, env, json) {
   const link = await square(env, "POST", "/v2/online-checkout/payment-links", {
     idempotency_key: crypto.randomUUID(),
     order,
-    payment_note: `Ship to ${state}`,
+    payment_note: `Ship to ${state}` + (freeShip ? ", free shipping" : ""),
     checkout_options: {
       redirect_url: CONFIG.returnUrl,
       merchant_support_email: CONFIG.supportEmail,
       ask_for_shipping_address: true,
       allow_tipping: false,
       accepted_payment_methods: { apple_pay: true, google_pay: true },
-      shipping_fee: { name: CONFIG.shipping.name, charge: { amount: CONFIG.shipping.cents, currency: "USD" } },
+      ...(freeShip ? {} : { shipping_fee: { name: CONFIG.shipping.name, charge: { amount: CONFIG.shipping.cents, currency: "USD" } } }),
     },
     description: "nonfinite.io cart, ship to " + state,
   });
