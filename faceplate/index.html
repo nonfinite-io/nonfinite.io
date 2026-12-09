@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>faceplate, a free Home Assistant wall panel app for Android tablets | nonfinite</title>
+<meta name="description" content="faceplate is a free, open source Android app that turns an old Fire HD 10 or other Android tablet into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud. Coming soon.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nonfinite.io/faceplate/">
+<meta property="og:site_name" content="nonfinite">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="faceplate, a free Home Assistant wall panel app for Android tablets | nonfinite">
+<meta property="og:description" content="faceplate is a free, open source Android app that turns an old Fire HD 10 or other Android tablet into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud. Coming soon.">
+<meta property="og:url" content="https://nonfinite.io/faceplate/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="faceplate, a free Home Assistant wall panel app for Android tablets | nonfinite">
+<meta name="twitter:description" content="faceplate is a free, open source Android app that turns an old Fire HD 10 or other Android tablet into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud. Coming soon.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/home.jpg">
+<meta name="twitter:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"faceplate","description":"faceplate is a free, open source Android app that turns an old Fire HD 10 or other Android tablet into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud. Coming soon.","url":"https://nonfinite.io/faceplate/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer, Fire OS 7 or newer","isAccessibleForFree":true,"license":"Open source","publisher":{"@id":"https://nonfinite.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"faceplate","item":"https://nonfinite.io/faceplate/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nightkeep/">Nightkeep</a>
+      <a href="/ghostline/">Ghostline</a>
+      <a href="/faceplate/" aria-current=page>faceplate</a>
+      <a href="/printer-upgrades/">Printer Upgrades</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap hero">
+    <div>
+      <div class="label ion">Coming soon / Free and open source</div>
+      <h1>faceplate</h1>
+      <p class="lede">An Android app that turns an old Fire HD 10 into a Home Assistant wall panel. One dashboard, full screen, all day. It wakes when you walk up, speaks what your house tells it to, and never needs the internet.</p>
+      <div class="btns"><a class="btn primary" href="#notify">Get notified at release</a><a class="btn" href="#what">See what it does</a></div>
+      <ul class="chips">
+        <li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li><li>No cloud account</li>
+      </ul>
+    </div>
+    <div class="term fp-term" aria-label="Example: make the tablet speak from Home Assistant">
+      <div class="label" style="margin-bottom:12px">automation.yaml</div>
+<pre class="yaml"><span class="m"># Make the tablet say it out loud</span>
+<b>action</b>: notify.send_message
+<b>target</b>:
+  <b>entity_id</b>: notify.kitchen_tablet_speak
+<b>data</b>:
+  <b>message</b>: "Someone is at the front door."
+<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <div class="label">01 / What it does</div>
+    <h2>The handful of things a wall tablet needs</h2>
+    <p class="intro">I built it for a tablet in my kitchen that only ever talks to Home Assistant. Everything below runs on the tablet and on your own network.</p>
+    <div class="grid">
+      <div class="card"><div class="label">Dashboard</div><h3>One page, full screen</h3><p>Your Home Assistant dashboard with no browser bars. The login survives reboots. If the page cannot load, it says so and retries by itself.</p></div>
+      <div class="card"><div class="label">Screen</div><h3>Awake, screensaver, off</h3><p>Brightness by hand or from the light sensor. A black screensaver with an optional clock after an idle time, then the screen goes off.</p></div>
+      <div class="card"><div class="label">Wake</div><h3>Walk up and it wakes</h3><p>Touch, movement in front of the camera, a sound in the room, the lights changing, or a command from Home Assistant.</p></div>
+      <div class="card"><div class="label">Speech</div><h3>Your house can talk</h3><p>Send a line to the tablet and it speaks it. Home Assistant renders the voice, so the tablet stays offline. Messages and chimes work the same way.</p></div>
+      <div class="card"><div class="label">Home Assistant</div><h3>A real device, not a browser</h3><p>The tablet shows up over MQTT with switches, numbers, sensors, buttons, a camera and an update entity. Every setting can be changed from either side.</p></div>
+      <div class="card"><div class="label">Camera stream</div><h3>A network camera, too</h3><p>Optional. RTSP with H.264 video and AAC sound, snapshots and Motion JPEG, all behind a login. It answers ONVIF-compatible camera searches from Blue Iris and other recorders.</p></div>
+      <div class="card"><div class="label">Power saving</div><h3>Turn it down at night</h3><p>A switch, a daily schedule or the battery level dims the screen, pauses the stream and slows reporting. Nothing is rewritten, so it all comes back when it ends.</p></div>
+      <div class="card"><div class="label">Kiosk</div><h3>It always comes back</h3><p>Starts at boot and returns to the dashboard when someone presses Home. Settings hide behind a tap pattern you choose and an optional PIN.</p></div>
+      <div class="card"><div class="label">Updates and backup</div><h3>No cable after day one</h3><p>New versions install from Home Assistant. Settings back up to Home Assistant once a day, and a new tablet can restore them in two taps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="label">02 / How it connects</div>
+    <h2>The tablet talks to your house and nothing else</h2>
+    <p class="intro">It uses Home Assistant's own MQTT discovery and REST API. Only Home Assistant reaches out to GitHub, and only to fetch a new release.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 960 300" role="img" aria-label="Diagram: GitHub releases feed Home Assistant, which talks to the tablet over MQTT and HTTP on the home network. A video recorder can pull the camera stream from the tablet.">
+        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#4fd1c0"/></marker></defs>
+        <g font-family="Geist Mono, ui-monospace, monospace" font-size="12" letter-spacing=".08em">
+          <rect x="250" y="20" width="690" height="260" rx="4" fill="none" stroke="#2a323a" stroke-dasharray="4 4"/>
+          <text x="266" y="44" fill="#9aa5ad">YOUR HOME NETWORK</text>
+          <rect x="20" y="96" width="170" height="88" rx="4" fill="#151a1f" stroke="#6b7782"/>
+          <text x="36" y="124" fill="#eef1ee">GITHUB</text>
+          <text x="36" y="148" fill="#9aa5ad" letter-spacing="0">release APK</text>
+          <text x="36" y="166" fill="#9aa5ad" letter-spacing="0">signed, with SHA-256</text>
+          <rect x="290" y="64" width="250" height="188" rx="4" fill="#151a1f" stroke="#eef1ee" stroke-width="1.5"/>
+          <text x="306" y="92" fill="#eef1ee">HOME ASSISTANT</text>
+          <text x="306" y="122" fill="#9aa5ad" letter-spacing="0">MQTT broker</text>
+          <text x="306" y="146" fill="#9aa5ad" letter-spacing="0">text-to-speech engine</text>
+          <text x="306" y="170" fill="#9aa5ad" letter-spacing="0">faceplate integration:</text>
+          <text x="306" y="190" fill="#9aa5ad" letter-spacing="0">updates and backups,</text>
+          <text x="306" y="210" fill="#9aa5ad" letter-spacing="0">behind a login</text>
+          <rect x="680" y="64" width="240" height="120" rx="4" fill="#151a1f" stroke="#eef1ee" stroke-width="1.5"/>
+          <text x="696" y="92" fill="#eef1ee">TABLET / FACEPLATE</text>
+          <text x="696" y="122" fill="#9aa5ad" letter-spacing="0">dashboard, screen, wake</text>
+          <text x="696" y="146" fill="#9aa5ad" letter-spacing="0">speech, sensors</text>
+          <text x="696" y="170" fill="#9aa5ad" letter-spacing="0">camera stream (optional)</text>
+          <rect x="680" y="216" width="240" height="48" rx="4" fill="#151a1f" stroke="#6b7782"/>
+          <text x="696" y="245" fill="#eef1ee">RECORDER / BLUE IRIS</text>
+          <path d="M190 140H288" stroke="#4fd1c0" stroke-width="1.75" fill="none" marker-end="url(#ah)"/>
+          <text x="204" y="130" fill="#4fd1c0" letter-spacing="0">HTTPS</text>
+          <path d="M542 104H678" stroke="#4fd1c0" stroke-width="1.75" fill="none" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          <text x="560" y="94" fill="#4fd1c0" letter-spacing="0">MQTT: state,</text>
+          <text x="560" y="124" fill="#4fd1c0" letter-spacing="0">commands</text>
+          <path d="M542 160H678" stroke="#4fd1c0" stroke-width="1.75" fill="none" marker-end="url(#ah)"/>
+          <text x="560" y="180" fill="#4fd1c0" letter-spacing="0">HTTP: page,</text>
+          <text x="560" y="198" fill="#4fd1c0" letter-spacing="0">audio, APK</text>
+          <path d="M800 214V186" stroke="#4fd1c0" stroke-width="1.75" fill="none" marker-start="url(#ah)"/>
+          <text x="812" y="205" fill="#4fd1c0" letter-spacing="0">RTSP</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="label">03 / In Home Assistant</div>
+      <h2>What shows up on the device page</h2>
+      <p class="intro">The tablet appears under MQTT within seconds, named after the tablet. Readings refresh every 10 s. Motion, sound and bumps arrive at once.</p>
+      <p class="intro">Secrets never travel over MQTT. The access token, the MQTT password and the settings PIN stay on the tablet.</p>
+    </div>
+    <table class="stack" style="margin-top:0">
+      <thead><tr><th>Kind</th><th>What you get</th></tr></thead>
+      <tbody>
+        <tr><td>Switches</td><td>Screen, screensaver, wake on movement, wake on sound, kiosk mode, maintenance mode, camera stream, power saving</td></tr>
+        <tr><td>Numbers</td><td>Brightness, screensaver brightness, both timers, volume, wake thresholds</td></tr>
+        <tr><td>Sensors</td><td>Battery, room light, sound level, movement, tilt, Wi-Fi signal, free memory and storage, screen state, last wake</td></tr>
+        <tr><td>Binary sensors</td><td>Motion, sound, plugged in, tablet moved, power saving active</td></tr>
+        <tr><td>Notify</td><td>Speak, show a message card, play a sound</td></tr>
+        <tr><td>Buttons</td><td>Reload page, start page, restart app, take screenshot, check for update, stop audio</td></tr>
+        <tr><td>Text</td><td>Page. It shows the current address, and setting it navigates the tablet</td></tr>
+        <tr><td>Pictures</td><td>A camera frame every 15 s (can be switched off) and a screenshot image</td></tr>
+        <tr><td>Update</td><td>Installed and newest version, with an Install button</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="label">04 / Settings</div>
+    <h2>Ten tabs, opened with five taps</h2>
+    <p class="intro">Five quick taps in the top-left corner open the settings. You can move the spot, change the count and add a PIN. Ten taps in the top-left corner always work.</p>
+    <table class="stack">
+      <thead><tr><th>Tab</th><th>What is in it</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard</td><td>The address of the page the tablet shows</td></tr>
+        <tr><td>Screen</td><td>Brightness, auto brightness, the screensaver and its clock, the idle timers, and what "off" means</td></tr>
+        <tr><td>Wake &amp; sensors</td><td>Wake on movement, sound and light change, with live graphs for picking thresholds. Which sensors report to Home Assistant</td></tr>
+        <tr><td>Camera stream</td><td>The stream switch, its login, the addresses for the recorder, picture size, frame rate, bit rate and ports</td></tr>
+        <tr><td>Power saving</td><td>The switch, the schedule, the battery triggers and what each one turns down</td></tr>
+        <tr><td>Home Assistant</td><td>The Home Assistant address, the access token and the MQTT link</td></tr>
+        <tr><td>Speech</td><td>Which engine speaks, the voice and language, speed and pitch, and a test button</td></tr>
+        <tr><td>Kiosk</td><td>Kiosk mode, return to the kiosk, display-off permission, the battery exemption, the PIN and the settings tap spot</td></tr>
+        <tr><td>Backup &amp; updates</td><td>Back up now, automatic backups, app updates, and restore from a list of backups</td></tr>
+        <tr><td>About</td><td>The app version and the tablet's details</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:16px">Most tabs end with a "Load defaults for this section" button. It never touches a token, a password, the PIN or the connection to Home Assistant.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="label">05 / Privacy</div>
+      <h2>The camera and microphone stay on the tablet</h2>
+      <p class="intro">There is no account, no analytics and no server of mine. The app has nothing to phone home to.</p>
+    </div>
+    <ul class="fp-list">
+      <li><b>Movement</b> is a comparison of a 32 by 24 brightness grid, four times a second. Frames are never stored.</li>
+      <li><b>Sound</b> is one loudness number per tenth of a second. Nothing is recorded, recognized or sent.</li>
+      <li><b>Camera pictures</b> for Home Assistant can be switched off, and then no picture leaves the tablet.</li>
+      <li><b>The camera stream</b> is off until you give it a user name and a password. Ten wrong logins lock an address out for five minutes.</li>
+      <li><b>Update files and backups</b> sit behind the Home Assistant login. Backups hold no tokens or passwords.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="label">06 / Install, at release</div>
+    <h2>One cable, once</h2>
+    <p class="intro">You'll need a tablet on Android 9 or newer, Home Assistant, and an MQTT broker such as the Mosquitto add-on. The APK and the source will be on GitHub when it's released.</p>
+    <ol class="steps">
+      <li><b>Install the APK</b>Turn on ADB debugging and run <code>adb install faceplate.apk</code>. This is the only time you need a cable.</li>
+      <li><b>Point it at your house</b>Enter the dashboard address, a long-lived access token and the MQTT login. Use a dedicated, non-admin Home Assistant user.</li>
+      <li><b>Log in once</b>Sign in to Home Assistant on the page and tick "Keep me logged in". The tablet appears as a device within seconds.</li>
+      <li><b>Add the integration</b>Install the faceplate integration through HACS. It fetches new releases and keeps the settings backups.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="label">07 / Limits</div>
+      <h2>What it cannot do</h2>
+      <p class="intro">I run it every day on one 2021 Fire HD 10. Other Android tablets from Android 9 up should work, and I have not tested them.</p>
+    </div>
+    <ul class="fp-list">
+      <li><b>Updates need one tap on Fire OS 7 and 8.</b> Android shows its own "update this app?" prompt. From Android 12 on, updates install without one.</li>
+      <li><b>The full lock needs a tablet with no accounts.</b> On a Fire tablet with an Amazon account, the app returns to the front by itself instead, and the status bar still works.</li>
+      <li><b>The camera stream is for the home network only.</b> RTSP and the pictures are not encrypted. Do not forward the ports.</li>
+      <li><b>It is not a certified ONVIF device.</b> It answers the requests a recorder uses to find and set up a camera. There is no PTZ and no picture rotation.</li>
+      <li><b>It is not a general kiosk browser.</b> No tabs, no URL whitelists, no web admin page, no remote app installs.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dots" id="notify">
+  <div class="wrap split">
+    <div>
+      <div class="label ion">Coming soon</div>
+      <h2>Free, and open source</h2>
+      <p class="intro">faceplate will be free to download and use, with the source on GitHub. There's nothing to buy and no account to make.</p>
+    </div>
+    <div>
+      <p class="intro">Leave your email and I'll send one note when the first release is up.</p>
+      <form class="signup" data-mailto="faceplate release">
+          <label class="vh" for="fp-email">Your email</label>
+          <input id="fp-email" name="Email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <button class="btn primary" type="submit">Tell me when it's out</button>
+        </form>
+        <div class="note" role="status"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO, Marietta, GA.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
+    <div><h4>Software</h4><ul><li><a href="/faceplate/">faceplate</a></li><li><a href="/#software">Open source</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
