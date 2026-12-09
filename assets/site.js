@@ -1,5 +1,5 @@
 /* nonfinite.io site config. Edit this block, commit, and the site updates.
-   PAY: one Square payment link per product, keyed by the data-pay value on its button.
+   PAY: one payment link per product, keyed by the data-pay value on its button.
    Leave a link empty ("") and that button becomes "Order by email" instead. */
 const SITE = {
   email: "sales@nonfinite.io",
@@ -17,7 +17,7 @@ const SITE = {
   const mail = (subject, body = "") =>
     `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? "&body=" + encodeURIComponent(body) : ""}`;
 
-  // Buy buttons: Square payment link if set, otherwise an order email.
+  // Buy buttons: payment link if set, otherwise an order email.
   document.querySelectorAll("[data-pay]").forEach(a => {
     const link = SITE.pay[a.dataset.pay];
     if (link) {
