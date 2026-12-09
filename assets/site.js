@@ -229,12 +229,13 @@ function makeCart() {
     e.preventDefault();
     const form = e.currentTarget, msg = $("[data-cart-msg]"), btn = $("[data-checkout]");
     if (!form.state.value) { msg.textContent = "Choose the state you're shipping to."; form.state.focus(); return; }
+    const attempt = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
     btn.disabled = true; btn.textContent = "Opening secure checkout...";
     msg.textContent = "";
     try {
       const r = await fetch(SITE.cart.replace(/\/$/, "") + "/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), state: form.state.value }),
+        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), state: form.state.value, attempt }),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.url) { location.href = data.url; return; }
@@ -256,8 +257,13 @@ function makeCart() {
       const b = e.target.closest("[data-add]");
       if (b && !b.disabled) add(b.dataset.add, b.dataset.name, b.dataset.cents);
     });
-    const done = new URLSearchParams(location.search).has("paid") && $("[data-cart-done]");
-    if (done) { localStorage.removeItem(KEY); count(); done.hidden = false; return; }
+    const q = new URLSearchParams(location.search);
+    const done = q.has("paid") && $("[data-cart-done]");
+    if (done) { confirmPaid(done, q.get("session_id")); return; }
+    setup();
+  }
+
+  function setup() {
     const form = $("[data-cart-form]");
     if (form) {
       form.addEventListener("change", e => { if (e.target.name === "state") totals(); });
@@ -265,6 +271,20 @@ function makeCart() {
       render();
     }
     load();
+  }
+
+  // Thank-you page: ask the Worker whether Stripe has the payment before clearing the cart.
+  async function confirmPaid(done, id) {
+    let paid = false;
+    try {
+      const r = await fetch(SITE.cart.replace(/\/$/, "") + "/order?session_id=" + encodeURIComponent(id || ""));
+      paid = r.ok && (await r.json()).paid;
+    } catch { /* fall through */ }
+    if (paid) { localStorage.removeItem(KEY); count(); done.hidden = false; return; }
+    history.replaceState(null, "", location.pathname);
+    setup();
+    const msg = $("[data-cart-msg]");
+    if (msg) msg.textContent = `We couldn't confirm your payment yet. If you were charged, you'll get a receipt by email; otherwise try again or email ${SITE.email}.`;
   }
 
   return { init, mark, add };

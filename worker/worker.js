@@ -1,8 +1,10 @@
 /* nonfinite cart checkout: a Cloudflare Worker between nonfinite.io and Stripe.
 
    GET  /products   price and availability for every product the site sells
-   POST /checkout   { items: [{ key, qty }], state: "GA" }
+   POST /checkout   { items: [{ key, qty }], state: "GA", attempt: "<random id per click>" }
                     -> { url } of a Stripe-hosted checkout page for the whole cart
+   GET  /order?session_id=cs_...   -> { status, paid } so the thank-you page only says
+                    thanks once Stripe confirms the payment
 
    Prices, names and stock live in PRODUCTS below, never in the browser. Only the products
    listed here can be bought, so coming-soon items can't reach checkout even if someone
@@ -32,7 +34,7 @@ const PRODUCTS = {
 const CONFIG = {
   shipping: { name: "UPS Ground, insured, with tracking", cents: 1500, freeFromCents: 10000 }, // free at $100+ before tax
   tax: { name: "Sales tax", percent: 6, states: ["GA"] },   // charged when shipping to these states
-  successUrl: "https://nonfinite.io/cart/?paid=1",
+  successUrl: "https://nonfinite.io/cart/?paid=1&session_id={CHECKOUT_SESSION_ID}",
   cancelUrl: "https://nonfinite.io/cart/",
   supportEmail: "sales@nonfinite.io",
   maxQty: 99,
@@ -59,6 +61,12 @@ export default {
         return json({ products: catalog(), checkout: !!env.STRIPE_KEY, shipping_cents: CONFIG.shipping.cents,
                       free_shipping_from_cents: CONFIG.shipping.freeFromCents, tax_states: CONFIG.tax.states, tax_percent: CONFIG.tax.percent },
                     200, { "Cache-Control": "public, max-age=60" });
+      }
+      if (path === "/order" && request.method === "GET") {
+        const id = new URL(request.url).searchParams.get("session_id") || "";
+        if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !env.STRIPE_KEY) return json({ error: "Not found." }, 404);
+        const s = await stripe(env, "GET", "/v1/checkout/sessions/" + id);
+        return json({ status: s.status, paid: s.payment_status === "paid" || s.payment_status === "no_payment_required" });
       }
       if (path === "/checkout" && request.method === "POST") {
         if (!allowed.includes(origin)) return json({ error: "Not allowed." }, 403);
@@ -92,10 +100,11 @@ function form(obj, prefix = "", out = new URLSearchParams()) {
   return out;
 }
 
-async function stripe(env, method, path, body) {
+async function stripe(env, method, path, body, idempotencyKey) {
   const r = await fetch((env.STRIPE_BASE || "https://api.stripe.com") + path, {
     method,
-    headers: { "Authorization": "Bearer " + env.STRIPE_KEY, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { "Authorization": "Bearer " + env.STRIPE_KEY, "Content-Type": "application/x-www-form-urlencoded",
+               ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}) },
     body: body ? form(body).toString() : undefined,
   });
   const data = await r.json().catch(() => ({}));
@@ -115,7 +124,7 @@ async function taxRate(env) {
       display_name: CONFIG.tax.name, percentage: CONFIG.tax.percent, inclusive: false,
       country: "US", state: CONFIG.tax.states[0], jurisdiction: CONFIG.tax.states.join(", "),
       tax_type: "sales_tax", metadata: { nonfinite: tag },
-    });
+    }, "nf-tax-rate-" + tag);
   }
   return (taxRateId = rate.id);
 }
@@ -148,6 +157,9 @@ async function checkout(request, env, json) {
   const freeShip = subtotal >= CONFIG.shipping.freeFromCents;
   const tax = CONFIG.tax.states.includes(state) ? await taxRate(env) : null;
 
+  // A retried click (same attempt id and same cart) gets the same session back instead of a new one.
+  const attempt = /^[A-Za-z0-9-]{8,64}$/.test(String(body.attempt || "")) ? body.attempt : crypto.randomUUID();
+  const cartKey = [...lines].map(([k, q]) => k + "x" + q).join(".") + "." + state;
   const session = await stripe(env, "POST", "/v1/checkout/sessions", {
     mode: "payment",
     success_url: CONFIG.successUrl,
@@ -165,7 +177,7 @@ async function checkout(request, env, json) {
     phone_number_collection: { enabled: true },
     metadata: { ship_state: state, source: "nonfinite.io cart" },
     payment_intent_data: { description: "nonfinite.io order", metadata: { ship_state: state } },
-  });
+  }, "nf-checkout-" + attempt + "-" + cartKey.slice(0, 100));
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return json({ url: session.url });
 }
