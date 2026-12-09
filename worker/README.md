@@ -1,39 +1,41 @@
-# nonfinite cart checkout (Cloudflare Worker)
+# nonfinite cart checkout (Cloudflare Worker + Stripe)
 
 The site keeps the cart in the visitor's browser. At checkout it sends the cart here, and this
-Worker asks Square for a checkout page for the whole order and sends the visitor to it.
-Prices, names, stock and sold-out state come from the Square catalog, not from the browser.
-Runs on Cloudflare's free Workers plan (100,000 requests a day).
+Worker asks Stripe for a checkout page for the whole order and sends the visitor to it.
+Prices, names and stock come from `PRODUCTS` in `worker.js`, never from the browser.
+Runs on Cloudflare's free Workers plan (100,000 requests a day). Stripe charges 2.9% + 30¢ per card payment.
 
-## What it sells
+## The store lives in `PRODUCTS`
 
-Only the keys in `PRODUCTS` at the top of `worker.js`. Each key maps to a Square item variation id.
-Coming-soon and sold-out products aren't listed, so they can't be bought even if the page is edited.
-Marking a variation sold out in Square, or running its tracked stock to 0, greys out its button on
-the site within a minute.
+Each key matches an Add to cart button on the site. To change a price, set `stock` (null means made
+to order), or set `soldOut: true`, edit `worker.js` and redeploy. The site greys out sold-out
+buttons within a minute. Anything not listed (Nightkeep, Kobra kits) can't be bought.
 
-To sell a new product: add its variation id to `PRODUCTS`, add a button in the site generator with
-the same key (`add_btn("key", "Name", cents)`), and redeploy.
+To sell a new product: add it to `PRODUCTS`, add a button in the site generator with the same key
+(`add_btn("key", "Name", cents)`), and redeploy.
 
 ## Settings in `CONFIG`
 
-- Shipping: flat $15 UPS Ground, free when the subtotal before tax is $100 or more (what the old Square Online store charged). No local pickup.
-- Sales tax: the Square "Cobb" 6% tax, on Georgia orders only.
-- After paying, Square sends the buyer to `https://nonfinite.io/cart/?paid=1`, which empties the cart.
+- Shipping: flat $15 UPS Ground, free when the subtotal before tax is $100 or more. No local pickup.
+- Sales tax: 6% on orders shipping to Georgia. The Worker creates this tax rate in Stripe the first time it's needed.
+- After paying, Stripe sends the buyer to `https://nonfinite.io/cart/?paid=1`, which empties the cart.
 
 ## Deploy (dashboard, no tools)
 
 1. Cloudflare dashboard > Workers & Pages > Create > Create Worker. Name it `nonfinite-cart`, Deploy.
 2. Edit code, replace everything with the contents of `worker.js`, Deploy.
-3. Settings > Variables and secrets > Add:
-   - `SQUARE_TOKEN`, type **Secret**: the Square production access token.
-4. Copy the Worker address (`https://nonfinite-cart.<subdomain>.workers.dev`) into `SITE.cart`
+3. Settings > Variables and secrets > Add `STRIPE_KEY`, type **Secret** (see below).
+4. Put the Worker address (`https://nonfinite-cart.<subdomain>.workers.dev`) in `SITE.cart`
    in `assets/site.js`, commit, push.
 
-Check it: open `https://nonfinite-cart.<subdomain>.workers.dev/products`. It should list every product with its price.
+Check it: `https://nonfinite-cart.<subdomain>.workers.dev/products` lists every product and `"checkout": true`.
 
-## Square token
+## Stripe key
 
-Square Developer dashboard > your application > Credentials > Production > Access token.
-It's a full-access token for the Square account, so it only ever goes into the Cloudflare secret.
-Never paste it in a file, a commit or a chat. If it leaks, use Replace in the same Credentials page.
+Stripe dashboard > Developers > API keys > Create restricted key, with only these permissions:
+**Checkout Sessions: Write** and **Tax Rates: Write**. Start with a test-mode key (`rk_test_...`) to try
+checkout with Stripe's test card 4242 4242 4242 4242, then replace it with the live key (`rk_live_...`).
+The key only ever goes into the Cloudflare secret: never in a file, a commit or a chat.
+
+Turn on emailed receipts: Stripe dashboard > Settings > Customer emails > Successful payments.
+Orders show up in Stripe under Payments, with the shipping address and phone number.

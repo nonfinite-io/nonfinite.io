@@ -148,7 +148,7 @@ function makeCart() {
     toastTimer = setTimeout(() => t.classList.remove("show"), 4000);
   }
 
-  // Grey out an Add button whose product is sold out right now in Square.
+  // Grey out an Add button whose product is sold out right now (worker/worker.js).
   function mark(btn) {
     const p = info(btn.dataset.add);
     const out = p && !p.available;
@@ -163,7 +163,7 @@ function makeCart() {
       if (r.ok) live = await r.json();
     } catch { /* offline or Worker down: keep the static prices */ }
     document.querySelectorAll("[data-add]").forEach(mark);
-    if (live) {  // keep cart lines in step with Square's current names and prices
+    if (live) {  // keep cart lines in step with the store's current names and prices
       const lines = read().map(l => { const p = info(l.key); return p && p.cents != null ? { ...l, cents: p.cents } : l; });
       save(lines);
     }
@@ -229,7 +229,7 @@ function makeCart() {
     e.preventDefault();
     const form = e.currentTarget, msg = $("[data-cart-msg]"), btn = $("[data-checkout]");
     if (!form.state.value) { msg.textContent = "Choose the state you're shipping to."; form.state.focus(); return; }
-    btn.disabled = true; btn.textContent = "Opening Square checkout...";
+    btn.disabled = true; btn.textContent = "Opening secure checkout...";
     msg.textContent = "";
     try {
       const r = await fetch(SITE.cart.replace(/\/$/, "") + "/checkout", {
@@ -247,7 +247,7 @@ function makeCart() {
     } catch {
       msg.textContent = `Checkout didn't open. Check your connection, or email ${SITE.email}.`;
     }
-    btn.disabled = false; btn.textContent = "Check out with Square";
+    btn.disabled = false; btn.textContent = "Check out";
   }
 
   function init() {
