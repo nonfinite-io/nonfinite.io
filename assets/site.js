@@ -2,7 +2,7 @@
    PAY: one Square payment link per product, keyed by the data-pay value on its button.
    Leave a link empty ("") and that button becomes "Order by email" instead. */
 const SITE = {
-  email: "ryan@smartwareio.com",
+  email: "sales@nonfinite.io",
   pay: {
     "m1g2g": "",
     "m675-a": "",
