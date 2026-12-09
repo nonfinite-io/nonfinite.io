@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | nonfinite</title>
+<meta name="description" content="Your nonfinite.io cart. Check out once on Square's secure page.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nonfinite.io/cart/">
+<meta property="og:site_name" content="nonfinite">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cart | nonfinite">
+<meta property="og:description" content="Your nonfinite.io cart. Check out once on Square's secure page.">
+<meta property="og:url" content="https://nonfinite.io/cart/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cart | nonfinite">
+<meta name="twitter:description" content="Your nonfinite.io cart. Check out once on Square's secure page.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/home.jpg">
+<meta name="twitter:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nightkeep/">Nightkeep</a>
+      <a href="/ghostline/">Ghostline</a>
+      <a href="/printer-upgrades/">Printer Upgrades</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="cart-link" href="/cart/" data-cart-link hidden>Cart <span class="cart-count" data-cart-count>0</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="band">
+  <div class="wrap">
+    <div class="label">Cart</div>
+    <h1>Your cart</h1>
+    <div data-cart-done hidden>
+      <p class="lede">Thanks for your order. Square emailed your receipt, and we'll email you when it ships or is ready for pickup.</p>
+      <div class="btns"><a class="btn primary" href="/shop/">Back to Hardware</a></div>
+    </div>
+    <div data-cart hidden>
+      <div data-cart-empty hidden>
+        <p class="lede">Your cart is empty.</p>
+        <div class="btns"><a class="btn primary" href="/shop/#installer">Shop installer parts</a></div>
+      </div>
+      <div class="cart-grid" data-cart-full hidden>
+        <ul class="cart-lines" data-cart-lines aria-label="Items in your cart"></ul>
+        <form class="card cart-sum" data-cart-form novalidate>
+          <fieldset class="choice">
+            <legend class="label">Delivery</legend>
+            <label><input type="radio" name="delivery" value="ship" checked><span>Ship by UPS Ground, insured with tracking (<span data-ship-price>$15.00</span>)</span></label>
+            <label><input type="radio" name="delivery" value="pickup"><span>Local pickup in Marietta, GA (free)</span></label>
+          </fieldset>
+          <div class="field" data-state-field>
+            <label for="ship-state">Ship to state</label>
+            <select id="ship-state" name="state">
+              <option value="">Choose a state</option>
+              <option value="AL">Alabama</option>
+              <option value="AK">Alaska</option>
+              <option value="AZ">Arizona</option>
+              <option value="AR">Arkansas</option>
+              <option value="CA">California</option>
+              <option value="CO">Colorado</option>
+              <option value="CT">Connecticut</option>
+              <option value="DE">Delaware</option>
+              <option value="DC">District of Columbia</option>
+              <option value="FL">Florida</option>
+              <option value="GA">Georgia</option>
+              <option value="HI">Hawaii</option>
+              <option value="ID">Idaho</option>
+              <option value="IL">Illinois</option>
+              <option value="IN">Indiana</option>
+              <option value="IA">Iowa</option>
+              <option value="KS">Kansas</option>
+              <option value="KY">Kentucky</option>
+              <option value="LA">Louisiana</option>
+              <option value="ME">Maine</option>
+              <option value="MD">Maryland</option>
+              <option value="MA">Massachusetts</option>
+              <option value="MI">Michigan</option>
+              <option value="MN">Minnesota</option>
+              <option value="MS">Mississippi</option>
+              <option value="MO">Missouri</option>
+              <option value="MT">Montana</option>
+              <option value="NE">Nebraska</option>
+              <option value="NV">Nevada</option>
+              <option value="NH">New Hampshire</option>
+              <option value="NJ">New Jersey</option>
+              <option value="NM">New Mexico</option>
+              <option value="NY">New York</option>
+              <option value="NC">North Carolina</option>
+              <option value="ND">North Dakota</option>
+              <option value="OH">Ohio</option>
+              <option value="OK">Oklahoma</option>
+              <option value="OR">Oregon</option>
+              <option value="PA">Pennsylvania</option>
+              <option value="PR">Puerto Rico</option>
+              <option value="RI">Rhode Island</option>
+              <option value="SC">South Carolina</option>
+              <option value="SD">South Dakota</option>
+              <option value="TN">Tennessee</option>
+              <option value="TX">Texas</option>
+              <option value="UT">Utah</option>
+              <option value="VT">Vermont</option>
+              <option value="VA">Virginia</option>
+              <option value="WA">Washington</option>
+              <option value="WV">West Virginia</option>
+              <option value="WI">Wisconsin</option>
+              <option value="WY">Wyoming</option>
+            </select>
+          </div>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd data-sum-sub>$0.00</dd></div>
+            <div><dt>Shipping</dt><dd data-sum-ship>$15.00</dd></div>
+            <div><dt>Sales tax</dt><dd data-sum-tax>$0.00</dd></div>
+            <div class="total"><dt>Total</dt><dd data-sum-total>$0.00</dd></div>
+          </dl>
+          <button class="btn primary" type="submit" data-checkout>Check out with Square</button>
+          <div class="note" role="status" aria-live="polite" data-cart-msg></div>
+          <p class="small">Georgia orders and local pickups pay 6% sales tax. You'll enter your address and pay on Square's secure checkout page with card, Apple Pay or Google Pay. nonfinite never sees your card.</p>
+        </form>
+      </div>
+    </div>
+    <div data-cart-off hidden>
+      <p class="lede">Online checkout isn't open yet. Email your order and we'll reply with a secure Square invoice.</p>
+      <div class="btns"><a class="btn primary" data-email="Order from nonfinite.io" href="/contact/">Email an order</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO, Marietta, GA.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span><span>Checkout is handled by Square.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
