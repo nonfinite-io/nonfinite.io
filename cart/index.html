@@ -54,7 +54,7 @@
     <div class="label">Cart</div>
     <h1>Your cart</h1>
     <div data-cart-done hidden>
-      <p class="lede">Thanks for your order. Square emailed your receipt, and we'll email you when it ships or is ready for pickup.</p>
+      <p class="lede">Thanks for your order. Square emailed your receipt, and we'll email tracking when it ships.</p>
       <div class="btns"><a class="btn primary" href="/shop/">Back to Hardware</a></div>
     </div>
     <div data-cart hidden>
@@ -65,12 +65,7 @@
       <div class="cart-grid" data-cart-full hidden>
         <ul class="cart-lines" data-cart-lines aria-label="Items in your cart"></ul>
         <form class="card cart-sum" data-cart-form novalidate>
-          <fieldset class="choice">
-            <legend class="label">Delivery</legend>
-            <label><input type="radio" name="delivery" value="ship" checked><span>Ship by UPS Ground, insured with tracking (<span data-ship-price>$15.00</span>)</span></label>
-            <label><input type="radio" name="delivery" value="pickup"><span>Local pickup in Marietta, GA (free)</span></label>
-          </fieldset>
-          <div class="field" data-state-field>
+          <div class="field">
             <label for="ship-state">Ship to state</label>
             <select id="ship-state" name="state">
               <option value="">Choose a state</option>
@@ -130,13 +125,13 @@
           </div>
           <dl class="totals">
             <div><dt>Subtotal</dt><dd data-sum-sub>$0.00</dd></div>
-            <div><dt>Shipping</dt><dd data-sum-ship>$15.00</dd></div>
+            <div><dt>Shipping (UPS Ground, insured)</dt><dd data-sum-ship>$15.00</dd></div>
             <div><dt>Sales tax</dt><dd data-sum-tax>$0.00</dd></div>
             <div class="total"><dt>Total</dt><dd data-sum-total>$0.00</dd></div>
           </dl>
           <button class="btn primary" type="submit" data-checkout>Check out with Square</button>
           <div class="note" role="status" aria-live="polite" data-cart-msg></div>
-          <p class="small">Georgia orders and local pickups pay 6% sales tax. You'll enter your address and pay on Square's secure checkout page with card, Apple Pay or Google Pay. nonfinite never sees your card.</p>
+          <p class="small">Georgia orders pay 6% sales tax. You'll enter your address and pay on Square's secure checkout page with card, Apple Pay or Google Pay. nonfinite never sees your card.</p>
         </form>
       </div>
     </div>

@@ -1,7 +1,7 @@
 /* nonfinite cart checkout: a Cloudflare Worker between nonfinite.io and Square.
 
    GET  /products   live price and stock for every product the site sells
-   POST /checkout   { items: [{ key, qty }], delivery: "ship" | "pickup", state: "GA" }
+   POST /checkout   { items: [{ key, qty }], state: "GA" }
                     -> { url } of a Square-hosted checkout page for the whole cart
 
    Prices, names and stock always come from the Square catalog, never from the browser.
@@ -30,9 +30,8 @@ const PRODUCTS = {
 const CONFIG = {
   location: "L7C7BMVJ8ZWYM",
   tax: "SXAFVTU5KNY3TS6J3QNDUEMG",          // the Square "Cobb" 6% sales tax
-  taxStates: ["GA"],                         // charge sales tax when shipping here, and on pickup
+  taxStates: ["GA"],                         // charge sales tax when shipping here
   shipping: { name: "Shipping (UPS Ground, insured, tracking)", cents: 1500 },
-  pickupNote: "Local pickup in Marietta, GA. We'll email you when it's ready.",
   returnUrl: "https://nonfinite.io/cart/?paid=1",
   supportEmail: "sales@nonfinite.io",
   maxQty: 99,
@@ -138,9 +137,8 @@ async function checkout(request, env, json) {
   if (!lines.size) return json({ error: "Your cart is empty." }, 400);
   if (lines.size > CONFIG.maxLines) return json({ error: "That's a big order. Please email " + CONFIG.supportEmail + " for a quote." }, 400);
 
-  const pickup = body.delivery === "pickup";
   const state = String(body.state || "").toUpperCase();
-  if (!pickup && !STATES.has(state)) return json({ error: "Choose the state you're shipping to." }, 400);
+  if (!STATES.has(state)) return json({ error: "Choose the state you're shipping to." }, 400);
 
   const live = await catalog(env);
   const problems = [];
@@ -151,7 +149,7 @@ async function checkout(request, env, json) {
   }
   if (problems.length) return json({ error: problems.map(p => p.message).join(" "), problems }, 409);
 
-  const taxed = live[TAX_KEY] > 0 && (pickup || CONFIG.taxStates.includes(state));
+  const taxed = live[TAX_KEY] > 0 && CONFIG.taxStates.includes(state);
   const order = {
     location_id: CONFIG.location,
     line_items: [...lines].map(([key, qty]) => ({ catalog_object_id: PRODUCTS[key], quantity: String(qty) })),
@@ -160,16 +158,16 @@ async function checkout(request, env, json) {
   const link = await square(env, "POST", "/v2/online-checkout/payment-links", {
     idempotency_key: crypto.randomUUID(),
     order,
-    payment_note: pickup ? CONFIG.pickupNote : `Ship to ${state}`,
+    payment_note: `Ship to ${state}`,
     checkout_options: {
       redirect_url: CONFIG.returnUrl,
       merchant_support_email: CONFIG.supportEmail,
-      ask_for_shipping_address: !pickup,
+      ask_for_shipping_address: true,
       allow_tipping: false,
       accepted_payment_methods: { apple_pay: true, google_pay: true },
-      ...(pickup ? {} : { shipping_fee: { name: CONFIG.shipping.name, charge: { amount: CONFIG.shipping.cents, currency: "USD" } } }),
+      shipping_fee: { name: CONFIG.shipping.name, charge: { amount: CONFIG.shipping.cents, currency: "USD" } },
     },
-    description: pickup ? "nonfinite.io cart, local pickup" : "nonfinite.io cart, ship to " + state,
+    description: "nonfinite.io cart, ship to " + state,
   });
   const url = link.payment_link && (link.payment_link.long_url || link.payment_link.url);
   if (!url) throw new Error("Square returned no checkout url: " + JSON.stringify(link));

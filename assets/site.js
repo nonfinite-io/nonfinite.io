@@ -209,33 +209,29 @@ function makeCart() {
     const form = $("[data-cart-form]");
     if (!form) return;
     const lines = read();
-    const pickup = form.delivery.value === "pickup";
-    $("[data-state-field]").hidden = pickup;
     const shipC = live ? live.shipping_cents : 1500;
     const taxStates = live ? live.tax_states : ["GA"];
     const taxPct = live ? live.tax_percent : 6;
     const sub = lines.reduce((t, l) => t + l.cents * l.qty, 0);
-    const ship = pickup ? 0 : shipC;
-    const taxed = pickup || taxStates.includes(form.state.value);
+    const ship = shipC;
+    const taxed = taxStates.includes(form.state.value);
     const tax = taxed ? Math.round(sub * taxPct / 100) : 0;
-    $("[data-ship-price]").textContent = money(shipC);
     $("[data-sum-sub]").textContent = money(sub);
-    $("[data-sum-ship]").textContent = pickup ? "Free" : money(ship);
-    $("[data-sum-tax]").textContent = !pickup && !form.state.value ? "Choose a state" : money(tax);
+    $("[data-sum-ship]").textContent = money(ship);
+    $("[data-sum-tax]").textContent = !form.state.value ? "Choose a state" : money(tax);
     $("[data-sum-total]").textContent = money(sub + ship + tax);
   }
 
   async function checkout(e) {
     e.preventDefault();
     const form = e.currentTarget, msg = $("[data-cart-msg]"), btn = $("[data-checkout]");
-    const pickup = form.delivery.value === "pickup";
-    if (!pickup && !form.state.value) { msg.textContent = "Choose the state you're shipping to."; form.state.focus(); return; }
+    if (!form.state.value) { msg.textContent = "Choose the state you're shipping to."; form.state.focus(); return; }
     btn.disabled = true; btn.textContent = "Opening Square checkout...";
     msg.textContent = "";
     try {
       const r = await fetch(SITE.cart.replace(/\/$/, "") + "/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), delivery: pickup ? "pickup" : "ship", state: form.state.value }),
+        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), state: form.state.value }),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.url) { location.href = data.url; return; }
@@ -261,7 +257,7 @@ function makeCart() {
     if (done) { localStorage.removeItem(KEY); count(); done.hidden = false; return; }
     const form = $("[data-cart-form]");
     if (form) {
-      form.addEventListener("change", e => { if (e.target.name === "delivery" || e.target.name === "state") totals(); });
+      form.addEventListener("change", e => { if (e.target.name === "state") totals(); });
       form.addEventListener("submit", checkout);
       render();
     }
