@@ -44,6 +44,7 @@
       <a href="/services/">Services</a>
       <a href="/contact/">Contact</a>
     </nav>
+    <a class="cart-link" href="/cart/" data-cart-link hidden>Cart <span class="cart-count" data-cart-count>0</span></a>
   </div>
 </header>
 <main id="main">
@@ -52,7 +53,7 @@
   <div class="wrap">
     <div class="label">Hardware</div>
     <h1>Hardware</h1>
-    <p class="lede">Nightkeep, the Ghostline serial sniffer, parts for low-voltage and security installers, and upgrades for 3D printers. Each part has an Order by email button that starts the order for you.</p>
+    <p class="lede">Nightkeep, the Ghostline serial sniffer, parts for low-voltage and security installers, and upgrades for 3D printers. Add what you need to your cart and check out once on Stripe's secure page.</p>
     <div class="btns"><a class="btn" href="#ghostline">Ghostline</a><a class="btn" href="#installer">Installer parts</a><a class="btn" href="/printer-upgrades/">Printer upgrades</a></div>
   </div>
 </section>
@@ -95,7 +96,7 @@
           <h3>Single to double gang adapter</h3>
           <p>Mounts a double-gang size device to the front of a single-gang masonry box, so a retrofit doesn't need a new box. Indoor use.</p>
           <div class="meta"><span class="price">$7.50</span></div>
-          <div class="buy"><a class="btn primary sm" data-pay="m1g2g" data-name="M1G-2G Single to double gang adapter" href="/contact/">Buy now</a></div>
+          <div class="buy"><button class="btn primary sm" type="button" data-add="m1g2g" data-name="M1G-2G Single to double gang adapter" data-cents="750">Add to cart</button></div>
         </div>
       </article>
       <article class="product" id="m675">
@@ -105,7 +106,7 @@
           <h3>Universal 6 in top mount</h3>
           <p>A 6 inch universal top mount with brass #6-32 threaded inserts and four pockets underneath for 10 x 3 mm magnets. Clips to the top of any 5 mm bar. A is high heat and outdoor rated, B is indoor rated.</p>
           <div class="meta"><span class="price">$5</span></div>
-          <div class="buy"><div class="variants"><a class="btn primary sm" data-pay="m675-a" data-name="M675-6 A" href="/contact/">Buy M675-6 A</a><a class="btn sm" data-pay="m675-b" data-name="M675-6 B" href="/contact/">Buy M675-6 B</a></div></div>
+          <div class="buy"><div class="variants"><button class="btn primary sm" type="button" data-add="m675-a" data-name="M675-6 A, outdoor rated" data-cents="500">Add M675-6 A</button><button class="btn sm" type="button" data-add="m675-b" data-name="M675-6 B, indoor rated" data-cents="500">Add M675-6 B</button></div></div>
         </div>
       </article>
       <article class="product" id="kt-lk">
@@ -115,7 +116,7 @@
           <h3>12 VDC to dry contact board</h3>
           <p>Converts up to four 12 VDC outputs into dry contact closures. Made for Kantech KT-4 access control hardware, and works with any 12 VDC output. Five standoff points for Altronix magnetic mounts.</p>
           <div class="meta"><span class="price">$15</span></div>
-          <div class="buy"><a class="btn primary sm" data-pay="kt-lk-14" data-name="KT-LK-1/4 12 VDC to dry contact board" href="/contact/">Buy now</a></div>
+          <div class="buy"><button class="btn primary sm" type="button" data-add="kt-lk-14" data-name="KT-LK-1/4 12 VDC to dry contact board" data-cents="1500">Add to cart</button></div>
         </div>
       </article>
       <article class="product" id="db9f">
@@ -125,7 +126,7 @@
           <h3>Female breakout, tool-free</h3>
           <p>A compact DB9 female breakout with a ground and shield connection. Strip 26 to 18 AWG wire and push it into the spring terminals for pins 1 to 9. No tools, no soldering.</p>
           <div class="meta"><span class="price">$7</span></div>
-          <div class="buy"><a class="btn primary sm" data-pay="db9f" data-name="DB9F Female breakout, tool-free" href="/contact/">Buy now</a></div>
+          <div class="buy"><button class="btn primary sm" type="button" data-add="db9f" data-name="DB9F Female breakout, tool-free" data-cents="700">Add to cart</button></div>
         </div>
       </article>
       <article class="product" id="telecor">
@@ -133,9 +134,9 @@
         <div class="body">
           <span class="sku">Telecor e-Series</span>
           <h3>Drill template</h3>
-          <p>Marks the holes for a Telecor eSBM or any other e-Series 6 inch appliance, with a shelf that holds a 6 inch level while you mark and drill. Reusable.</p>
+          <p>Marks the holes for a Telecor eSBM or any other e-Series 6 inch appliance, with a shelf that holds a 6 inch level while you mark and drill. Reusable. Black, red, white or pink.</p>
           <div class="meta"><span class="price">$6</span></div>
-          <div class="buy"><a class="btn primary sm" data-pay="telecor" data-name="Telecor e-Series Drill template" href="/contact/">Buy now</a></div>
+          <div class="buy"><label class="vh" for="telecor-color">Color</label><select class="variant" id="telecor-color" data-variant><option value="telecor-black" data-name="Telecor e-Series drill template, black" data-cents="600">Black</option><option value="telecor-red" data-name="Telecor e-Series drill template, red" data-cents="600">Red</option><option value="telecor-white" data-name="Telecor e-Series drill template, white" data-cents="650">White ($6.50)</option><option value="telecor-pink" data-name="Telecor e-Series drill template, pink" data-cents="600">Pink</option></select><button class="btn primary sm" type="button" data-add="telecor-black" data-name="Telecor e-Series drill template, black" data-cents="600">Add to cart</button></div>
         </div>
       </article>
     </div>
@@ -163,10 +164,10 @@
     <div class="label">Ordering</div>
     <h2>How ordering works</h2>
     <ol class="steps">
-      <li><b>Pick a part</b>Use the Order by email button on a part, or send one email for several parts.</li>
-      <li><b>Confirm and pay</b>You get a reply with the total, shipping and how to pay.</li>
+      <li><b>Fill your cart</b>Add as many parts as you need, then check out once. Free shipping at $100.</li>
+      <li><b>Pay securely</b>Card, Apple Pay or Google Pay on Stripe's secure checkout page. nonfinite never sees your card.</li>
       <li><b>Made to order</b>Most parts are printed or built after you order. Lead time is a few business days.</li>
-      <li><b>Shipped</b>Ships from Marietta, GA, with tracking by email. Local pickup on request.</li>
+      <li><b>Shipped</b>Ships from Marietta, GA, with tracking by email.</li>
     </ol>
   </div>
 </section>
@@ -181,7 +182,7 @@
     <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
     <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
-    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite (SmartwareIO, LLC)</span><span>Checkout is handled by Stripe.</span></div>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>

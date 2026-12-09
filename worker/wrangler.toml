@@ -1,0 +1,12 @@
+# Optional: deploy from the command line with `npx wrangler deploy` in this folder.
+# The dashboard route in README.md does the same thing with no tools to install.
+name = "nonfinite-cart"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
+
+# The Stripe key is a secret, never put it in this file:
+#   npx wrangler secret put STRIPE_KEY
