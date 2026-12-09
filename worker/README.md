@@ -17,7 +17,8 @@ To sell a new product: add it to `PRODUCTS`, add a button in the site generator 
 ## Settings in `CONFIG`
 
 - Shipping: flat $15 UPS Ground, free when the subtotal before tax is $100 or more. No local pickup.
-- Sales tax: 6% on orders shipping to Georgia. The Worker creates this tax rate in Stripe the first time it's needed.
+- Sales tax: Stripe Tax, worked out from the buyer's shipping address. It charges tax only in states listed under
+  Stripe > Tax > Registrations (add Georgia). Stripe Tax costs about 0.5% per order. Needs the head office address in Stripe > Settings > Tax.
 - After paying, Stripe sends the buyer to `https://nonfinite.io/cart/?paid=1`, which empties the cart.
 
 ## Deploy (dashboard, no tools)
@@ -33,7 +34,7 @@ Check it: `https://nonfinite-cart.<subdomain>.workers.dev/products` lists every 
 ## Stripe key
 
 Stripe dashboard > Developers > API keys > Create restricted key, with only these permissions:
-**Checkout Sessions: Write** and **Tax Rates: Write**. Start with a test-mode key (`rk_test_...`) to try
+**Checkout Sessions: Write**. Start with a test-mode key (`rk_test_...`) to try
 checkout with Stripe's test card 4242 4242 4242 4242, then replace it with the live key (`rk_live_...`).
 The key only ever goes into the Cloudflare secret: never in a file, a commit or a chat.
 

@@ -1,7 +1,7 @@
 /* nonfinite cart checkout: a Cloudflare Worker between nonfinite.io and Stripe.
 
    GET  /products   price and availability for every product the site sells
-   POST /checkout   { items: [{ key, qty }], state: "GA", attempt: "<random id per click>" }
+   POST /checkout   { items: [{ key, qty }], attempt: "<random id per click>" }
                     -> { url } of a Stripe-hosted checkout page for the whole cart
    GET  /order?session_id=cs_...   -> { status, paid } so the thank-you page only says
                     thanks once Stripe confirms the payment
@@ -12,7 +12,9 @@
 
    Settings (Cloudflare dashboard > Worker > Settings > Variables and secrets):
      STRIPE_KEY      secret, a Stripe restricted key (rk_live_... or rk_test_...) with
-                     Checkout Sessions: Write and Tax Rates: Write. Required for checkout.
+                     Checkout Sessions: Write. Required for checkout.
+   Sales tax: Stripe Tax works it out from the shipping address. It only charges tax in
+   states added under Stripe > Tax > Registrations (Georgia).
      ALLOWED_ORIGINS comma list, default "https://nonfinite.io,https://www.nonfinite.io"
 */
 
@@ -33,7 +35,7 @@ const PRODUCTS = {
 
 const CONFIG = {
   shipping: { name: "UPS Ground, insured, with tracking", cents: 1500, freeFromCents: 10000 }, // free at $100+ before tax
-  tax: { name: "Sales tax", percent: 6, states: ["GA"] },   // charged when shipping to these states
+  taxCodes: { product: "txcd_99999999", shipping: "txcd_92010001" },  // general tangible goods; shipping
   successUrl: "https://nonfinite.io/cart/?paid=1&session_id={CHECKOUT_SESSION_ID}",
   cancelUrl: "https://nonfinite.io/cart/",
   supportEmail: "sales@nonfinite.io",
@@ -41,7 +43,6 @@ const CONFIG = {
   maxLines: 20,
 };
 
-const STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
 
 export default {
   async fetch(request, env) {
@@ -59,7 +60,7 @@ export default {
     try {
       if (path === "/products" && request.method === "GET") {
         return json({ products: catalog(), checkout: !!env.STRIPE_KEY, shipping_cents: CONFIG.shipping.cents,
-                      free_shipping_from_cents: CONFIG.shipping.freeFromCents, tax_states: CONFIG.tax.states, tax_percent: CONFIG.tax.percent },
+                      free_shipping_from_cents: CONFIG.shipping.freeFromCents },
                     200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/order" && request.method === "GET") {
@@ -112,23 +113,6 @@ async function stripe(env, method, path, body, idempotencyKey) {
   return data;
 }
 
-// The sales tax rate in Stripe. Made once on first use, then found again by its metadata tag.
-let taxRateId = null;
-async function taxRate(env) {
-  if (taxRateId) return taxRateId;
-  const tag = `nf-${CONFIG.tax.states.join("-")}-${CONFIG.tax.percent}`.toLowerCase();
-  const list = await stripe(env, "GET", "/v1/tax_rates?active=true&limit=100");
-  let rate = (list.data || []).find(t => t.metadata && t.metadata.nonfinite === tag);
-  if (!rate) {
-    rate = await stripe(env, "POST", "/v1/tax_rates", {
-      display_name: CONFIG.tax.name, percentage: CONFIG.tax.percent, inclusive: false,
-      country: "US", state: CONFIG.tax.states[0], jurisdiction: CONFIG.tax.states.join(", "),
-      tax_type: "sales_tax", metadata: { nonfinite: tag },
-    }, "nf-tax-rate-" + tag);
-  }
-  return (taxRateId = rate.id);
-}
-
 async function checkout(request, env, json) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "Bad request." }, 400); }
@@ -141,9 +125,6 @@ async function checkout(request, env, json) {
   if (!lines.size) return json({ error: "Your cart is empty." }, 400);
   if (lines.size > CONFIG.maxLines) return json({ error: "That's a big order. Please email " + CONFIG.supportEmail + " for a quote." }, 400);
 
-  const state = String(body.state || "").toUpperCase();
-  if (!STATES.has(state)) return json({ error: "Choose the state you're shipping to." }, 400);
-
   const live = catalog();
   const problems = [];
   for (const [key, qty] of lines) {
@@ -155,28 +136,29 @@ async function checkout(request, env, json) {
 
   const subtotal = [...lines].reduce((t, [key, qty]) => t + PRODUCTS[key].cents * qty, 0);
   const freeShip = subtotal >= CONFIG.shipping.freeFromCents;
-  const tax = CONFIG.tax.states.includes(state) ? await taxRate(env) : null;
 
   // A retried click (same attempt id and same cart) gets the same session back instead of a new one.
   const attempt = /^[A-Za-z0-9-]{8,64}$/.test(String(body.attempt || "")) ? body.attempt : crypto.randomUUID();
-  const cartKey = [...lines].map(([k, q]) => k + "x" + q).join(".") + "." + state;
+  const cartKey = [...lines].map(([k, q]) => k + "x" + q).join(".");
   const session = await stripe(env, "POST", "/v1/checkout/sessions", {
     mode: "payment",
     success_url: CONFIG.successUrl,
     cancel_url: CONFIG.cancelUrl,
     line_items: [...lines].map(([key, qty]) => ({
       quantity: qty,
-      price_data: { currency: "usd", unit_amount: PRODUCTS[key].cents, product_data: { name: PRODUCTS[key].name, metadata: { key } } },
-      tax_rates: tax ? [tax] : undefined,
+      price_data: { currency: "usd", unit_amount: PRODUCTS[key].cents, tax_behavior: "exclusive",
+                    product_data: { name: PRODUCTS[key].name, tax_code: CONFIG.taxCodes.product, metadata: { key } } },
     })),
     shipping_address_collection: { allowed_countries: ["US"] },
     shipping_options: [{ shipping_rate_data: {
       type: "fixed_amount", display_name: (freeShip ? "Free shipping, " : "") + CONFIG.shipping.name,
       fixed_amount: { amount: freeShip ? 0 : CONFIG.shipping.cents, currency: "usd" },
+      tax_behavior: "exclusive", tax_code: CONFIG.taxCodes.shipping,
     } }],
+    automatic_tax: { enabled: true },
     phone_number_collection: { enabled: true },
-    metadata: { ship_state: state, source: "nonfinite.io cart" },
-    payment_intent_data: { description: "nonfinite.io order", metadata: { ship_state: state } },
+    metadata: { source: "nonfinite.io cart" },
+    payment_intent_data: { description: "nonfinite.io order" },
   }, "nf-checkout-" + attempt + "-" + cartKey.slice(0, 100));
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return json({ url: session.url });

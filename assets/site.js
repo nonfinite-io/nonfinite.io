@@ -114,7 +114,7 @@ function makeCart() {
   const KEY = "nf-cart";
   const $ = (sel, root = document) => root.querySelector(sel);
   const money = c => "$" + (c / 100).toFixed(2);
-  let live = null;          // { products, shipping_cents, tax_states, tax_percent } from the Worker
+  let live = null;          // { products, shipping_cents, free_shipping_from_cents } from the Worker
   let toastTimer;
 
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -210,32 +210,26 @@ function makeCart() {
     if (!form) return;
     const lines = read();
     const shipC = live ? live.shipping_cents : 1500;
-    const taxStates = live ? live.tax_states : ["GA"];
-    const taxPct = live ? live.tax_percent : 6;
     const sub = lines.reduce((t, l) => t + l.cents * l.qty, 0);
     const freeFrom = live ? live.free_shipping_from_cents : 10000;
     const ship = sub >= freeFrom ? 0 : shipC;
     const hint = $("[data-free-ship]");
     if (hint) hint.textContent = ship ? `Add ${money(freeFrom - sub)} more for free shipping.` : "You get free shipping.";
-    const taxed = taxStates.includes(form.state.value);
-    const tax = taxed ? Math.round(sub * taxPct / 100) : 0;
     $("[data-sum-sub]").textContent = money(sub);
     $("[data-sum-ship]").textContent = ship ? money(ship) : "Free";
-    $("[data-sum-tax]").textContent = !form.state.value ? "Choose a state" : money(tax);
-    $("[data-sum-total]").textContent = money(sub + ship + tax);
+    $("[data-sum-total]").textContent = money(sub + ship);
   }
 
   async function checkout(e) {
     e.preventDefault();
     const form = e.currentTarget, msg = $("[data-cart-msg]"), btn = $("[data-checkout]");
-    if (!form.state.value) { msg.textContent = "Choose the state you're shipping to."; form.state.focus(); return; }
     const attempt = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
     btn.disabled = true; btn.textContent = "Opening secure checkout...";
     msg.textContent = "";
     try {
       const r = await fetch(SITE.cart.replace(/\/$/, "") + "/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), state: form.state.value, attempt }),
+        body: JSON.stringify({ items: read().map(l => ({ key: l.key, qty: l.qty })), attempt }),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.url) { location.href = data.url; return; }
@@ -266,7 +260,6 @@ function makeCart() {
   function setup() {
     const form = $("[data-cart-form]");
     if (form) {
-      form.addEventListener("change", e => { if (e.target.name === "state") totals(); });
       form.addEventListener("submit", checkout);
       render();
     }
