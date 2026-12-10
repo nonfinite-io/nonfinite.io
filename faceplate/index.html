@@ -54,10 +54,10 @@
     <div>
       <div class="label ion">Software / Free and open source</div>
       <h1>faceplate</h1>
-      <p class="lede">An Android app that turns any tablet on Android 9 or newer, Amazon Fire tablets included, into a Home Assistant wall panel. It shows up in Home Assistant as a real MQTT device with every setting exposed, and its camera becomes an ONVIF network camera your recorder can find. No cloud, no internet needed.</p>
+      <p class="lede">An Android app that turns any tablet on Android 9 or newer, Amazon Fire tablets included, into a Home Assistant wall panel. It shows up in Home Assistant as a real MQTT device with every setting exposed, and its camera becomes an ONVIF network camera your recorder can find. Updates come from Home Assistant, so the tablet never needs the internet, not even to stay patched.</p>
       <div class="btns"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a></div>
       <ul class="chips">
-        <li>MQTT discovery</li><li>ONVIF camera</li><li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li>
+        <li>MQTT discovery</li><li>ONVIF camera</li><li>Offline updates</li><li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li>
       </ul>
     </div>
     <div class="term fp-term" aria-label="Example: make the tablet speak from Home Assistant">
@@ -73,12 +73,12 @@
   </div>
 </section>
 
-<section class="band alt" id="big-two">
+<section class="band alt" id="big-three">
   <div class="wrap">
-    <div class="label">The big two</div>
-    <h2>A Home Assistant device and a network camera, in one old tablet</h2>
-    <p class="intro">faceplate does more than show a web page. It bolts the tablet into Home Assistant over MQTT and turns its camera into one your recorder can use.</p>
-    <div class="grid two">
+    <div class="label">The big three</div>
+    <h2>A Home Assistant device, a network camera, and updates that never need the internet</h2>
+    <p class="intro">faceplate does more than show a web page. It bolts the tablet into Home Assistant over MQTT, turns its camera into one your recorder can use, and takes its updates from Home Assistant so the tablet can stay off the internet for good.</p>
+    <div class="grid">
       <div class="card fp-big">
         <div class="label ion">MQTT / Home Assistant</div>
         <h3>Shows up as a real device, in seconds</h3>
@@ -99,6 +99,17 @@
           <li><b>Snapshots and Motion JPEG</b> for anything that wants a still or a simple feed.</li>
           <li><b>Tuned from the tablet</b>: picture size, frame rate, bit rate and ports.</li>
           <li><b>Behind a login.</b> The stream is off until you set a user name and password, and ten wrong logins lock an address out for five minutes.</li>
+        </ul>
+      </div>
+      <div class="card fp-big">
+        <div class="label ion">Updates from Home Assistant</div>
+        <h3>Stays current with no internet access</h3>
+        <p>By design, new versions reach the tablet through Home Assistant, not from the internet. The faceplate integration fetches each release, and the tablet installs it from Home Assistant over your home network. Block the tablet from the internet entirely and it still gets new features and security patches.</p>
+        <ul class="fp-list">
+          <li><b>An update entity</b> on the device page shows the installed and newest version, with an Install button. Automate it like any other update.</li>
+          <li><b>Signed releases</b> with a SHA-256 checksum, and the update files sit behind the Home Assistant login.</li>
+          <li><b>No cable after day one.</b> The APK goes on once over ADB, and every version after that arrives over Wi-Fi.</li>
+          <li><b>Settings come along too.</b> Backups go to Home Assistant once a day, and a new tablet restores them in two taps.</li>
         </ul>
       </div>
     </div>
