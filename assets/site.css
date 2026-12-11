@@ -231,3 +231,5 @@ body.nk h1,body.nk h2{font-family:var(--display);font-weight:400;letter-spacing:
 .steps code{font:13px/20px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:2px;padding:0 4px}
 .fp-big h3{font-size:26px;line-height:32px;margin-top:8px}
 .fp-big .fp-list{margin-top:8px}
+.fp-shot img{filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.shots + .shots{margin-top:32px}

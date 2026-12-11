@@ -13,21 +13,21 @@
 <meta property="og:title" content="faceplate, a free Home Assistant wall panel app for Android tablets | nonfinite">
 <meta property="og:description" content="faceplate is a free, open source Android app that turns any Android 9+ tablet, including Amazon Fire tablets on Fire OS 7+, into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud.">
 <meta property="og:url" content="https://nonfinite.io/faceplate/">
-<meta property="og:image" content="https://nonfinite.io/assets/img/og/home.jpg">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta property="og:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="faceplate, a free Home Assistant wall panel app for Android tablets | nonfinite">
 <meta name="twitter:description" content="faceplate is a free, open source Android app that turns any Android 9+ tablet, including Amazon Fire tablets on Fire OS 7+, into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud.">
-<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/home.jpg">
-<meta name="twitter:image:alt" content="nonfinite: Build past the limit. Hardware, software and prototyping services.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
+<meta name="twitter:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
 <meta name="theme-color" content="#0c0f12">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"faceplate","description":"faceplate is a free, open source Android app that turns any Android 9+ tablet, including Amazon Fire tablets on Fire OS 7+, into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud.","url":"https://nonfinite.io/faceplate/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 9 or newer, Fire OS 7 or newer","isAccessibleForFree":true,"license":"Open source","publisher":{"@id":"https://nonfinite.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"faceplate","item":"https://nonfinite.io/faceplate/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"faceplate","description":"faceplate is a free, open source Android app that turns any Android 9+ tablet, including Amazon Fire tablets on Fire OS 7+, into a Home Assistant wall panel: full-screen dashboard, wake on approach, spoken alerts, MQTT entities, no cloud.","url":"https://nonfinite.io/faceplate/","applicationCategory":"UtilitiesApplication","screenshot":"https://nonfinite.io/assets/img/faceplate/dashboard.webp","image":"https://nonfinite.io/assets/img/og/faceplate.jpg","operatingSystem":"Android 9 or newer, Fire OS 7 or newer","isAccessibleForFree":true,"license":"Open source","publisher":{"@id":"https://nonfinite.io/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"faceplate","item":"https://nonfinite.io/faceplate/"}]}]}</script>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -55,21 +55,15 @@
       <div class="label ion">Software / Free and open source</div>
       <h1>faceplate</h1>
       <p class="lede">An Android app that turns any tablet on Android 9 or newer, Amazon Fire tablets included, into a Home Assistant wall panel. It shows up in Home Assistant as a real MQTT device with every setting exposed, and its camera becomes an ONVIF network camera your recorder can find. Updates come from Home Assistant, so the tablet never needs the internet, not even to stay patched.</p>
-      <div class="btns"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate#install" rel="noopener">Install guide</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a></div>
+      <div class="btns"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/install.md" rel="noopener">Install guide</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a></div>
       <ul class="chips">
         <li>MQTT discovery</li><li>ONVIF camera</li><li>Offline updates</li><li>Free</li><li>Open source</li><li>Android 9 and up</li><li>Fire OS 7 and up</li>
       </ul>
     </div>
-    <div class="term fp-term" aria-label="Example: make the tablet speak from Home Assistant">
-      <div class="label" style="margin-bottom:12px">automation.yaml</div>
-<pre class="yaml"><span class="m"># Make the tablet say it out loud</span>
-<b>action</b>: notify.send_message
-<b>target</b>:
-  <b>entity_id</b>: notify.kitchen_tablet_speak
-<b>data</b>:
-  <b>message</b>: "Someone is at the front door."
-<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></pre>
-    </div>
+    <figure class="fp-shot" style="margin:0">
+      <img src="/assets/img/faceplate/dashboard.webp" width="1600" height="1081" alt="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard with front door and driveway cameras, lights, weather and a waste calendar">
+      <figcaption class="cap">A kitchen dashboard on a Fire HD 10. Camera snapshots are real, plate blurred.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -89,6 +83,7 @@
           <li><b>Talk through it</b> with notify entities that speak a line, show a message card or play a chime.</li>
           <li><b>Every setting works both ways.</b> Change it on the tablet or in Home Assistant and the other side follows. Secrets never travel over MQTT.</li>
         </ul>
+        <a class="arrow more" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/home-assistant.md" rel="noopener">&gt; Home Assistant docs</a>
       </div>
       <div class="card fp-big">
         <div class="label ion">ONVIF / RTSP camera</div>
@@ -100,6 +95,7 @@
           <li><b>Tuned from the tablet</b>: picture size, frame rate, bit rate and ports.</li>
           <li><b>Behind a login.</b> The stream is off until you set a user name and password, and ten wrong logins lock an address out for five minutes.</li>
         </ul>
+        <a class="arrow more" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/camera-stream.md" rel="noopener">&gt; Camera stream and Blue Iris setup</a>
       </div>
       <div class="card fp-big">
         <div class="label ion">Updates from Home Assistant</div>
@@ -111,7 +107,24 @@
           <li><b>Install once.</b> Download the APK on the tablet, or put it on once over ADB if the tablet is offline. Every version after that arrives from Home Assistant over Wi-Fi.</li>
           <li><b>Settings come along too.</b> Backups go to Home Assistant once a day, and a new tablet restores them in two taps.</li>
         </ul>
+        <a class="arrow more" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/updates.md" rel="noopener">&gt; How updates reach the tablet</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="label">On the wall</div>
+    <h2>Dashboard by day, a dim clock by night</h2>
+    <p class="intro">After an idle time the dashboard gives way to a black screensaver with an optional clock, then the screen goes off. Walk up, make a sound or turn on the lights and the dashboard is back.</p>
+    <div class="shots">
+      <figure class="shot fp-shot"><img src="/assets/img/faceplate/screensaver.webp" width="1600" height="1081" loading="lazy" alt="faceplate screensaver: a dim 9:41 PM clock on a black screen"><figcaption><b>Screensaver clock.</b> Black, dim and easy on a dark kitchen. Brightness follows the room or a schedule.</figcaption></figure>
+      <figure class="shot fp-shot"><img loading="lazy" src="/assets/img/faceplate/dashboard.webp" width="1600" height="1081" alt="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard with front door and driveway cameras, lights, weather and a waste calendar"><figcaption><b>Your dashboard, full screen.</b> No browser bars, the login survives reboots, and the page retries on its own if Home Assistant is away.</figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="/assets/img/faceplate/camera-front-door.webp" width="800" height="496" loading="lazy" style="border-radius:4px" alt="Doorbell camera snapshot of a driveway with a parked car, plate blurred"><figcaption><b>Doorbell snapshot.</b> Home Assistant camera tiles refresh right on the dashboard.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/faceplate/camera-driveway.webp" width="800" height="496" loading="lazy" style="border-radius:4px" alt="Driveway camera frame showing a parked car"><figcaption><b>Driveway camera.</b> The same tile as on the dashboard above.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -132,6 +145,7 @@
       <div class="card"><div class="label">Kiosk</div><h3>It always comes back</h3><p>Starts at boot and returns to the dashboard when someone presses Home. Settings hide behind a tap pattern you choose and an optional PIN.</p></div>
       <div class="card"><div class="label">Updates and backup</div><h3>No cable after day one</h3><p>New versions install from Home Assistant. Settings back up to Home Assistant once a day, and a new tablet can restore them in two taps.</p></div>
     </div>
+    <p style="margin-top:24px"><a class="arrow" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/features.md" rel="noopener">&gt; Every feature in detail</a></p>
   </div>
 </section>
 
@@ -187,6 +201,16 @@
       <h2>What shows up on the device page</h2>
       <p class="intro">The tablet appears under MQTT within seconds, named after the tablet. Readings refresh every 10 s. Motion, sound and bumps arrive at once.</p>
       <p class="intro">Secrets never travel over MQTT. The access token, the MQTT password and the settings PIN stay on the tablet.</p>
+      <div class="term fp-term" style="margin-top:8px" aria-label="Example: make the tablet speak from Home Assistant">
+        <div class="label" style="margin-bottom:12px">automation.yaml</div>
+<pre class="yaml"><span class="m"># Make the tablet say it out loud</span>
+<b>action</b>: notify.send_message
+<b>target</b>:
+  <b>entity_id</b>: notify.kitchen_tablet_speak
+<b>data</b>:
+  <b>message</b>: "Someone is at the front door."
+<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></pre>
+      </div>
     </div>
     <table class="stack" style="margin-top:0">
       <thead><tr><th>Kind</th><th>What you get</th></tr></thead>
@@ -250,7 +274,7 @@
   <div class="wrap">
     <div class="label">06 / Install</div>
     <h2>Install once, update from Home Assistant</h2>
-    <p class="intro">You'll need a tablet on Android 9 or newer, Home Assistant, and an MQTT broker such as the Mosquitto add-on. The APK is on the <a href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">latest GitHub release</a>, and the source is at <a href="https://github.com/nonfinite-io/faceplate" rel="noopener">github.com/nonfinite-io/faceplate</a>. The full steps are in the <a href="https://github.com/nonfinite-io/faceplate#install" rel="noopener">install guide</a>.</p>
+    <p class="intro">You'll need a tablet on Android 9 or newer, Home Assistant, and an MQTT broker such as the Mosquitto add-on. The APK is on the <a href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">latest GitHub release</a>, and the source is at <a href="https://github.com/nonfinite-io/faceplate" rel="noopener">github.com/nonfinite-io/faceplate</a>. The full steps are in the <a href="https://github.com/nonfinite-io/faceplate/blob/main/docs/install.md" rel="noopener">install guide</a>.</p>
     <ol class="steps">
       <li><b>Install the APK</b>If the tablet is online, open the <a href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">latest release</a> in its browser, download the APK and open it. If it's offline, turn on ADB debugging and run <code>adb install faceplate.apk</code>. Either way, you only do this once.</li>
       <li><b>Point it at your house</b>Enter the dashboard address, a long-lived access token and the MQTT login. Use a dedicated, non-admin Home Assistant user.</li>
@@ -286,7 +310,7 @@
     </div>
     <div>
       <p class="intro">If the tablet is online, open the latest release in its browser and download the APK. If it's offline, install it with <code>adb install faceplate.apk</code>. Questions and bug reports go in the GitHub issues.</p>
-      <div class="btns" style="margin-top:24px"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate#install" rel="noopener">Install guide</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a><a class="btn" href="https://github.com/nonfinite-io/faceplate/issues" rel="noopener">Report an issue</a></div>
+      <div class="btns" style="margin-top:24px"><a class="btn primary" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/install.md" rel="noopener">Install guide</a><a class="btn" href="https://github.com/nonfinite-io/faceplate" rel="noopener">View the source</a><a class="btn" href="https://github.com/nonfinite-io/faceplate/issues" rel="noopener">Report an issue</a></div>
     </div>
   </div>
 </section>
