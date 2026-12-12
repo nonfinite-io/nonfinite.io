@@ -233,3 +233,9 @@ body.nk h1,body.nk h2{font-family:var(--display);font-weight:400;letter-spacing:
 .fp-big .fp-list{margin-top:8px}
 .fp-shot img{filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
 .shots + .shots{margin-top:32px}
+.fp-set{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.fp-set img{width:100%;height:auto}
+.fp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin-top:32px}
+.fp-tabs .shot figcaption{font-size:14px;line-height:20px;margin-top:0}
+@media (max-width:900px){.fp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fp-tabs{grid-template-columns:minmax(0,1fr)}}

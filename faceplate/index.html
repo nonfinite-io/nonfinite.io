@@ -74,6 +74,7 @@
     <p class="intro">faceplate does more than show a web page. It bolts the tablet into Home Assistant over MQTT, turns its camera into one your recorder can use, and takes its updates from Home Assistant so the tablet can stay off the internet for good.</p>
     <div class="grid">
       <div class="card fp-big">
+        <a class="fp-set" href="/assets/img/faceplate/settings/home-assistant.webp"><img src="/assets/img/faceplate/settings/home-assistant.webp" width="1440" height="900" loading="lazy" alt="faceplate Home Assistant settings tab: Home Assistant address and token, MQTT link switched on and connected, broker, device name and entity ids"></a>
         <div class="label ion">MQTT / Home Assistant</div>
         <h3>Shows up as a real device, in seconds</h3>
         <p>No YAML and no custom component to get started. faceplate uses Home Assistant's own MQTT discovery, so the tablet appears on its own device page, named after the tablet, with dozens of entities ready for dashboards and automations.</p>
@@ -86,6 +87,7 @@
         <a class="arrow more" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/home-assistant.md" rel="noopener">&gt; Home Assistant docs</a>
       </div>
       <div class="card fp-big">
+        <a class="fp-set" href="/assets/img/faceplate/settings/camera-stream-3.webp"><img src="/assets/img/faceplate/settings/camera-stream-3.webp" width="1440" height="900" loading="lazy" alt="faceplate Camera stream settings: picture size, frame rate, bit rate, sound, RTSP and pictures ports, and the ONVIF switch for recorders"></a>
         <div class="label ion">ONVIF / RTSP camera</div>
         <h3>Your recorder finds it like any IP camera</h3>
         <p>Switch on the camera stream and the tablet's camera becomes a network camera on your home network. It answers ONVIF camera searches, so Blue Iris and other recorders can discover it and set it up for you.</p>
@@ -98,6 +100,7 @@
         <a class="arrow more" href="https://github.com/nonfinite-io/faceplate/blob/main/docs/camera-stream.md" rel="noopener">&gt; Camera stream and Blue Iris setup</a>
       </div>
       <div class="card fp-big">
+        <a class="fp-set" href="/assets/img/faceplate/settings/backup-updates-2.webp"><img src="/assets/img/faceplate/settings/backup-updates-2.webp" width="1440" height="900" loading="lazy" alt="faceplate Backup and updates settings: app version, check for updates, update file from Home Assistant, and backups to restore"></a>
         <div class="label ion">Updates from Home Assistant</div>
         <h3>Stays current with no internet access</h3>
         <p>By design, new versions reach the tablet through Home Assistant, not from the internet. The faceplate integration fetches each release, and the tablet installs it from Home Assistant over your home network. Block the tablet from the internet entirely and it still gets new features and security patches.</p>
@@ -234,22 +237,20 @@
     <div class="label">04 / Settings</div>
     <h2>Ten tabs, opened with five taps</h2>
     <p class="intro">Five quick taps in the top-left corner open the settings. You can move the spot, change the count and add a PIN. Ten taps in the top-left corner always work.</p>
-    <table class="stack">
-      <thead><tr><th>Tab</th><th>What is in it</th></tr></thead>
-      <tbody>
-        <tr><td>Dashboard</td><td>The address of the page the tablet shows</td></tr>
-        <tr><td>Screen</td><td>Brightness, auto brightness, the screensaver and its clock, the idle timers, and what "off" means</td></tr>
-        <tr><td>Wake &amp; sensors</td><td>Wake on movement, sound and light change, with live graphs for picking thresholds. Which sensors report to Home Assistant</td></tr>
-        <tr><td>Camera stream</td><td>The stream switch, its login, the addresses for the recorder, picture size, frame rate, bit rate and ports</td></tr>
-        <tr><td>Power saving</td><td>The switch, the schedule, the battery triggers and what each one turns down</td></tr>
-        <tr><td>Home Assistant</td><td>The Home Assistant address, the access token and the MQTT link</td></tr>
-        <tr><td>Speech</td><td>Which engine speaks, the voice and language, speed and pitch, and a test button</td></tr>
-        <tr><td>Kiosk</td><td>Kiosk mode, return to the kiosk, display-off permission, the battery exemption, the PIN and the settings tap spot</td></tr>
-        <tr><td>Backup &amp; updates</td><td>Back up now, automatic backups, app updates, and restore from a list of backups</td></tr>
-        <tr><td>About</td><td>The app version and the tablet's details</td></tr>
-      </tbody>
-    </table>
     <p class="small" style="margin-top:16px">Most tabs end with a "Load defaults for this section" button. It never touches a token, a password, the PIN or the connection to Home Assistant.</p>
+    <div class="fp-tabs">
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/dashboard.webp"><img src="/assets/img/faceplate/settings/dashboard.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Dashboard tab"></a><figcaption><b>Dashboard.</b> The address of the page the tablet shows.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/screen.webp"><img src="/assets/img/faceplate/settings/screen.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Screen tab"></a><figcaption><b>Screen.</b> Brightness, auto brightness, the screensaver and its clock, the idle timers, and what "off" means.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/wake-sensors.webp"><img src="/assets/img/faceplate/settings/wake-sensors.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Wake and sensors tab"></a><figcaption><b>Wake &amp; sensors.</b> Wake on movement, sound and light change, with live graphs for picking thresholds. Which sensors report to Home Assistant.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/camera-stream.webp"><img src="/assets/img/faceplate/settings/camera-stream.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Camera stream tab"></a><figcaption><b>Camera stream.</b> The stream switch, its login, the addresses for the recorder, picture size, frame rate, bit rate and ports.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/power-saving.webp"><img src="/assets/img/faceplate/settings/power-saving.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Power saving tab"></a><figcaption><b>Power saving.</b> The switch, the schedule, the battery triggers and what each one turns down.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/home-assistant.webp"><img src="/assets/img/faceplate/settings/home-assistant.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Home Assistant tab"></a><figcaption><b>Home Assistant.</b> The Home Assistant address, the access token and the MQTT link.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/speech.webp"><img src="/assets/img/faceplate/settings/speech.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Speech tab"></a><figcaption><b>Speech.</b> Which engine speaks, the voice and language, speed and pitch, and a test button.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/kiosk.webp"><img src="/assets/img/faceplate/settings/kiosk.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Kiosk tab"></a><figcaption><b>Kiosk.</b> Kiosk mode, return to the kiosk, display-off permission, the battery exemption, the PIN and the settings tap spot.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/backup-updates.webp"><img src="/assets/img/faceplate/settings/backup-updates.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, Backup and updates tab"></a><figcaption><b>Backup &amp; updates.</b> Back up now, automatic backups, app updates, and restore from a list of backups.</figcaption></figure>
+      <figure class="shot"><a class="fp-set" href="/assets/img/faceplate/settings/about.webp"><img src="/assets/img/faceplate/settings/about.webp" width="1440" height="900" loading="lazy" alt="faceplate settings, About tab"></a><figcaption><b>About.</b> The app version and the tablet's details.</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:16px">Screenshots from a Fire HD 10. Addresses, user names and ids are blurred. Click one to see it full size.</p>
   </div>
 </section>
 
