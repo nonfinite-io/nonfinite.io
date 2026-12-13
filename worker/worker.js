@@ -31,6 +31,7 @@ const PRODUCTS = {
   "telecor-red":   { name: "Telecor e-Series drill template, red", cents: 600, stock: null },
   "telecor-white": { name: "Telecor e-Series drill template, white", cents: 650, stock: null },
   "telecor-pink":  { name: "Telecor e-Series drill template, pink", cents: 600, stock: null },
+  "ghostline":     { name: "Ghostline passive RS-232 sniffer", cents: 4900, stock: null },  // in stock; set a count here to cap it
   // Kobra Max kits: sold out (carried over from the old store so they can be switched back on)
   "kobra-max-mainboard":  { name: "Kobra Max Mainboard and Print Head Kit", cents: 3500, stock: 0, soldOut: true },
   "kobra-max-conversion": { name: "Kobra Max Conversion Board Kit", cents: 3500, stock: 0, soldOut: true },
