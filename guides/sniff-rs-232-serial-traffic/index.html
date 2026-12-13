@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to sniff RS-232 serial traffic between two devices | nonfinite</title>
+<meta name="description" content="Ways to capture RS-232 traffic between two devices: software port monitors, a DIY tap with two USB adapters, and an inline listen-only sniffer. Wiring, settings and how to read what you capture.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nonfinite.io/guides/sniff-rs-232-serial-traffic/">
+<meta property="og:site_name" content="nonfinite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to sniff RS-232 serial traffic between two devices | nonfinite">
+<meta property="og:description" content="Ways to capture RS-232 traffic between two devices: software port monitors, a DIY tap with two USB adapters, and an inline listen-only sniffer. Wiring, settings and how to read what you capture.">
+<meta property="og:url" content="https://nonfinite.io/guides/sniff-rs-232-serial-traffic/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/ghostline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ghostline inline RS-232 sniffer, a small black box with a DB9 connector">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to sniff RS-232 serial traffic between two devices | nonfinite">
+<meta name="twitter:description" content="Ways to capture RS-232 traffic between two devices: software port monitors, a DIY tap with two USB adapters, and an inline listen-only sniffer. Wiring, settings and how to read what you capture.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/ghostline.jpg">
+<meta name="twitter:image:alt" content="Ghostline inline RS-232 sniffer, a small black box with a DB9 connector">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to sniff RS-232 serial traffic between two devices","description":"Ways to capture RS-232 traffic between two devices: software port monitors, a DIY tap with two USB adapters, and an inline listen-only sniffer. Wiring, settings and how to read what you capture.","url":"https://nonfinite.io/guides/sniff-rs-232-serial-traffic/","image":"https://nonfinite.io/assets/img/og/ghostline.jpg","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@id":"https://nonfinite.io/#org"},"publisher":{"@id":"https://nonfinite.io/#org"},"mainEntityOfPage":"https://nonfinite.io/guides/sniff-rs-232-serial-traffic/","inLanguage":"en-US","about":{"@type":"Thing","name":"RS-232"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://nonfinite.io/guides/"},{"@type":"ListItem","position":3,"name":"How to sniff RS-232 serial traffic between two devices","item":"https://nonfinite.io/guides/sniff-rs-232-serial-traffic/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nightkeep/">Nightkeep</a>
+      <a href="/ghostline/">Ghostline</a>
+      <a href="/faceplate/">faceplate</a>
+      <a href="/printer-upgrades/">Printer Upgrades</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap">
+    <div class="label"><a href="/guides/">Guides</a></div>
+    <h1>How to sniff RS-232 serial traffic between two devices</h1>
+    <p class="lede">When a serial device won't talk to its controller, the fastest fix is to see what's actually on the wire, in both directions. Here are the ways to do it, what each one costs you, and how to read what you capture.</p>
+    <p class="small" style="margin-top:12px">nonfinite &middot; <time datetime="2026-12-13">December 13, 2026</time></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap article">
+    <h2>Know the wire first</h2>
+    <p>On a DB9 serial port, the three pins that matter most are <b>2</b> (receive data), <b>3</b> (transmit data) and <b>5</b> (signal ground), seen from the computer's (DTE) side. One device talks on pin 3, the other answers back on pin 2. A null-modem cable swaps 2 and 3, so &quot;transmit&quot; and &quot;receive&quot; depend on which end you look from.</p>
+    <p>RS-232 isn't logic level. A mark (logic 1) is a negative voltage and a space (logic 0) is positive, somewhere between 3 and 15 V either way. Don't connect a logic analyzer or a microcontroller pin straight to it without a level shifter.</p>
+
+    <h2>Option 1: a software port monitor</h2>
+    <p>If one end of the link is your own PC, a serial port monitor on that PC can log what goes in and out of the port. It costs nothing and needs no wiring. It only works when the PC is one of the two ends, though, and the timing you see is the operating system's, not the wire's. If the link is between two other devices, such as a panel and a controller, it can't help.</p>
+
+    <h2>Option 2: a DIY tap with two USB serial adapters</h2>
+    <p>Two USB-to-RS-232 adapters can listen to both directions:</p>
+    <ol>
+      <li>Break out the link with a pair of DB9 breakouts, or a tap cable.</li>
+      <li>Connect adapter A's receive pin to the line carrying one direction (pin 3), and adapter B's receive pin to the line carrying the other (pin 2).</li>
+      <li>Connect both adapters' ground to pin 5.</li>
+      <li>Leave both adapters' transmit pins <b>unconnected</b>, so you never drive the line.</li>
+      <li>Open both ports in a terminal at the link's settings and log each one.</li>
+    </ol>
+    <p>It works, but you get two separate logs with two separate clocks. Lining up who said what, and how long a device took to answer, is up to you. A tool-free <a href="/shop/db9f/">DB9F breakout</a> makes the wiring quicker.</p>
+
+    <h2>Option 3: an inline, listen-only sniffer</h2>
+    <p>A dedicated sniffer goes between the two ends of the link and records both directions on one timeline. <a href="/ghostline/">Ghostline</a>, which I make, is one: male DB9 on one end, female on the other, USB-C to a Windows PC. It's listen-only, so both devices keep talking as if it weren't there, and both directions are timestamped to the microsecond from a single clock. The app shows the two sides in two colors, in hex and ASCII side by side.</p>
+
+    <h2>Get the settings right</h2>
+    <p>A serial link has a baud rate, data bits, parity and stop bits, written like <b>9600 8N1</b>: 9600 baud, 8 data bits, no parity, 1 stop bit. 8N1 is the most common. 7E1 and 8E1 turn up on older and industrial gear. If the capture is garbage, the baud rate is the first suspect. Steady framing or parity errors point at the data bits, parity or stop bits.</p>
+
+    <h2>Read it as bytes, not text</h2>
+    <ul>
+      <li><b>Look at hex.</b> Many protocols are binary. ASCII alone hides the bytes that matter, and control characters like CR, LF, STX and ETX mark where messages start and end.</li>
+      <li><b>Use the gaps.</b> Devices pause between messages. Modbus RTU, for one, marks the end of a frame with a silence of at least 3.5 characters, so timestamps tell you where frames break.</li>
+      <li><b>Find the checksum.</b> Most protocols end a frame with one: CRC-16/MODBUS for Modbus RTU, an LRC for Modbus ASCII, XMODEM or CCITT CRCs, simple sums or an XOR. Once you know which one, a bad frame stands out.</li>
+      <li><b>Mark what you did.</b> Note the time when you press a button or open a valve, so you can match actions to messages later.</li>
+      <li><b>Watch the response time.</b> When a device answers late, or not at all, the gap between request and reply is often the whole story.</li>
+    </ul>
+
+    <h2>Save it for the ticket</h2>
+    <p>A timestamped capture exported to CSV is the evidence a vendor can't argue with. It shows exactly what was sent, what came back and when.</p>
+
+    <div class="btns" style="margin-top:32px"><a class="btn primary" href="/ghostline/">See Ghostline</a><a class="btn" href="/shop/db9f/">DB9F breakout</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
+    <div><h4>Software</h4><ul><li><a href="/faceplate/">faceplate</a></li><li><a href="/#software">Open source</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a Fire tablet into a Home Assistant wall panel, step by step | nonfinite</title>
+<meta name="description" content="Step by step: turn an Amazon Fire tablet (or any Android 9+ tablet) into a full-screen Home Assistant wall panel that wakes when you walk up, talks, and never needs the internet.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nonfinite.io/guides/fire-tablet-home-assistant-wall-panel/">
+<meta property="og:site_name" content="nonfinite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Turn a Fire tablet into a Home Assistant wall panel, step by step | nonfinite">
+<meta property="og:description" content="Step by step: turn an Amazon Fire tablet (or any Android 9+ tablet) into a full-screen Home Assistant wall panel that wakes when you walk up, talks, and never needs the internet.">
+<meta property="og:url" content="https://nonfinite.io/guides/fire-tablet-home-assistant-wall-panel/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turn a Fire tablet into a Home Assistant wall panel, step by step | nonfinite">
+<meta name="twitter:description" content="Step by step: turn an Amazon Fire tablet (or any Android 9+ tablet) into a full-screen Home Assistant wall panel that wakes when you walk up, talks, and never needs the internet.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
+<meta name="twitter:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to turn a Fire tablet into a Home Assistant wall panel","description":"Step by step: turn an Amazon Fire tablet (or any Android 9+ tablet) into a full-screen Home Assistant wall panel that wakes when you walk up, talks, and never needs the internet.","url":"https://nonfinite.io/guides/fire-tablet-home-assistant-wall-panel/","image":"https://nonfinite.io/assets/img/og/faceplate.jpg","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@id":"https://nonfinite.io/#org"},"publisher":{"@id":"https://nonfinite.io/#org"},"mainEntityOfPage":"https://nonfinite.io/guides/fire-tablet-home-assistant-wall-panel/","inLanguage":"en-US","about":{"@type":"SoftwareApplication","name":"faceplate","url":"https://nonfinite.io/faceplate/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://nonfinite.io/guides/"},{"@type":"ListItem","position":3,"name":"How to turn a Fire tablet into a Home Assistant wall panel","item":"https://nonfinite.io/guides/fire-tablet-home-assistant-wall-panel/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nightkeep/">Nightkeep</a>
+      <a href="/ghostline/">Ghostline</a>
+      <a href="/faceplate/">faceplate</a>
+      <a href="/printer-upgrades/">Printer Upgrades</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap">
+    <div class="label"><a href="/guides/">Guides</a></div>
+    <h1>How to turn a Fire tablet into a Home Assistant wall panel</h1>
+    <p class="lede">A cheap Fire tablet makes a great Home Assistant wall panel once it stops acting like a Fire tablet. Here is how I set mine up in the kitchen, from a blank tablet to a dashboard on the wall.</p>
+    <p class="small" style="margin-top:12px">nonfinite &middot; <time datetime="2026-12-13">December 13, 2026</time></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap article">
+    <h2>What you need</h2>
+    <ul>
+      <li><b>A tablet.</b> An Amazon Fire tablet on Fire OS 7 or newer, or any Android tablet on Android 9 or newer. Mine is a 2021 Fire HD 10.</li>
+      <li><b>Home Assistant</b>, reachable from the tablet on your home network.</li>
+      <li><b>An MQTT broker.</b> The Mosquitto add-on in Home Assistant is the easy choice.</li>
+      <li><b><a href="/faceplate/">faceplate</a></b>, the free, open source wall panel app I wrote for this. It shows your dashboard full screen and adds the tablet to Home Assistant as a device.</li>
+      <li><b>A mount and a power cable</b> long enough to reach the wall spot. A wall panel lives on the charger.</li>
+    </ul>
+
+    <h2>1. Make a dashboard for the wall</h2>
+    <p>Give the tablet its own dashboard instead of your everyday one. Big tiles, the few things you touch every day, and camera tiles if you have them. Note its address, for example <code>http://192.168.1.10:8123/lovelace-wall/0</code>. You'll type it into the tablet in step 4.</p>
+
+    <h2>2. Make a Home Assistant user for the tablet</h2>
+    <p>The tablet stores a login, so give it a dedicated user that is <b>not</b> an administrator. Sign in as that user, open the profile, then <b>Security &rarr; Long-lived access tokens</b>, and make a token. The token is used for speech through a Home Assistant voice. You also need an MQTT login: with the Mosquitto add-on, any Home Assistant user works.</p>
+
+    <h2>3. Install the app</h2>
+    <p>If the tablet is online, open the <a href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">latest faceplate release</a> in its browser, download the APK and open it. Fire OS asks you to allow installs from the browser the first time.</p>
+    <p>If you'd rather keep the tablet off the internet from day one, install over ADB instead. On a Fire tablet, open <b>Settings &rarr; Device Options</b>, tap the serial number seven times to show <b>Developer Options</b>, and turn on <b>ADB debugging</b>. Then, from a computer:</p>
+    <pre><code>adb install faceplate.apk</code></pre>
+    <p>Either way, you only do this once. Later versions come through Home Assistant.</p>
+
+    <h2>4. Point it at your house</h2>
+    <p>Open faceplate and allow the camera. Enter the dashboard address from step 1, the access token from step 2, and the MQTT user and password. Then sign in to Home Assistant on the page once and tick <b>Keep me logged in</b>.</p>
+    <p>Within seconds the tablet shows up in Home Assistant under <b>Settings &rarr; Devices &amp; services &rarr; MQTT</b>, named after the tablet, with switches, sensors, a camera and more.</p>
+
+    <h2>5. Make it behave like a wall panel</h2>
+    <p>Five quick taps in the top-left corner open faceplate's settings. On a Fire tablet, set these in the <b>Kiosk</b> tab:</p>
+    <ul>
+      <li><b>Device admin &rarr; Allow</b>, so the app can turn the display off.</li>
+      <li><b>Battery &rarr; Allow</b>, so Fire OS doesn't pause the app. The row says Unrestricted once it's done.</li>
+      <li><b>Kiosk mode</b>, then <b>Return to the kiosk &rarr; Allow</b>. Fire OS won't let another app be the home screen, so faceplate brings itself back instead. It opens after a restart and returns whenever the Fire home screen shows.</li>
+    </ul>
+    <p>Then set the screen up in the <b>Screen</b> and <b>Wake &amp; sensors</b> tabs: a dim screensaver clock after a while, screen off after that, and wake on touch, movement, sound or the lights changing.</p>
+
+    <h2>6. Optional: the full lock</h2>
+    <p>For a tablet that can't be wandered out of, Fire OS allows a full lock only with <b>no Amazon account</b> on the tablet (Settings &rarr; My Account &rarr; Deregister). Then run:</p>
+    <pre><code>adb shell dpm set-device-owner io.nonfinite.faceplate/.kiosk.KioskAdminReceiver</code></pre>
+    <p>With Kiosk mode on, the app is pinned, the lock screen is skipped and the screen stays on while charging. To undo it, run <code>adb shell dpm remove-active-admin io.nonfinite.faceplate/.kiosk.KioskAdminReceiver</code>.</p>
+
+    <h2>7. Add the integration for updates and backups</h2>
+    <p>Install the faceplate integration through HACS. It fetches each new release, and the tablet installs it from Home Assistant over your home network. It also keeps a daily backup of the tablet's settings, so a replacement tablet restores them in two taps.</p>
+
+    <h2>8. Take it off the internet</h2>
+    <p>Because updates arrive through Home Assistant, the tablet doesn't need the internet at all. Block it at your router and it keeps working, and keeps getting updates.</p>
+
+    <h2>On a tablet that isn't a Fire</h2>
+    <p>The same steps work on any Android 9 or newer tablet, with a few differences. Kiosk mode can simply be the home screen: press Home and pick faceplate, Always. On Android 13 and newer, allow restricted settings for the app before switching on its Accessibility service. From Android 12 on, updates install without a prompt. The <a href="https://github.com/nonfinite-io/faceplate/blob/main/docs/install.md" rel="noopener">install guide</a> has the details.</p>
+
+    <div class="btns" style="margin-top:32px"><a class="btn primary" href="/faceplate/">See faceplate</a><a class="btn" href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">Download the APK</a><a class="btn" href="/guides/faceplate-vs-fully-kiosk/">faceplate vs Fully Kiosk</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
+    <div><h4>Software</h4><ul><li><a href="/faceplate/">faceplate</a></li><li><a href="/#software">Open source</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
