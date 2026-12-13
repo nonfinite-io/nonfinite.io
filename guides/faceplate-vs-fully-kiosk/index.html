@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>faceplate vs Fully Kiosk Browser for a Home Assistant wall panel | nonfinite</title>
+<meta name="description" content="faceplate and Fully Kiosk Browser both put Home Assistant on a wall tablet. How they differ on price, source, Home Assistant integration, cameras and updates, and when to pick each.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nonfinite.io/guides/faceplate-vs-fully-kiosk/">
+<meta property="og:site_name" content="nonfinite">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="faceplate vs Fully Kiosk Browser for a Home Assistant wall panel | nonfinite">
+<meta property="og:description" content="faceplate and Fully Kiosk Browser both put Home Assistant on a wall tablet. How they differ on price, source, Home Assistant integration, cameras and updates, and when to pick each.">
+<meta property="og:url" content="https://nonfinite.io/guides/faceplate-vs-fully-kiosk/">
+<meta property="og:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="faceplate vs Fully Kiosk Browser for a Home Assistant wall panel | nonfinite">
+<meta name="twitter:description" content="faceplate and Fully Kiosk Browser both put Home Assistant on a wall tablet. How they differ on price, source, Home Assistant integration, cameras and updates, and when to pick each.">
+<meta name="twitter:image" content="https://nonfinite.io/assets/img/og/faceplate.jpg">
+<meta name="twitter:image:alt" content="faceplate on a Fire HD 10 showing a Home Assistant kitchen dashboard">
+<meta name="theme-color" content="#0c0f12">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"faceplate vs Fully Kiosk Browser for a Home Assistant wall panel","description":"faceplate and Fully Kiosk Browser both put Home Assistant on a wall tablet. How they differ on price, source, Home Assistant integration, cameras and updates, and when to pick each.","url":"https://nonfinite.io/guides/faceplate-vs-fully-kiosk/","image":"https://nonfinite.io/assets/img/og/faceplate.jpg","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@id":"https://nonfinite.io/#org"},"publisher":{"@id":"https://nonfinite.io/#org"},"mainEntityOfPage":"https://nonfinite.io/guides/faceplate-vs-fully-kiosk/","inLanguage":"en-US","about":{"@type":"SoftwareApplication","name":"faceplate","url":"https://nonfinite.io/faceplate/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nonfinite.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://nonfinite.io/guides/"},{"@type":"ListItem","position":3,"name":"faceplate vs Fully Kiosk Browser for a Home Assistant wall panel","item":"https://nonfinite.io/guides/faceplate-vs-fully-kiosk/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="nonfinite home">nonfinite<i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nightkeep/">Nightkeep</a>
+      <a href="/ghostline/">Ghostline</a>
+      <a href="/faceplate/">faceplate</a>
+      <a href="/printer-upgrades/">Printer Upgrades</a>
+      <a href="/shop/">Hardware</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band dots">
+  <div class="wrap">
+    <div class="label"><a href="/guides/">Guides</a></div>
+    <h1>faceplate vs Fully Kiosk Browser for a Home Assistant wall panel</h1>
+    <p class="lede">Fully Kiosk Browser is the app most people reach for to put Home Assistant on a wall tablet. faceplate is the free, open source app I wrote for the same job. Here's an honest look at how they differ.</p>
+    <p class="small" style="margin-top:12px">nonfinite &middot; <time datetime="2026-12-13">December 13, 2026</time></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap article">
+    <p>I make faceplate, so read this with that in mind. Fully Kiosk Browser is a mature, widely used app, and for plenty of setups it's the right answer. The facts about Fully below come from its website and Home Assistant's documentation as of December 2026. Check them there before you buy.</p>
+
+    <h2>The short version</h2>
+    <table class="stack">
+      <thead><tr><th></th><th>faceplate</th><th>Fully Kiosk Browser</th></tr></thead>
+      <tbody>
+        <tr><td>What it is</td><td>A wall panel app built only for Home Assistant</td><td>A general-purpose kiosk browser for any web page or app</td></tr>
+        <tr><td>Price</td><td>Free</td><td>Free to try. A PLUS license is a one-time 8.90 &euro; (or 10.99 US$) plus tax per device</td></tr>
+        <tr><td>Source</td><td>Open source (MIT), on GitHub</td><td>Closed source</td></tr>
+        <tr><td>Home Assistant link</td><td>MQTT discovery: the tablet appears as a device with dozens of entities, and every setting works from either side</td><td>Home Assistant's Fully Kiosk integration, which talks to Fully's Remote Admin. Remote Admin needs the PLUS license</td></tr>
+        <tr><td>Camera</td><td>Optional RTSP stream (H.264 and AAC), snapshots and MJPEG, discoverable by ONVIF camera searches</td><td>A camera entity in Home Assistant, which works when motion detection is on</td></tr>
+        <tr><td>Updates</td><td>Delivered by Home Assistant, so the tablet never needs the internet</td><td>See Fully's documentation</td></tr>
+        <tr><td>Device management</td><td>From the tablet's settings menu or from Home Assistant</td><td>A web admin page on the tablet, plus Fully Cloud for managing many devices</td></tr>
+        <tr><td>Tested on</td><td>One 2021 Fire HD 10. Other Android 9+ tablets should work</td><td>A long list of devices over many years</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Price and source</h2>
+    <p>faceplate is free and open source under the MIT license. There's no account and nothing to buy. Fully Kiosk Browser can be tried for free. Its PLUS license, which unlocks its paid features, is a one-time payment per device, and Home Assistant's docs note that its Remote Admin feature, which the Home Assistant integration uses, needs PLUS. Without a license, Fully shows a watermark when you use paid features.</p>
+
+    <h2>How each one joins Home Assistant</h2>
+    <p>faceplate uses Home Assistant's own MQTT discovery. The tablet shows up on its own device page with switches, numbers and sensors for the screen, screensaver, brightness, volume, wake triggers, kiosk mode, camera stream, battery, light, sound, movement and more. Notify entities make it speak a line, show a message card or play a chime.</p>
+    <p>Fully connects through Home Assistant's Fully Kiosk integration over its Remote Admin interface. That integration gives you sensors such as battery, plugged in and current page, controls like screen on and off and the screensaver, a screenshot and notify entities for speech and overlay messages.</p>
+
+    <h2>Cameras</h2>
+    <p>faceplate can turn the tablet's camera into a network camera: an RTSP stream with sound, snapshots and Motion JPEG, behind a login. It answers ONVIF camera searches, so Blue Iris and other recorders can find and add it. It isn't a certified ONVIF device, and the stream is meant for your home network only.</p>
+    <p>In Home Assistant's Fully integration, the camera entity works when Fully's motion detection is switched on.</p>
+
+    <h2>Updates and the internet</h2>
+    <p>faceplate's updates come through Home Assistant. Its integration fetches each signed release, and the tablet installs it over your home network, so you can block the tablet from the internet and still get new versions. Settings back up to Home Assistant every day.</p>
+
+    <h2>When to pick Fully Kiosk Browser</h2>
+    <ul>
+      <li>You need a general kiosk browser, for something other than Home Assistant, or for several sites or apps.</li>
+      <li>You want URL whitelists, a web admin page, or Fully Cloud to manage many tablets.</li>
+      <li>You want an app that has been tested on a long list of devices.</li>
+    </ul>
+
+    <h2>When to pick faceplate</h2>
+    <ul>
+      <li>The tablet only shows Home Assistant, and you want it to be a proper Home Assistant device.</li>
+      <li>You want the tablet's camera in Blue Iris or another recorder.</li>
+      <li>You want the tablet off the internet and still updated.</li>
+      <li>You want it free and open source.</li>
+    </ul>
+    <p>faceplate is not a general kiosk browser: no tabs, no URL whitelists and no web admin page. Its limits are spelled out on the <a href="/faceplate/">faceplate page</a>.</p>
+
+    <div class="btns" style="margin-top:32px"><a class="btn primary" href="/faceplate/">See faceplate</a><a class="btn" href="/guides/fire-tablet-home-assistant-wall-panel/">Set up a Fire tablet wall panel</a></div>
+    <p class="small" style="margin-top:16px">Sources: <a href="https://www.fully-kiosk.com/" rel="noopener">fully-kiosk.com</a>, <a href="https://www.home-assistant.io/integrations/fully_kiosk/" rel="noopener">Home Assistant's Fully Kiosk Browser integration</a>. Fully Kiosk Browser is a trademark of its owner.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">nonfinite<i></i></a>
+      <p style="margin-top:12px">Hardware, software and services, built past the spec. Formerly SmartwareIO.</p>
+    </div>
+    <div><h4>Hardware</h4><ul><li><a href="/nightkeep/">Nightkeep</a></li><li><a href="/ghostline/">Ghostline</a></li><li><a href="/shop/#installer">Installer parts</a></li><li><a href="/printer-upgrades/">Printer upgrades</a></li></ul></div>
+    <div><h4>Software</h4><ul><li><a href="/faceplate/">faceplate</a></li><li><a href="/#software">Open source</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="/services/">Prototyping</a></li><li><a href="/services/#start">Start a project</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a data-email="Hello from nonfinite.io" href="/contact/"></a></li></ul></div>
+    <div class="legal"><span>&copy; <span id="year">2026</span> nonfinite</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
