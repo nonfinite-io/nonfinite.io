@@ -101,15 +101,17 @@
     <div>
       <div class="label">Start a project</div>
       <h2>Tell me what you're building</h2>
-      <p class="intro">This opens an email with your answers filled in. Attach photos or drawings before you send it. You'll get a reply within two business days.</p>
+      <p class="intro">You'll get a reply within two business days. Have photos or drawings? Email them to <a data-email="Files for my project" href="mailto:sales@nonfinite.io"></a>.</p>
     </div>
     <div>
-      <form data-mailto="New project request">
+      <form data-form="project-request" data-mailto="New project request" data-done="Got it. You'll get a reply within two business days.">
         <div class="field"><label for="p-name">Name</label><input id="p-name" name="Name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="p-email">Email</label><input id="p-email" name="Email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="p-company">Company (optional)</label><input id="p-company" name="Company" type="text" autocomplete="organization"></div>
         <div class="field"><label for="p-type">Kind of project</label><select id="p-type" name="Kind"><option>Custom mount or adapter</option><option>3D model and print</option><option>Electronics design</option><option>Firmware or integration</option><option>Design review</option><option>Something else</option></select></div>
         <div class="field"><label for="p-desc">What it has to do</label><textarea id="p-desc" name="Details" rows="5" required placeholder="What it fits, how many, when you need it"></textarea></div>
-        <button class="btn primary" type="submit">Write the email</button>
+        <label class="vh" aria-hidden="true">Leave this empty<input name="fax_ext" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn primary" type="submit">Send request</button>
       </form>
       <div class="note" role="status"></div>
     </div>

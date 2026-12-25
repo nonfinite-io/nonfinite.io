@@ -3,6 +3,9 @@
    Leave a link empty ("") and that button becomes "Order by email" instead. */
 const SITE = {
   email: "sales@nonfinite.io",
+  // Address that receives the waitlist and project forms.
+  // Leave it empty ("") and the forms open an email instead.
+  forms: "",
   pay: {
     "m1g2g": "",
     "m675-a": "",
@@ -36,16 +39,37 @@ const SITE = {
     if (!a.textContent.trim()) a.textContent = SITE.email;
   });
 
-  // Forms that turn into an email (waitlist, start a project). No server, no tracking.
-  document.querySelectorAll("form[data-mailto]").forEach(f => {
-    f.addEventListener("submit", e => {
-      e.preventDefault();
-      const data = new FormData(f);
-      const lines = [];
-      for (const [k, v] of data) if (String(v).trim()) lines.push(`${k}: ${v}`);
+  // Waitlist and project forms: sent to SITE.forms. With no address set, or if sending fails, they open an email instead.
+  document.querySelectorAll("form[data-form]").forEach(f => {
+    const note = f.parentElement.querySelector(".note");
+    const button = f.querySelector("[type=submit]");
+    const say = t => { if (note) note.textContent = t; };
+    const byEmail = (data, why = "") => {
+      const lines = Object.entries(data).filter(([k, v]) => k !== "fax_ext" && v.trim()).map(([k, v]) => `${k}: ${v}`);
+      say(why + "Your email app should open with the message ready to send.");
       location.href = mail(f.dataset.mailto, lines.join("\n"));
-      const note = f.parentElement.querySelector(".note");
-      if (note) note.textContent = "Your email app should open with the message ready to send.";
+    };
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(f));
+      if (!SITE.forms) return byEmail(data);
+      button.disabled = true;
+      say("Sending\u2026");
+      try {
+        const r = await fetch(SITE.forms, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ form: f.dataset.form, fields: data }),
+          signal: AbortSignal.timeout(15000)
+        });
+        if (r.ok) { f.reset(); say(f.dataset.done); }
+        else if (r.status === 400 || r.status === 413 || r.status === 429) say((await r.json()).error);
+        else throw new Error(r.status);
+      } catch {
+        byEmail(data, "That didn't go through. ");
+      } finally {
+        button.disabled = false;
+      }
     });
   });
 
