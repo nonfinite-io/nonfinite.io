@@ -66,9 +66,10 @@
       <h1>See the crib. Keep the video at home.</h1>
       <p class="lede">Nightkeep keeps watch overnight so you can rest. It's a ready-to-go kit: a display with the app preloaded and a Wi-Fi camera that sets up in a few taps. Add one for every room, plus optional sensor pods. No app store, no account and no cloud video. Picture and sound stay on your home network.</p>
       <div id="waitlist">
-        <form class="signup" data-mailto="Nightkeep waitlist">
+        <form class="signup" data-form="nightkeep-waitlist" data-mailto="Nightkeep waitlist" data-done="You're on the list. One email when it's ready to order.">
           <label class="vh" for="wl-email">Your email</label>
           <input id="wl-email" name="Email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <label class="vh" aria-hidden="true">Leave this empty<input name="fax_ext" type="text" tabindex="-1" autocomplete="off"></label>
           <button class="btn primary" type="submit">Join the waitlist</button>
         </form>
         <div class="note" role="status"></div>
@@ -241,9 +242,10 @@
       <h2>Be first to know</h2>
       <p class="intro">Leave your email and you'll get one message when the kit is ready to order.</p>
     </div>
-    <div style="align-self:center"><form class="signup" data-mailto="Nightkeep waitlist">
+    <div style="align-self:center"><form class="signup" data-form="nightkeep-waitlist" data-mailto="Nightkeep waitlist" data-done="You're on the list. One email when it's ready to order.">
           <label class="vh" for="wl-email2">Your email</label>
           <input id="wl-email2" name="Email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <label class="vh" aria-hidden="true">Leave this empty<input name="fax_ext" type="text" tabindex="-1" autocomplete="off"></label>
           <button class="btn primary" type="submit">Join the waitlist</button>
         </form>
         <div class="note" role="status"></div></div>
