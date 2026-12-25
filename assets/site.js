@@ -5,7 +5,7 @@ const SITE = {
   email: "sales@nonfinite.io",
   // Address that receives the waitlist and project forms.
   // Leave it empty ("") and the forms open an email instead.
-  forms: "",
+  forms: "https://nonfinite-forms.nonfinite.workers.dev/submit",
   pay: {
     "m1g2g": "",
     "m675-a": "",
