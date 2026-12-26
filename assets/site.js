@@ -1,10 +1,10 @@
 /* nonfinite.io site config. Edit this block, commit, and the site updates.
    CART: the address of the checkout Worker (see worker/README.md), for example
-   "https://nonfinite-cart.<your-subdomain>.workers.dev". Leave it empty ("") and every
+   "https://cart.nonfinite.io". Leave it empty ("") and every
    Add to cart button becomes "Order by email" instead. */
 const SITE = {
   email: "sales@nonfinite.io",
-  cart: "https://nonfinite-cart.ryanpie86.workers.dev"
+  cart: "https://cart.nonfinite.io"
 };
 
 (() => {

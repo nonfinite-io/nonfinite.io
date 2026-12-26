@@ -26,10 +26,10 @@ To sell a new product: add it to `PRODUCTS`, add a button in the site generator 
 1. Cloudflare dashboard > Workers & Pages > Create > Create Worker. Name it `nonfinite-cart`, Deploy.
 2. Edit code, replace everything with the contents of `worker.js`, Deploy.
 3. Settings > Variables and secrets > Add `STRIPE_KEY`, type **Secret** (see below).
-4. Put the Worker address (`https://nonfinite-cart.<subdomain>.workers.dev`) in `SITE.cart`
+4. Settings > Domains & Routes > Add > Custom domain: `cart.nonfinite.io`. Then put `https://cart.nonfinite.io` in `SITE.cart`
    in `assets/site.js`, commit, push.
 
-Check it: `https://nonfinite-cart.<subdomain>.workers.dev/products` lists every product and `"checkout": true`.
+Check it: `https://cart.nonfinite.io/products` lists every product and `"checkout": true`.
 
 ## Stripe key
 
