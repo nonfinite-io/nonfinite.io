@@ -4,6 +4,8 @@ name = "nonfinite-cart"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# The website uses this address. It needs nonfinite.io's DNS to be at Cloudflare.
+routes = [{ pattern = "cart.nonfinite.io", custom_domain = true }]
 
 [vars]
 ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
