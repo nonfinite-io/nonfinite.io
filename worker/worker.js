@@ -15,6 +15,8 @@
                      Checkout Sessions: Write. Required for checkout.
    Sales tax: Stripe Tax works it out from the shipping address. It only charges tax in
    states added under Stripe > Tax > Registrations (Georgia).
+     CHECKOUT        "on" opens checkout. Anything else, or missing, keeps it closed, key or no key.
+     LIMITER         rate limit binding (wrangler.toml): tries per visitor and minute
      ALLOWED_ORIGINS comma list, default "https://nonfinite.io,https://www.nonfinite.io"
 */
 
@@ -61,21 +63,25 @@ export default {
         "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
     }
     const path = new URL(request.url).pathname.replace(/\/+$/, "");
+    const open = env.CHECKOUT === "on" && !!env.STRIPE_KEY;
+    const tooMany = async () => env.LIMITER && !(await env.LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "none" })).success;
     try {
       if (path === "/products" && request.method === "GET") {
-        return json({ products: catalog(), checkout: !!env.STRIPE_KEY, shipping_cents: CONFIG.shipping.cents,
+        return json({ products: catalog(), checkout: open, shipping_cents: CONFIG.shipping.cents,
                       free_shipping_from_cents: CONFIG.shipping.freeFromCents },
                     200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/order" && request.method === "GET") {
         const id = new URL(request.url).searchParams.get("session_id") || "";
-        if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !env.STRIPE_KEY) return json({ error: "Not found." }, 404);
+        if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !open) return json({ error: "Not found." }, 404);
+        if (await tooMany()) return json({ error: "Please wait a minute and try again." }, 429);
         const s = await stripe(env, "GET", "/v1/checkout/sessions/" + id);
         return json({ status: s.status, paid: s.payment_status === "paid" || s.payment_status === "no_payment_required" });
       }
       if (path === "/checkout" && request.method === "POST") {
         if (!allowed.includes(origin)) return json({ error: "Not allowed." }, 403);
-        if (!env.STRIPE_KEY) return json({ error: "Checkout isn't open yet. Please email " + CONFIG.supportEmail + " to order." }, 503);
+        if (!open) return json({ error: "Checkout isn't open yet. Please email " + CONFIG.supportEmail + " to order." }, 503);
+        if (await tooMany()) return json({ error: "Please wait a minute and try again." }, 429);
         return await checkout(request, env, json);
       }
       return json({ error: "Not found." }, 404);

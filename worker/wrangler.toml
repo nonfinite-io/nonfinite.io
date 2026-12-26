@@ -2,13 +2,23 @@
 # The dashboard route in README.md does the same thing with no tools to install.
 name = "nonfinite-cart"
 main = "worker.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-12-09"
 workers_dev = true
 # The website uses this address. It needs nonfinite.io's DNS to be at Cloudflare.
 routes = [{ pattern = "cart.nonfinite.io", custom_domain = true }]
 
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
 [vars]
+# "on" opens checkout. Change it when the store opens, and deploy again.
+CHECKOUT = "off"
 ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
 
 # The Stripe key is a secret, never put it in this file:
 #   npx wrangler secret put STRIPE_KEY
+
+[observability]
+enabled = true

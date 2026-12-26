@@ -29,7 +29,13 @@ To sell a new product: add it to `PRODUCTS`, add a button in the site generator 
 4. Settings > Domains & Routes > Add > Custom domain: `cart.nonfinite.io`. Then put `https://cart.nonfinite.io` in `SITE.cart`
    in `assets/site.js`, commit, push.
 
-Check it: `https://cart.nonfinite.io/products` lists every product and `"checkout": true`.
+Check it: `https://cart.nonfinite.io/products` lists every product and `"checkout": false`.
+
+## Open the store
+
+Checkout stays closed until `CHECKOUT` is `"on"`, whatever key is set. Change it in `wrangler.toml` and run
+`npx wrangler deploy` in this folder (or change the variable in the dashboard). `/products` then says `"checkout": true`.
+Each visitor gets 10 tries a minute (`ratelimits` in `wrangler.toml`; only a wrangler deploy sets it).
 
 ## Stripe key
 
