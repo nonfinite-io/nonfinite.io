@@ -12,10 +12,15 @@ simple = { limit = 10, period = 60 }
 # "on" opens sign-up, once STRIPE_KEY and PORTAL_URL are both set.
 SIGNUP = "off"
 PORTAL_URL = ""
+NREMOTE_PRICE = ""
 ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
 
 # The Stripe key is a secret, never put it in this file:
-#   npx wrangler secret put STRIPE_KEY
+#   npx wrangler secret put STRIPE_KEY               (and STRIPE_WEBHOOK_SECRET, NREMOTE_KEY)
+
+# Reports every subscription again once a day, 5:20 AM in Atlanta in winter.
+[triggers]
+crons = ["20 10 * * *"]
 
 [observability]
 enabled = true
