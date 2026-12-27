@@ -17,7 +17,7 @@ test.beforeEach(() => { calls = []; price = PRICE; routes = []; answer = { body:
 
 const get = (path, env = OPEN) => worker.fetch(new Request("https://b" + path, { headers: { Origin: SITE } }), env);
 const post = (body, env = OPEN, origin = SITE) => worker.fetch(new Request("https://b/subscribe", { method: "POST", headers: { Origin: origin }, body: JSON.stringify(body) }), env);
-const good = { plan: "nremote", seats: 3, agreed: "2026-12-27.3", attempt: "attempt-0001" };
+const good = { plan: "nremote", seats: 3, agreed: "2026-12-27.4", attempt: "attempt-0001" };
 
 test("a sign-up becomes a monthly subscription at the Worker's price", async () => {
   const r = await post({ ...good, cents: 1 });
@@ -27,7 +27,7 @@ test("a sign-up becomes a monthly subscription at the Worker's price", async () 
   assert.equal(f.get("mode"), "subscription");
   assert.equal(f.get("line_items[0][quantity]"), "3");
   assert.equal(f.get("line_items[0][price]"), "price_1");
-  assert.equal(f.get("subscription_data[metadata][agreement]"), "2026-12-27.3");
+  assert.equal(f.get("subscription_data[metadata][agreement]"), "2026-12-27.4");
   assert.match(f.get("custom_text[submit][message]"), /\$15\.00 .* every month until you cancel/);
 });
 
