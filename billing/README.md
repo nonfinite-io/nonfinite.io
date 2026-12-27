@@ -5,32 +5,55 @@ here, and this Worker asks Stripe for a sign-up page. Stripe charges the card ev
 cards and sends the customer to its own portal to change seats, change the card or cancel.
 It is separate from the parts cart, so neither can break the other.
 
-Prices and seat limits come from `PLANS` in `worker.js`, never from the browser.
+Prices and seat limits come from `PLANS` in `plans.js`, never from the browser.
 
 Test: `node --test billing/worker.test.mjs`
 
 ## Open sign-up
 
-Until all of this is done the page shows a request form instead, and `/subscribe` refuses.
+Until all of this is done the page shows a request form instead, and `/subscribe` refuses. Do it all in a Stripe
+sandbox first, with card 4242 4242 4242 4242, and the same again for the live account.
 
 1. Stripe: activate the account. Under Settings > Tax, set the head office and registrations.
-2. Stripe > Settings > Billing > Customer portal: allow cancelling at the end of the period, changing
-   quantities and changing the card, then **Activate link**. Put the link in `PORTAL_URL`.
-3. nRemote: its license (AGPL-3.0) gives users the source code, so the download in the app's About page has to work
+2. `node billing/setup-stripe.mjs`, with the sandbox's secret key pasted by the owner. It makes the seat and its price,
+   and the customer portal (number of seats, card, bills, cancelling at the end of the month; a change goes on the next
+   bill). Then it plays a customer against the real sandbox, and asks for one change on Stripe's own page.
+3. It prints `NREMOTE_PRICE` and `PORTAL_URL` for `wrangler.toml`. For the live account add `--live`: it only sets up.
+4. Stripe > Settings > Billing > Subscriptions: retry failed cards for 2 weeks, then mark the subscription unpaid.
+5. nRemote: its license (AGPL-3.0) gives users the source code, so the download in the app's About page has to work
    for the versions customers use (`source-zip/README.md` in nonfinite-remote-ops).
-4. Stripe > Developers > API keys > Create restricted key with Checkout Sessions: Write.
+6. Stripe > Developers > API keys > restricted key with Checkout Sessions: Write, Subscriptions: Read, Prices: Read.
    In this folder: `npx wrangler deploy`, then `npx wrangler secret put STRIPE_KEY`.
-5. Put the Worker's address in `SITE.billing` in `assets/site.js`.
-6. Try it with a test key (`rk_test_...`) and card 4242 4242 4242 4242 before using the live key.
-7. Set `SIGNUP = "on"` and deploy again. `/plans` then says `"open": true`.
+7. Stripe > Developers > Webhooks: add `<the Worker's address>/stripe` with the events `checkout.session.completed` and
+   `customer.subscription.created`, `.updated`, `.deleted`, `.paused` and `.resumed`.
+   `npx wrangler secret put STRIPE_WEBHOOK_SECRET` takes its signing secret.
+8. nRemote's server: `NF_BILLING_KEY` (32 characters or more; the same as `npx wrangler secret put NREMOTE_KEY`) and
+   `NF_BILLING_PORTAL` (the same as `PORTAL_URL`). It ignores test subscriptions unless `NF_BILLING_TEST=1`, which is
+   for a test copy, never the live server. `REPORT_URL` here points a test Worker at that copy.
+9. Put the Worker's address in `SITE.billing` in `assets/site.js`.
+10. Set `SIGNUP = "on"` and deploy again. `/plans` then says `"open": true`.
 
 Turn on in Stripe > Settings > Emails: receipts, failed payments and upcoming renewals.
 
 ## After someone subscribes
 
-Nothing is set up by itself yet. Stripe emails the owner about the payment (turn it on under your Stripe
-profile's notifications), and the owner makes the customer's company, its first admin and the seats in the
-CRM. When seats change or a subscription ends, Stripe's dashboard shows it and the CRM is updated by hand.
+Once Stripe has the payment, nRemote's server makes the company, one address book and the buyer as its admin. The buyer
+gets an email with a link to set a password and an authenticator; it works once, for 7 days. nonfinite gets an email too.
+From then on it runs by itself: the customer's admin sees the seats in use and a Manage billing link on the Users page,
+changes the number on Stripe's page, and the company's limit follows in seconds.
+
+- If the buyer's address already has an account or a subscription, or a company of about that name exists, nothing is
+  made. The subscription waits in the CRM, under nRemote > Companies, with the reason, and the owner picks its company.
+- If the link has run out, send a welcome email from the user's page in the CRM.
+- A number or "no limit" set by hand in the CRM wins over Stripe until "Follow Stripe" is picked.
+- Paying for fewer seats than are in use turns nobody off. Nobody can be added until there's room.
+- Once the last paid month is over, or a bill is still unpaid after 14 days, the company has 0 seats and its people can't
+  sign in; open sign-ins stop within a couple of minutes. Nobody is turned off and nothing is deleted, so it's as before
+  as soon as they pay again: a new subscription by the same customer or email address is linked by itself.
+- Only a report from Stripe can do that. Silence never does, and a number or "no limit" set by hand always wins.
+- 30 days after the end the server emails `NF_BILLING_NOTICE` (or `NF_SMTP_FROM`) once that the data was kept as long as
+  the agreement says. Deleting is always by hand.
+- Stripe sends a report again for days if the server doesn't answer, and every subscription is reported again once a day.
 
 The accepted agreement's version is saved on each subscription in Stripe (metadata `agreement`). When the
 text of `/nremote/agreement/` changes, change its date there and `agreement` in `PLANS` together.
