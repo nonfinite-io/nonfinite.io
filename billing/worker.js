@@ -8,7 +8,7 @@
    POST /stripe      Stripe's webhook. Reports the subscription's seats to the product's server, so a
                      customer's seat limit follows what they pay for.
 
-   Prices live in PLANS below, never in the browser. Card details only ever go to Stripe.
+   Prices live in PLANS in plans.js, never in the browser. Card details only ever go to Stripe.
    Customers change seats, update their card and cancel on Stripe's customer portal (PORTAL_URL).
    Every day each subscription is reported again, in case a webhook never arrived.
 
@@ -25,19 +25,8 @@
      ALLOWED_ORIGINS   comma list, default "https://nonfinite.io,https://www.nonfinite.io"
 */
 
-// To sell another subscription, add it here and give it a page with a data-plan form.
-//   cents: price per seat per month, checked against the catalog price named by the setting in price
-//   report: where the seats go, and the setting that holds the key
-const PLANS = {
-  nremote: {
-    name: "nRemote seat",
-    description: "Hosted nRemote for one technician, billed monthly",
-    price: "NREMOTE_PRICE", report: { url: "https://rd.nonfinite.io/api/nf/billing", key: "NREMOTE_KEY" },
-    cents: 500, minSeats: 1, maxSeats: 100,
-    agreement: "2026-12-27",   // the date shown on /nremote/agreement/; change both together
-    page: "https://nonfinite.io/nremote/",
-  },
-};
+import { PLANS, form } from "./plans.js";
+
 const SUPPORT = "sales@nonfinite.io";
 
 const portalOk = u => /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9_]+$/.test(u || "");
@@ -172,16 +161,6 @@ async function subscribe(request, env, json) {
   }, `nf-sub-${attempt}-${key}-${seats}-${plan.agreement}`);
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return json({ url: session.url });
-}
-
-// Stripe takes form-encoded bodies with bracketed keys, like line_items[0][price_data][currency]=usd
-function form(obj, prefix = "", out = new URLSearchParams()) {
-  for (const [k, v] of Object.entries(obj)) {
-    if (v === undefined || v === null) continue;
-    const key = prefix ? `${prefix}[${k}]` : k;
-    if (typeof v === "object") form(v, key, out); else out.append(key, String(v));
-  }
-  return out;
 }
 
 async function stripe(env, method, path, body, idempotencyKey) {

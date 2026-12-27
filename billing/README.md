@@ -5,7 +5,7 @@ here, and this Worker asks Stripe for a sign-up page. Stripe charges the card ev
 cards and sends the customer to its own portal to change seats, change the card or cancel.
 It is separate from the parts cart, so neither can break the other.
 
-Prices and seat limits come from `PLANS` in `worker.js`, never from the browser.
+Prices and seat limits come from `PLANS` in `plans.js`, never from the browser.
 
 Test: `node --test billing/worker.test.mjs`
 
@@ -15,13 +15,10 @@ Until all of this is done the page shows a request form instead, and `/subscribe
 sandbox first, with card 4242 4242 4242 4242, and the same again for the live account.
 
 1. Stripe: activate the account. Under Settings > Tax, set the head office and registrations.
-2. Stripe > Product catalog: add "nRemote seat", $5.00 a month, recurring, tax not included, tax category
-   "Software as a service (SaaS) - business use". Put the price's id (`price_...`) in `NREMOTE_PRICE`.
-3. Stripe > Settings > Billing > Customer portal:
-   - Subscriptions: allow **changing quantities**, and add the seat product to the list (1 to 100). Not switching plans.
-   - Prorate changes, and put the difference on the next bill, as the agreement says.
-   - Cancelling: at the end of the period. Pausing: off.
-   - Changing the card: on. Then **Activate link** and put it in `PORTAL_URL`.
+2. `node billing/setup-stripe.mjs`, with the sandbox's secret key pasted by the owner. It makes the seat and its price,
+   and the customer portal (number of seats, card, bills, cancelling at the end of the month; a change goes on the next
+   bill). Then it plays a customer against the real sandbox, and asks for one change on Stripe's own page.
+3. It prints `NREMOTE_PRICE` and `PORTAL_URL` for `wrangler.toml`. For the live account add `--live`: it only sets up.
 4. Stripe > Settings > Billing > Subscriptions: retry failed cards for 2 weeks, then mark the subscription unpaid.
 5. nRemote: its license (AGPL-3.0) gives users the source code, so the download in the app's About page has to work
    for the versions customers use (`source-zip/README.md` in nonfinite-remote-ops).
