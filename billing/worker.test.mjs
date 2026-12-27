@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import worker from "./worker.js";
 
 const SITE = "https://nonfinite.io";
-const OPEN = { SIGNUP: "on", STRIPE_KEY: "rk_test_x", PORTAL_URL: "https://billing.stripe.com/p/login/test_abc", SOURCE_URL: "https://example.com/source" };
+const OPEN = { SIGNUP: "on", STRIPE_KEY: "rk_test_x", PORTAL_URL: "https://billing.stripe.com/p/login/test_abc" };
 let calls = [], answer;
 globalThis.fetch = async (url, init) => { calls.push({ url, ...init, form: new URLSearchParams(init.body) }); return Response.json(answer.body, { status: answer.status || 200 }); };
 test.beforeEach(() => { calls = []; answer = { body: { url: "https://checkout.stripe.com/c/pay/cs_test_1" } }; });
@@ -58,11 +58,10 @@ test("other websites and too many tries are refused", async () => {
   assert.equal(calls.length, 0);
 });
 
-test("only a paid subscription counts as subscribed and gets the source code", async () => {
+test("only a paid subscription counts as subscribed", async () => {
   const paid = async body => { answer = { body }; return (await get("/subscription?session_id=cs_test_1")).json(); };
-  assert.deepEqual(await paid({ mode: "subscription", status: "complete", payment_status: "paid" }), { status: "complete", paid: true, source: OPEN.SOURCE_URL });
+  assert.deepEqual(await paid({ mode: "subscription", status: "complete", payment_status: "paid" }), { status: "complete", paid: true });
   assert.deepEqual(await paid({ mode: "subscription", status: "open", payment_status: "unpaid" }), { status: "open", paid: false });
-  assert.equal(JSON.stringify(await (await get("/plans")).json()).includes(OPEN.SOURCE_URL), false);
   assert.equal((await paid({ mode: "payment", status: "complete", payment_status: "paid" })).paid, undefined);
   assert.equal((await get("/subscription?session_id=../customers")).status, 404);
 });

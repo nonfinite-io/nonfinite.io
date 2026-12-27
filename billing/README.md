@@ -16,9 +16,8 @@ Until all of this is done the page shows a request form instead, and `/subscribe
 1. Stripe: activate the account. Under Settings > Tax, set the head office and registrations.
 2. Stripe > Settings > Billing > Customer portal: allow cancelling at the end of the period, changing
    quantities and changing the card, then **Activate link**. Put the link in `PORTAL_URL`.
-3. Make the zip with the source code of the nRemote apps and server that customers use, and put its address in
-   `SOURCE_URL`. Paying customers get the link on the thank-you page. The zip has to match the versions in use, so
-   replace it with every release, and the same link belongs on nRemote's download pages and in the apps.
+3. nRemote: its license (AGPL-3.0) gives users the source code, so the download in the app's About page has to work
+   for the versions customers use (`source-zip/README.md` in nonfinite-remote-ops).
 4. Stripe > Developers > API keys > Create restricted key with Checkout Sessions: Write.
    In this folder: `npx wrangler deploy`, then `npx wrangler secret put STRIPE_KEY`.
 5. Put the Worker's address in `SITE.billing` in `assets/site.js`.

@@ -9,10 +9,9 @@ namespace_id = "1003"
 simple = { limit = 10, period = 60 }
 
 [vars]
-# "on" opens sign-up, once STRIPE_KEY, PORTAL_URL and SOURCE_URL are all set.
+# "on" opens sign-up, once STRIPE_KEY and PORTAL_URL are both set.
 SIGNUP = "off"
 PORTAL_URL = ""
-SOURCE_URL = ""
 ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
 
 # The Stripe key is a secret, never put it in this file:

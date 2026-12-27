@@ -3,8 +3,8 @@
    GET  /plans       price, seat limits, agreement version, and whether sign-up is open
    POST /subscribe   { plan, seats, agreed: "<agreement version>", attempt: "<random id per click>" }
                      -> { url } of a Stripe-hosted page that starts the monthly subscription
-   GET  /subscription?session_id=cs_...   -> { status, paid, source } so the site only says
-                     thanks, and hands over the source code, once Stripe confirms the payment
+   GET  /subscription?session_id=cs_...   -> { status, paid } so the site only says thanks once
+                     Stripe confirms the payment
 
    Prices live in PLANS below, never in the browser. Card details only ever go to Stripe.
    Customers change seats, update their card and cancel on Stripe's customer portal (PORTAL_URL).
@@ -14,8 +14,6 @@
      SIGNUP       "on" opens sign-up. Anything else keeps it closed.
      PORTAL_URL   Stripe's customer portal link. Sign-up stays closed without it,
                   because customers must be able to cancel online.
-     SOURCE_URL   the zip with nRemote's source code. Paying customers get it on the thank-you
-                  page. Sign-up stays closed without it: nRemote's license (AGPL-3.0) requires it.
      LIMITER      rate limit binding: tries per visitor and minute
      ALLOWED_ORIGINS   comma list, default "https://nonfinite.io,https://www.nonfinite.io"
 */
@@ -35,7 +33,6 @@ const PLANS = {
 const SUPPORT = "sales@nonfinite.io";
 
 const portalOk = u => /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9_]+$/.test(u || "");
-const sourceOk = u => /^https:\/\/\S+$/.test(u || "");
 
 export default {
   async fetch(request, env) {
@@ -50,7 +47,7 @@ export default {
     }
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "");
-    const open = env.SIGNUP === "on" && !!env.STRIPE_KEY && portalOk(env.PORTAL_URL) && sourceOk(env.SOURCE_URL);
+    const open = env.SIGNUP === "on" && !!env.STRIPE_KEY && portalOk(env.PORTAL_URL);
     const tooMany = async () => env.LIMITER && !(await env.LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "none" })).success;
     try {
       if (path === "/plans" && request.method === "GET") {
@@ -66,7 +63,7 @@ export default {
         const s = await stripe(env, "GET", "/v1/checkout/sessions/" + id);
         if (s.mode !== "subscription") return json({ error: "Not found." }, 404);
         const paid = s.status === "complete" && s.payment_status === "paid";
-        return json({ status: s.status, paid, ...(paid && sourceOk(env.SOURCE_URL) ? { source: env.SOURCE_URL } : {}) });
+        return json({ status: s.status, paid });
       }
       if (path === "/subscribe" && request.method === "POST") {
         if (!allowed.includes(origin)) return json({ error: "Not allowed." }, 403);

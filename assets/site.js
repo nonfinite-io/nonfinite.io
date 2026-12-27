@@ -44,6 +44,12 @@ const SITE = {
 
   // Waitlist and project forms: sent to SITE.forms. With no address set, or if sending fails, they open an email instead.
   document.querySelectorAll("form[data-form]").forEach(f => {
+    // A link can fill in fields after the #, which stays out of server logs. Then the address is tidied.
+    if ("hash" in f.dataset && location.hash.length > 1) {
+      const given = new URLSearchParams(location.hash.slice(1));
+      f.querySelectorAll("[data-from]").forEach(i => { i.value = (given.get(i.dataset.from) || "").slice(0, i.maxLength); });
+      history.replaceState(null, "", location.pathname);
+    }
     const note = f.parentElement.querySelector(".note");
     const button = f.querySelector("[type=submit]");
     const say = t => { if (note) note.textContent = t; };
@@ -127,9 +133,8 @@ const SITE = {
       const id = new URLSearchParams(location.search).get("subscribed");
       if (!id) return;
       try {
-        const { paid, source } = await api("/subscription?session_id=" + encodeURIComponent(id));
+        const { paid } = await api("/subscription?session_id=" + encodeURIComponent(id));
         if (!paid) return;
-        if (source) { const p = $("[data-source]"); p.querySelector("a").href = source; p.hidden = false; }
         $("[data-subscribed]").hidden = false;
         planForm.hidden = $("[data-request]").hidden = true;
       } catch {
