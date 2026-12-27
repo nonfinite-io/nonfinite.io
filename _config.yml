@@ -1,0 +1,11 @@
+# GitHub Pages builds the site with this file. Pages are plain HTML and are copied as they are.
+# Everything listed here stays in the repository but is not served on nonfinite.io.
+# Don't add a .nojekyll file: it makes Pages ignore this list.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - billing
+  - worker
+  - node_modules
+  - package.json
+  - package-lock.json
