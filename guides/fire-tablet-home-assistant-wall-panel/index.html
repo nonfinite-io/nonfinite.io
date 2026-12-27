@@ -84,7 +84,7 @@
     <h2>3. Install the app</h2>
     <p>If the tablet is online, open the <a href="https://github.com/nonfinite-io/faceplate/releases/latest" rel="noopener">latest faceplate release</a> in its browser, download the APK and open it. Fire OS asks you to allow installs from the browser the first time.</p>
     <p>If you'd rather keep the tablet off the internet from day one, install over ADB instead. On a Fire tablet, open <b>Settings &rarr; Device Options</b>, tap the serial number seven times to show <b>Developer Options</b>, and turn on <b>ADB debugging</b>. Then, from a computer:</p>
-    <pre><code>adb install faceplate.apk</code></pre>
+    <pre><code>adb install faceplate.apk<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></code></pre>
     <p>Either way, you only do this once. Later versions come through Home Assistant.</p>
 
     <h2>4. Point it at your house</h2>
@@ -102,7 +102,7 @@
 
     <h2>6. Optional: the full lock</h2>
     <p>For a tablet that can't be wandered out of, Fire OS allows a full lock only with <b>no Amazon account</b> on the tablet (Settings &rarr; My Account &rarr; Deregister). Then run:</p>
-    <pre><code>adb shell dpm set-device-owner io.nonfinite.faceplate/.kiosk.KioskAdminReceiver</code></pre>
+    <pre><code>adb shell dpm set-device-owner io.nonfinite.faceplate/.kiosk.KioskAdminReceiver<span class="cursor" aria-hidden="true" style="height:1em;width:.55em"></span></code></pre>
     <p>With Kiosk mode on, the app is pinned, the lock screen is skipped and the screen stays on while charging. To undo it, run <code>adb shell dpm remove-active-admin io.nonfinite.faceplate/.kiosk.KioskAdminReceiver</code>.</p>
 
     <h2>7. Add the integration for updates and backups</h2>
