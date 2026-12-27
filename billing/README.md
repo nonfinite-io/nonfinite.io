@@ -43,7 +43,12 @@ Manage billing link on the Users page, changes the number on Stripe's page, and 
 
 - A number or "no limit" set by hand in the CRM wins over Stripe until "Follow Stripe" is picked.
 - Paying for fewer seats than are in use turns nobody off. Nobody can be added until there's room.
-- A cancelled subscription gives 0 seats when its last paid month ends. People stay switched on until the owner turns them off.
+- Once the last paid month is over, or a bill is still unpaid after 14 days, the company has 0 seats and its people can't
+  sign in; open sign-ins stop within a couple of minutes. Nobody is turned off and nothing is deleted, so it's as before
+  as soon as they pay again: a new subscription by the same customer or email address is linked by itself.
+- Only a report from Stripe can do that. Silence never does, and a number or "no limit" set by hand always wins.
+- 30 days after the end the server emails `NF_BILLING_NOTICE` (or `NF_SMTP_FROM`) once that the data was kept as long as
+  the agreement says. Deleting is always by hand.
 - Stripe sends a report again for days if the server doesn't answer, and every subscription is reported again once a day.
 
 The accepted agreement's version is saved on each subscription in Stripe (metadata `agreement`). When the

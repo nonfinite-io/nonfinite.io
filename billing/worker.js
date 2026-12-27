@@ -10,7 +10,8 @@
 
    Prices live in PLANS in plans.js, never in the browser. Card details only ever go to Stripe.
    Customers change seats, update their card and cancel on Stripe's customer portal (PORTAL_URL).
-   Every day each subscription is reported again, in case a webhook never arrived.
+   Every day each subscription is reported again, in case a webhook never arrived, until a week
+   after it ended.
 
    Settings (wrangler.toml, or Cloudflare dashboard > Worker > Settings > Variables and secrets):
      STRIPE_KEY   secret, a Stripe restricted key: Checkout Sessions: Write, Subscriptions: Read, Prices: Read
@@ -83,7 +84,7 @@ export default {
     const failed = [];
     for (let after = "", more = true; more;) {
       const page = await stripe(env, "GET", "/v1/subscriptions?status=all&limit=100" + (after && `&starting_after=${after}`));
-      for (const s of page.data) await report(env, s.id).catch(e => failed.push(`${s.id}: ${e.message}`));
+      for (const s of page.data) if (!(s.ended_at < Date.now() / 1000 - 7 * 86400 && s.ended_at)) await report(env, s.id).catch(e => failed.push(`${s.id}: ${e.message}`));
       after = page.data.at(-1)?.id; more = page.has_more && !!after;
     }
     if (failed.length) throw new Error(`Not reported: ${failed.join("; ")}`);
@@ -119,6 +120,8 @@ async function report(env, id) {
     sub_id: s.id, customer_id: s.customer, status: s.pause_collection ? "paused" : s.status, test: !s.livemode, read_at: readAt,
     // Whatever the price: customers from before a price change keep their old one.
     seats: s.items.data.reduce((n, i) => n + i.quantity, 0),
+    // The month last billed for. After a cancellation the seats work until then.
+    paid_until: Math.max(0, ...s.items.data.map(i => i.current_period_end || 0)),
     cancel_at: s.cancel_at || (s.cancel_at_period_end ? s.items.data[0]?.current_period_end : 0) || 0,
     name: session?.custom_fields?.find(f => f.key === "company")?.text?.value || "", email: session?.customer_details?.email || "",
   });

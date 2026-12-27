@@ -102,7 +102,7 @@ test("changed seats reach the server, read from Stripe and signed", async () => 
   assert.equal((await hook(updated)).status, 200);
   const [c] = reported(), b = JSON.parse(c.body);
   assert.ok(Math.abs(b.read_at - Date.now()) < 5000); delete b.read_at;
-  assert.deepEqual(b, { sub_id: "sub_1", customer_id: "cus_1", status: "active", test: true, seats: 4, cancel_at: 0, name: "VSC Inc", email: "pay@vsc.example" });
+  assert.deepEqual(b, { sub_id: "sub_1", customer_id: "cus_1", status: "active", test: true, seats: 4, paid_until: 1800000000, cancel_at: 0, name: "VSC Inc", email: "pay@vsc.example" });
   assert.equal(c.headers["X-NF-Sign"], sign(`${c.headers["X-NF-Time"]}.${c.body}`, OPEN.NREMOTE_KEY));
 });
 
@@ -131,7 +131,7 @@ test("an unsigned or old webhook does nothing, and a server that's down makes St
 
 test("once a day every subscription is reported, and one that fails doesn't stop the rest", async () => {
   stripeHas(sub());
-  routes.unshift(["starting_after=sub_0", { data: [{ id: "sub_1" }], has_more: false }], ["status=all", { data: [{ id: "sub_0" }], has_more: true }], ["/v1/subscriptions/sub_0", { error: {} }, 500]);
+  routes.unshift(["starting_after=sub_0", { data: [{ id: "sub_1" }], has_more: false }], ["status=all", { data: [{ id: "sub_old", ended_at: 1700000000 }, { id: "sub_0" }], has_more: true }], ["/v1/subscriptions/sub_0", { error: {} }, 500]);
   await assert.rejects(worker.scheduled({}, OPEN), /sub_0/);
   assert.equal(reported().length, 1);
 });
