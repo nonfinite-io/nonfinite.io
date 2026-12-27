@@ -7,7 +7,7 @@ import worker from "./worker.js";
 const SITE = "https://nonfinite.io";
 const OPEN = { SIGNUP: "on", STRIPE_KEY: "rk_test_x", PORTAL_URL: "https://billing.stripe.com/p/login/test_abc",
   STRIPE_WEBHOOK_SECRET: "whsec_x", NREMOTE_KEY: "k".repeat(32), NREMOTE_PRICE: "price_1" };
-const PRICE = { active: true, unit_amount: 500, currency: "usd", recurring: { interval: "month", interval_count: 1 } };
+const PRICE = { active: true, unit_amount: 700, currency: "usd", recurring: { interval: "month", interval_count: 1 } };
 let calls = [], answer, price, routes;
 globalThis.fetch = async (url, init) => { calls.push({ url, ...init, form: new URLSearchParams(init.body) }); 
   if (url.includes("/v1/prices/")) return Response.json(price);
@@ -17,7 +17,7 @@ test.beforeEach(() => { calls = []; price = PRICE; routes = []; answer = { body:
 
 const get = (path, env = OPEN) => worker.fetch(new Request("https://b" + path, { headers: { Origin: SITE } }), env);
 const post = (body, env = OPEN, origin = SITE) => worker.fetch(new Request("https://b/subscribe", { method: "POST", headers: { Origin: origin }, body: JSON.stringify(body) }), env);
-const good = { plan: "nremote", seats: 3, agreed: "2026-12-27.4", attempt: "attempt-0001" };
+const good = { plan: "nremote", seats: 3, agreed: "2026-12-27.5", attempt: "attempt-0001" };
 
 test("a sign-up becomes a monthly subscription at the Worker's price", async () => {
   const r = await post({ ...good, cents: 1 });
@@ -27,8 +27,8 @@ test("a sign-up becomes a monthly subscription at the Worker's price", async () 
   assert.equal(f.get("mode"), "subscription");
   assert.equal(f.get("line_items[0][quantity]"), "3");
   assert.equal(f.get("line_items[0][price]"), "price_1");
-  assert.equal(f.get("subscription_data[metadata][agreement]"), "2026-12-27.4");
-  assert.match(f.get("custom_text[submit][message]"), /\$15\.00 .* every month until you cancel/);
+  assert.equal(f.get("subscription_data[metadata][agreement]"), "2026-12-27.5");
+  assert.match(f.get("custom_text[submit][message]"), /\$21\.00 .* every month until you cancel/);
 });
 
 test("the same click reuses one Stripe page, other seats don't", async () => {
@@ -81,7 +81,7 @@ test("a Stripe error shows a plain message without details", async () => {
 
 test("a Stripe price that differs from the site's takes no money", async () => {
   const err = console.error; console.error = () => {};
-  for (const wrong of [{ unit_amount: 700 }, { active: false }, { recurring: { interval: "year", interval_count: 1 } }]) { price = { ...PRICE, ...wrong }; assert.equal((await post(good)).status, 502); }
+  for (const wrong of [{ unit_amount: 500 }, { active: false }, { recurring: { interval: "year", interval_count: 1 } }]) { price = { ...PRICE, ...wrong }; assert.equal((await post(good)).status, 502); }
   console.error = err;
   assert.ok(calls.every(c => c.method === "GET"));
 });

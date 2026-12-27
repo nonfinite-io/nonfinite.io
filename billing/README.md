@@ -1,6 +1,6 @@
 # nonfinite subscriptions (Cloudflare Worker + Stripe Billing)
 
-Sells monthly seats, starting with nRemote at $5 per seat. The page at `/nremote/` sends the seat count
+Sells monthly seats, starting with nRemote at $7 per seat. The page at `/nremote/` sends the seat count
 here, and this Worker asks Stripe for a sign-up page. Stripe charges the card every month, retries failed
 cards and sends the customer to its own portal to change seats, change the card or cancel.
 It is separate from the parts cart, so neither can break the other.
