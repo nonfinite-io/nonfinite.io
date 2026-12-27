@@ -6,6 +6,9 @@ const SITE = {
   // Address that receives the waitlist and project forms.
   // Leave it empty ("") and the forms open an email instead.
   forms: "https://nonfinite-forms.nonfinite.workers.dev/submit",
+  // Address of the subscription Worker (see billing/README.md).
+  // Leave it empty ("") and the nRemote page shows a request form instead of sign-up.
+  billing: "",
   pay: {
     "m1g2g": "",
     "m675-a": "",
@@ -41,6 +44,12 @@ const SITE = {
 
   // Waitlist and project forms: sent to SITE.forms. With no address set, or if sending fails, they open an email instead.
   document.querySelectorAll("form[data-form]").forEach(f => {
+    // A link can fill in fields after the #, which stays out of server logs. Then the address is tidied.
+    if ("hash" in f.dataset && location.hash.length > 1) {
+      const given = new URLSearchParams(location.hash.slice(1));
+      f.querySelectorAll("[data-from]").forEach(i => { i.value = (given.get(i.dataset.from) || "").slice(0, i.maxLength); });
+      history.replaceState(null, "", location.pathname);
+    }
     const note = f.parentElement.querySelector(".note");
     const button = f.querySelector("[type=submit]");
     const say = t => { if (note) note.textContent = t; };
@@ -72,6 +81,67 @@ const SITE = {
       }
     });
   });
+
+  // Subscription sign-up (nRemote seats). The request form stays until the Worker says sign-up is open.
+  const planForm = document.querySelector("form[data-plan]");
+  if (planForm && SITE.billing) {
+    const $ = sel => document.querySelector(sel);
+    const note = planForm.querySelector(".note"), button = planForm.querySelector("[type=submit]");
+    const api = async (path, init) => {
+      const r = await fetch(SITE.billing + path, { signal: AbortSignal.timeout(15000), ...init });
+      const body = await r.json();
+      if (!r.ok) throw Object.assign(new Error(body.error), { shown: true });
+      return body;
+    };
+    let attempt = crypto.randomUUID();
+    api("/plans").then(({ open, plans, portal }) => {
+      const plan = plans[planForm.dataset.plan];
+      const portalLink = $("[data-portal]");
+      if (portal) { portalLink.href = portal; portalLink.hidden = false; }
+      if (!open || !plan) return;
+      const seats = planForm.elements.seats, agreed = planForm.elements.agreed;
+      seats.min = plan.min; seats.max = plan.max;
+      const update = () => {
+        attempt = crypto.randomUUID();
+        const total = seats.validity.valid ? "$" + (plan.cents * seats.valueAsNumber / 100).toFixed(2) : "";
+        planForm.querySelector("[data-total]").textContent = total || "\u2013";
+        planForm.querySelector("[data-renews]").textContent = `My card is charged ${total || "the monthly total"} plus tax today and every month until I cancel.`;
+        agreed.checked = false;  // the tick is for this amount only
+      };
+      seats.addEventListener("input", update);
+      update();
+      planForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        button.disabled = true;
+        note.textContent = "Opening Stripe\u2026";
+        try {
+          const { url } = await api("/subscribe", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ plan: planForm.dataset.plan, seats: seats.valueAsNumber, agreed: agreed.value, attempt })
+          });
+          location.href = url;
+        } catch (err) {
+          note.textContent = err.shown ? err.message : `That didn't go through. Try again, or email ${SITE.email}.`;
+          button.disabled = false;
+        }
+      });
+      // Back from Stripe with the browser's Back button: let them try again.
+      addEventListener("pageshow", e => { if (e.persisted) { button.disabled = false; note.textContent = ""; } });
+      $("[data-request]").hidden = true;
+      planForm.hidden = false;
+    }).catch(() => {}).finally(async () => {
+      const id = new URLSearchParams(location.search).get("subscribed");
+      if (!id) return;
+      try {
+        const { paid } = await api("/subscription?session_id=" + encodeURIComponent(id));
+        if (!paid) return;
+        $("[data-subscribed]").hidden = false;
+        planForm.hidden = $("[data-request]").hidden = true;
+      } catch {
+        note.textContent = `I couldn't check your payment just now. If Stripe emailed a receipt, you're subscribed. Questions: ${SITE.email}.`;
+      }
+    });
+  }
 
   // Sensor pod configurator: base price plus each ticked option.
   const pod = document.getElementById("pod");

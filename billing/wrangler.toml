@@ -1,0 +1,21 @@
+name = "nonfinite-billing"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1003"
+simple = { limit = 10, period = 60 }
+
+[vars]
+# "on" opens sign-up, once STRIPE_KEY and PORTAL_URL are both set.
+SIGNUP = "off"
+PORTAL_URL = ""
+ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
+
+# The Stripe key is a secret, never put it in this file:
+#   npx wrangler secret put STRIPE_KEY
+
+[observability]
+enabled = true
