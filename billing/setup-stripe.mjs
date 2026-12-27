@@ -27,11 +27,11 @@ const stripe = async (method, path, body) => {
   return data;
 };
 
-// The price, found again by its lookup key.
+// The price, found again by its lookup key. A price's amount can't change in Stripe, so after a change in plans.js a new
+// price takes over the key, on the same product. Subscriptions from before keep the old one.
 let price = (await stripe("GET", "prices", { lookup_keys: ["nremote_seat"], limit: 1 })).data[0];
-price ??= await stripe("POST", "prices", { lookup_key: "nremote_seat", currency: "usd", unit_amount: plan.cents, tax_behavior: "exclusive", recurring: { interval: "month" },
-  product_data: { name: plan.name, tax_code: "txcd_10103001", metadata: { plan: "nremote" } } });
-if (price.unit_amount !== plan.cents) throw new Error(`Stripe has the seat at ${price.unit_amount} cents, the site at ${plan.cents}`);
+if (price?.unit_amount !== plan.cents) price = await stripe("POST", "prices", { lookup_key: "nremote_seat", transfer_lookup_key: true, currency: "usd", unit_amount: plan.cents, tax_behavior: "exclusive", recurring: { interval: "month" },
+  ...(price ? { product: price.product } : { product_data: { name: plan.name, tax_code: "txcd_10103001", metadata: { plan: "nremote" } } }) });
 
 // The customer portal: the number of seats, the card, bills, and cancelling at the end of the month.
 const settings = {

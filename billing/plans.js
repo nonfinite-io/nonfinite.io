@@ -8,8 +8,8 @@ export const PLANS = {
     name: "nRemote seat",
     description: "Hosted nRemote for one technician, billed monthly",
     price: "NREMOTE_PRICE", report: { url: "https://rd.nonfinite.io/api/nf/billing", key: "NREMOTE_KEY" },
-    cents: 500, minSeats: 1, maxSeats: 100,
-    agreement: "2026-12-27.4", // the date shown on /nremote/agreement/; change both together
+    cents: 700, minSeats: 1, maxSeats: 100,
+    agreement: "2026-12-27.5", // the date shown on /nremote/agreement/; change both together
     page: "https://nonfinite.io/nremote/",
   },
 };
