@@ -120,6 +120,8 @@ async function report(env, id) {
     sub_id: s.id, customer_id: s.customer, status: s.pause_collection ? "paused" : s.status, test: !s.livemode, read_at: readAt,
     // Whatever the price: customers from before a price change keep their old one.
     seats: s.items.data.reduce((n, i) => n + i.quantity, 0),
+    // Paid, not only signed up: some ways to pay take days. A new customer is only set up then.
+    confirmed: session?.payment_status === "paid",
     // The month last billed for. After a cancellation the seats work until then.
     paid_until: Math.max(0, ...s.items.data.map(i => i.current_period_end || 0)),
     cancel_at: s.cancel_at || (s.cancel_at_period_end ? s.items.data[0]?.current_period_end : 0) || 0,

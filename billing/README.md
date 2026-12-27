@@ -37,10 +37,14 @@ Turn on in Stripe > Settings > Emails: receipts, failed payments and upcoming re
 
 ## After someone subscribes
 
-The subscription shows up in the CRM, under nRemote > Companies, as waiting for a company. The owner makes the company and
-its first admin, and picks it there. From then on it runs by itself: the customer's admin sees the seats in use and a
-Manage billing link on the Users page, changes the number on Stripe's page, and the company's limit follows in seconds.
+Once Stripe has the payment, nRemote's server makes the company, one address book and the buyer as its admin. The buyer
+gets an email with a link to set a password and an authenticator; it works once, for 7 days. nonfinite gets an email too.
+From then on it runs by itself: the customer's admin sees the seats in use and a Manage billing link on the Users page,
+changes the number on Stripe's page, and the company's limit follows in seconds.
 
+- If the buyer's address already has an account or a subscription, or a company of about that name exists, nothing is
+  made. The subscription waits in the CRM, under nRemote > Companies, with the reason, and the owner picks its company.
+- If the link has run out, send a welcome email from the user's page in the CRM.
 - A number or "no limit" set by hand in the CRM wins over Stripe until "Follow Stripe" is picked.
 - Paying for fewer seats than are in use turns nobody off. Nobody can be added until there's room.
 - Once the last paid month is over, or a bill is still unpaid after 14 days, the company has 0 seats and its people can't

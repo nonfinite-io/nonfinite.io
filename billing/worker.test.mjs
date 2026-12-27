@@ -93,7 +93,7 @@ const hook = (event, { key = "whsec_x", t = Math.floor(Date.now() / 1000), env =
 };
 const sub = (more = {}) => ({ id: "sub_1", customer: "cus_1", status: "active", livemode: false, metadata: { plan: "nremote" }, cancel_at: null,
   items: { data: [{ quantity: 4, price: { id: "price_1" }, current_period_end: 1800000000 }] }, ...more });
-const stripeHas = s => { routes = [["/v1/subscriptions/sub_1", s], ["/v1/checkout/sessions?", { data: [{ custom_fields: [{ key: "company", text: { value: "VSC Inc" } }], customer_details: { email: "pay@vsc.example" } }] }], ["rd.nonfinite.io", { ok: true }]]; };
+const stripeHas = s => { routes = [["/v1/subscriptions/sub_1", s], ["/v1/checkout/sessions?", { data: [{ custom_fields: [{ key: "company", text: { value: "VSC Inc" } }], payment_status: "paid", customer_details: { email: "pay@vsc.example" } }] }], ["rd.nonfinite.io", { ok: true }]]; };
 const updated = { type: "customer.subscription.updated", data: { object: { id: "sub_1", items: { data: [{ quantity: 99 }] } } } };
 const reported = () => calls.filter(c => c.url === "https://rd.nonfinite.io/api/nf/billing");
 
@@ -102,7 +102,7 @@ test("changed seats reach the server, read from Stripe and signed", async () => 
   assert.equal((await hook(updated)).status, 200);
   const [c] = reported(), b = JSON.parse(c.body);
   assert.ok(Math.abs(b.read_at - Date.now()) < 5000); delete b.read_at;
-  assert.deepEqual(b, { sub_id: "sub_1", customer_id: "cus_1", status: "active", test: true, seats: 4, paid_until: 1800000000, cancel_at: 0, name: "VSC Inc", email: "pay@vsc.example" });
+  assert.deepEqual(b, { sub_id: "sub_1", customer_id: "cus_1", status: "active", test: true, seats: 4, confirmed: true, paid_until: 1800000000, cancel_at: 0, name: "VSC Inc", email: "pay@vsc.example" });
   assert.equal(c.headers["X-NF-Sign"], sign(`${c.headers["X-NF-Time"]}.${c.body}`, OPEN.NREMOTE_KEY));
 });
 
