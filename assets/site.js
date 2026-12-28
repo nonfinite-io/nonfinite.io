@@ -9,6 +9,9 @@ const SITE = {
   // Address of the subscription Worker (see billing/README.md).
   // Leave it empty ("") and the nRemote page shows a request form instead of sign-up.
   billing: "",
+  // Address of the chat Worker (the CRM's wrangler.chat.jsonc).
+  // Leave it empty ("") and no page has a chat box.
+  chat: "https://nonfinite-chat.nonfinite.workers.dev",
   pay: {
     "m1g2g": "",
     "m675-a": "",
@@ -218,6 +221,12 @@ const SITE = {
     });
     sync();
   });
+
+  if (SITE.chat) {
+    const chat = document.createElement("script");
+    chat.src = "/assets/chat.js";
+    document.body.append(chat);
+  }
 
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
