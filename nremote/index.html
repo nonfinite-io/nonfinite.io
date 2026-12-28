@@ -10,23 +10,23 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nRemote: hosted remote support, $7 a seat | nonfinite</title>
-<meta name="description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. $7 per seat per month.">
+<title>nRemote: hosted remote support by the seat | nonfinite</title>
+<meta name="description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. Pay by the seat, month to month.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nonfinite.io/nremote/">
 <meta property="og:site_name" content="nonfinite">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="nRemote: hosted remote support, $7 a seat | nonfinite">
-<meta property="og:description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. $7 per seat per month.">
+<meta property="og:title" content="nRemote: hosted remote support by the seat | nonfinite">
+<meta property="og:description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. Pay by the seat, month to month.">
 <meta property="og:url" content="https://nonfinite.io/nremote/">
 <meta property="og:image" content="https://nonfinite.io/assets/img/og/nremote.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="nRemote by nonfinite: hosted remote support for Windows and Android devices, with the Hosts page of an example company">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nRemote: hosted remote support, $7 a seat | nonfinite">
-<meta name="twitter:description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. $7 per seat per month.">
+<meta name="twitter:title" content="nRemote: hosted remote support by the seat | nonfinite">
+<meta name="twitter:description" content="Hosted remote support for technicians. Connect to Windows and Android devices, with shared address books and one-link installers. Pay by the seat, month to month.">
 <meta name="twitter:image" content="https://nonfinite.io/assets/img/og/nremote.jpg">
 <meta name="twitter:image:alt" content="nRemote by nonfinite: hosted remote support for Windows and Android devices, with the Hosts page of an example company">
 <meta name="theme-color" content="#0c0f12">
@@ -61,7 +61,7 @@
   <div class="wrap hero">
     <div>
       <div class="label">Hosting service</div>
-      <h1>Hosted remote support, $7 a seat.</h1>
+      <h1>Hosted remote support, <span data-seat-price>$7</span> a seat.</h1>
       <p class="lede">nRemote connects your technicians to the Windows PCs and Android devices they look after. nonfinite runs the server. You get your own company, users and address books.</p>
       <p><b>No server to buy, set up or maintain. No firewall rules or port forwarding into your own business or home.</b> Install the app, sign in, and it just works.</p>
       <div class="btns"><a class="btn primary" href="#subscribe">Get seats</a><a class="btn" href="https://rd.nonfinite.io/_admin/" rel="nofollow noopener">Log in</a><a class="btn" data-portal hidden rel="noopener" href="#subscribe">Manage billing</a></div>
@@ -78,7 +78,7 @@
       <div class="card"><h3>Hosted for you</h3><p>The connection server, relay and admin pages are run by nonfinite. You don't set up a server or open ports.</p></div>
       <div class="card"><h3>Shared address books</h3><p>Group devices by site or customer, and choose which technicians see which book.</p></div>
       <div class="card"><h3>One installer per PC</h3><p>Make a link, run it on the PC, and it shows up in the right book with its name and password set.</p></div>
-      <div class="card"><h3>Closed to strangers</h3><p>The server refuses connections to PCs that weren't added with an installer link. Sign-ins can require an authenticator app.</p></div>
+      <div class="card"><h3>Closed to strangers</h3><p>The server refuses connections to PCs that weren't added with an installer link. Everyone signs in with a password and an authenticator app.</p></div>
       <div class="card"><h3>Updates that back out</h3><p>PCs update by themselves. If one can't reach the server afterward, it puts the old version back.</p></div>
       <div class="card"><h3>Companies inside companies</h3><p>Give a branch or a customer its own company. Its people see their own devices, and nothing above them.</p></div>
     </div>
@@ -91,7 +91,7 @@
     <div>
       <div class="label">What a seat is</div>
       <h2>One technician, one seat</h2>
-      <p class="intro">A seat is one person's sign-in, on their PC and their Android phone. Company admins count as a seat too. The devices you support don't.</p>
+      <p class="intro">A seat is one person's sign-in, on one PC and one Android phone at a time. If someone needs more, email me. Company admins count as a seat too. The devices you support don't.</p>
       <ul class="fp-list">
         <li><b>Technicians:</b> Windows or Android</li>
         <li><b>Devices you connect to:</b> Windows or Android. Linux coming soon.</li>
@@ -104,21 +104,21 @@
   <div class="wrap split">
     <div>
       <div class="label">Pricing</div>
-      <h2>$7 per seat, per month</h2>
+      <h2><span data-seat-price>$7</span> per seat, per month</h2>
       <p class="intro">Billed monthly to your card, plus sales tax where it applies. Add or remove seats, or cancel, whenever you like.</p>
       <p class="small">You're paying for hosting, not for software. The nRemote apps are RustDesk, open source under the AGPL-3.0, with nonfinite's changes. nonfinite is responsible for running the hosted service and nothing else. Software and security issues go to the <a href="https://github.com/rustdesk/rustdesk" rel="noopener">RustDesk project</a>, which isn't affiliated with nonfinite and hasn't agreed to support nRemote. The source code of the version you use comes with your seats at no extra charge.</p>
     </div>
     <div>
       <div class="card" data-subscribed hidden>
         <h3>You're subscribed</h3>
-        <p>Your payment went through and Stripe is emailing your receipt. Your company is being set up. In a few minutes you get an email at the address you used, with a link to set your password. If it isn't there within an hour, look in your spam folder or email me.</p>
+        <p data-setup role="status">Your payment went through, and Stripe is emailing your receipt. I'll email you a link to set up your sign-in. If you don't have it within a business day, email me.</p>
+        <a class="btn primary" data-setup-link hidden rel="noopener" href="#subscribe">Set up your sign-in</a>
       </div>
-      <form class="card" data-plan="nremote" hidden>
+      <form class="card" data-plan="nremote" action="/nremote/agreement/#accept" hidden>
         <div class="field"><label for="nr-seats">Seats</label><input id="nr-seats" name="seats" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></div>
         <div class="pod-total"><span>Every month, before tax</span><span class="price big" data-total>$7.00</span></div>
-        <label class="opt-row"><input type="checkbox" name="agreed" value="2026-12-27.5" required><span>I agree to the <a href="/nremote/agreement/" target="_blank">subscription agreement</a>. <b data-renews>My card is charged $7.00 plus tax today and every month until I cancel.</b></span></label>
-        <button class="btn primary" type="submit" style="margin-top:20px">Continue to payment</button>
-        <p class="small" style="margin:12px 0 0">Payment is on Stripe's page. Cancel any time from Manage billing on this page.</p>
+        <button class="btn primary" type="submit" style="margin-top:20px">Continue</button>
+        <p class="small" style="margin:12px 0 0">Next you read and accept the agreement, then pay on Stripe's page. Cancel any time from Manage billing on this page.</p>
         <div class="note" role="status"></div>
       </form>
       <div data-request>

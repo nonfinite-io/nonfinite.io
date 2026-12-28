@@ -1,0 +1,241 @@
+{
+ "version": "2026-12-27.6",
+ "blocks": [
+  [
+   "h",
+   "What you get"
+  ],
+  [
+   "p",
+   "nRemote is a hosting service, not a software service. You pay nonfinite to run the connection server, relay and admin pages. You aren't buying software or software support. Running the hosted service is the only thing nonfinite is responsible for, within the limits below."
+  ],
+  [
+   "p",
+   "Each seat is one person's sign-in to the hosted service. The software's features, including the ones shown on the nRemote page, can change. Company admins use a seat. The devices you connect to don't."
+  ],
+  [
+   "h",
+   "One person per seat"
+  ],
+  [
+   "li",
+   "Each seat is for one named person. A sign-in can't be shared or passed around."
+  ],
+  [
+   "li",
+   "Everyone who signs in needs an authenticator app of their own."
+  ],
+  [
+   "li",
+   "A person can be signed in on one PC and one phone at a time, unless nonfinite agrees to more. Signing in on another one signs out the one they signed in on first."
+  ],
+  [
+   "li",
+   "You can give a seat to someone else when a person leaves or no longer needs it."
+  ],
+  [
+   "h",
+   "Price and renewal"
+  ],
+  [
+   "li",
+   "Each seat costs the monthly price you were shown when you accepted this agreement, plus sales tax where it applies."
+  ],
+  [
+   "li",
+   "If nonfinite set your company up for you, you pay the price and in the way you agreed with nonfinite."
+  ],
+  [
+   "li",
+   "Your card is charged when you subscribe and again every month until you cancel. The subscription renews by itself."
+  ],
+  [
+   "li",
+   "If you add or remove seats partway through a month, the difference goes on your next bill."
+  ],
+  [
+   "li",
+   "You keep the price you accepted. If it has to change for you, you get an email at least 30 days before you pay the new price. You can cancel before then."
+  ],
+  [
+   "h",
+   "Cancelling"
+  ],
+  [
+   "li",
+   "Cancel any time from Manage billing on the nRemote page, or by emailing sales@nonfinite.io."
+  ],
+  [
+   "li",
+   "Your seats keep working until the end of the month you've paid for. Part months aren't refunded."
+  ],
+  [
+   "li",
+   "After that, your company's sign-ins and connections stop. Uninstall nRemote from your devices. Ask within 30 days if you want a copy of your address books."
+  ],
+  [
+   "h",
+   "If a payment fails"
+  ],
+  [
+   "p",
+   "You get an email and Stripe tries the card again. If it still isn't paid after 14 days, nonfinite may pause your seats until it is."
+  ],
+  [
+   "h",
+   "Using it properly"
+  ],
+  [
+   "li",
+   "Connect only to devices you own or have permission to access, and tell their users where the law requires it."
+  ],
+  [
+   "li",
+   "Don't use the service for anything illegal, to get into someone's device without permission, or to harm the service or other customers."
+  ],
+  [
+   "li",
+   "Keep your passwords and authenticators safe, and remove people who leave."
+  ],
+  [
+   "li",
+   "nonfinite may suspend an account right away to stop misuse or protect other customers, and will tell you why."
+  ],
+  [
+   "h",
+   "Your information"
+  ],
+  [
+   "li",
+   "The server stores your users' names and email addresses, your address books and device names, and records of sign-ins and connections, including the devices and IP addresses they came from."
+  ],
+  [
+   "li",
+   "When you accept this agreement, nonfinite keeps your name and email address, the time, the version and the price."
+  ],
+  [
+   "li",
+   "nonfinite's administrator can see and manage your company's account, including its address books, to run the service and help you. nonfinite won't connect to your devices unless you ask."
+  ],
+  [
+   "li",
+   "Stripe handles your card. nonfinite never sees the full number."
+  ],
+  [
+   "li",
+   "Your information isn't sold."
+  ],
+  [
+   "h",
+   "Open source"
+  ],
+  [
+   "p",
+   "The nRemote apps and connection server are modified versions of RustDesk, licensed under the GNU AGPL-3.0. The source code comes with your seats at no extra charge. Each signed-in user can download it in the app, under About, once for each version, at any time while that version exists. Keep the file. If your PC only has the host app, ask for the source code from its About page. It's emailed after nonfinite checks that the PC belongs to a customer with paid seats. Nothing in this agreement limits what that license lets you do with the software. This agreement covers the hosted service."
+  ],
+  [
+   "h",
+   "No warranty"
+  ],
+  [
+   "p",
+   "AS FAR AS THE LAW ALLOWS, THE SERVICE AND THE SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THAT INCLUDES THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT."
+  ],
+  [
+   "p",
+   "nonfinite works to keep the service running, but doesn't promise that it meets your needs, or that it's free of interruptions or errors. Don't rely on it as your only way into a system where a delay could hurt someone."
+  ],
+  [
+   "p",
+   "The software's open source license says the same in section 15: \"The entire risk as to the quality and performance of the program is with you. Should the program prove defective, you assume the cost of all necessary servicing, repair or correction.\" Section 16 of that license limits what you can claim from anyone who wrote, changed or passed on the software. Both sections apply between you and nonfinite."
+  ],
+  [
+   "h",
+   "nonfinite isn't liable"
+  ],
+  [
+   "p",
+   "TO THE FULLEST EXTENT THE LAW ALLOWS, NONFINITE AND ANYONE WORKING FOR IT AREN'T LIABLE TO YOU FOR ANYTHING AT ALL CONNECTED WITH THE SERVICE, THE SOFTWARE OR THIS AGREEMENT. THAT INCLUDES:"
+  ],
+  [
+   "li",
+   "EVERY CAUSE: NONFINITE'S OWN NEGLIGENCE, DOWNTIME, LOST CONNECTIONS, BUGS, UPDATES, SECURITY FLAWS WHETHER OR NOT THEY WERE KNOWN, BREACHES, UNAUTHORIZED ACCESS, AND ANYTHING DONE BY YOUR USERS, OTHER CUSTOMERS, SUPPLIERS OR ANYONE ELSE."
+  ],
+  [
+   "li",
+   "EVERY LOSS: LOST PROFITS, LOST BUSINESS, LOST, CHANGED OR EXPOSED DATA, DAMAGE TO DEVICES OR PROPERTY, RECOVERY COSTS, CLAIMS BY OTHER PEOPLE, AND ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, EVEN IF NONFINITE KNEW THEY WERE POSSIBLE."
+  ],
+  [
+   "li",
+   "EVERY KIND OF CLAIM: BREACH OF CONTRACT OR WARRANTY, NEGLIGENCE AND ANY OTHER TORT, STRICT LIABILITY, CLAIMS UNDER A STATUTE, AND ANY OTHER."
+  ],
+  [
+   "p",
+   "IF THE LAW DOESN'T ALLOW PART OF THIS, THE REST STILL APPLIES, AND THE MOST NONFINITE CAN OWE YOU IN TOTAL IS WHAT YOU PAID FOR THE SERVICE IN THE 12 MONTHS BEFORE THE PROBLEM."
+  ],
+  [
+   "p",
+   "The only exception is liability that the law doesn't let anyone exclude or limit."
+  ],
+  [
+   "h",
+   "You cover claims from other people"
+  ],
+  [
+   "p",
+   "You're responsible for how you and your users use the service. If someone else makes a claim against nonfinite, or anyone working for it, because of your use of the service or the software, because you broke this agreement or because you violated someone's rights, you cover the cost of that claim, including reasonable attorneys' fees."
+  ],
+  [
+   "p",
+   "TO THE FULLEST EXTENT THE LAW ALLOWS, THIS INCLUDES CLAIMS CAUSED IN WHOLE OR IN PART BY NONFINITE'S OWN NEGLIGENCE."
+  ],
+  [
+   "p",
+   "It doesn't apply to using the source code the way its open source license allows."
+  ],
+  [
+   "h",
+   "One year to bring a claim"
+  ],
+  [
+   "p",
+   "AS FAR AS THE LAW ALLOWS, YOU CAN'T BRING A CLAIM ABOUT THE SERVICE, THE SOFTWARE OR THIS AGREEMENT MORE THAN ONE YEAR AFTER THE REASON FOR IT AROSE. THIS COVERS EVERY KIND OF CLAIM, INCLUDING BREACH OF CONTRACT, NEGLIGENCE AND OTHER TORTS, AND CLAIMS UNDER A STATUTE."
+  ],
+  [
+   "h",
+   "Software and security issues"
+  ],
+  [
+   "p",
+   "The nRemote software is RustDesk, an open source project that nonfinite doesn't control, with nonfinite's changes. No software is free of security flaws."
+  ],
+  [
+   "p",
+   "AS FAR AS THE LAW ALLOWS, NONFINITE ISN'T RESPONSIBLE OR LIABLE FOR THE SOFTWARE. THAT INCLUDES BUGS, SECURITY FLAWS, FIXES, UPDATES AND SUPPORT, WHETHER A PROBLEM COMES FROM RUSTDESK'S CODE OR FROM NONFINITE'S CHANGES TO IT. If the law doesn't allow that, the 12-month limit above applies."
+  ],
+  [
+   "p",
+   "Take software and security issues to the RustDesk project. It asks for security flaws to be reported privately, as its security policy explains. RustDesk isn't affiliated with nonfinite, doesn't endorse nRemote and hasn't agreed to support it, so it may turn away a problem in nonfinite's changes."
+  ],
+  [
+   "p",
+   "nonfinite's practice is to update nRemote regularly and merge improvements from RustDesk's code, but this isn't a promise that a given fix arrives, or arrives by a certain time. You can also tell nonfinite about a security flaw privately at sales@nonfinite.io. nonfinite doesn't promise an answer or a fix, and doesn't pay for reports."
+  ],
+  [
+   "p",
+   "You're responsible for your own recovery costs, and for protecting your devices with strong passwords, authenticators and backups."
+  ],
+  [
+   "h",
+   "Changes and law"
+  ],
+  [
+   "p",
+   "If this agreement changes in a way that matters, you get an email at least 30 days before. If you don't agree, cancel before then. If part of this agreement can't be enforced, the rest still applies. The sections on warranty, liability, claims and time limits still apply after you cancel. Georgia law applies."
+  ],
+  [
+   "p",
+   "Questions: sales@nonfinite.io."
+  ]
+ ]
+}

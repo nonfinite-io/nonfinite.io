@@ -1,16 +1,17 @@
 // What's for sale, shared by the Worker and setup-stripe.mjs.
 
 // To sell another subscription, add it here and give it a page with a data-plan form.
-//   cents: price per seat per month, checked against the catalog price named by the setting in price
+//   product: the setting that names the product in Stripe's catalog. Its default price is what new customers pay.
+//   cents: price per seat per month to show while Stripe can't be asked. Nobody is charged by it.
 //   report: where the seats go, and the setting that holds the key
 export const PLANS = {
   nremote: {
     name: "nRemote seat",
     description: "Hosted nRemote for one technician, billed monthly",
-    price: "NREMOTE_PRICE", report: { url: "https://rd.nonfinite.io/api/nf/billing", key: "NREMOTE_KEY" },
+    product: "NREMOTE_PRODUCT", report: { url: "https://rd.nonfinite.io/api/nf/billing", key: "NREMOTE_KEY" },
     cents: 700, minSeats: 1, maxSeats: 100,
-    agreement: "2026-12-27.5", // the date shown on /nremote/agreement/; change both together
-    page: "https://nonfinite.io/nremote/",
+    agreement: "2026-12-27.6", // the version shown on /nremote/agreement/; change both together
+    page: "https://nonfinite.io/nremote/", accept: "https://nonfinite.io/nremote/agreement/",
   },
 };
 // Stripe takes form-encoded bodies with bracketed keys, like line_items[0][price_data][currency]=usd

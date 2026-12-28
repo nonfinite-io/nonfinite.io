@@ -27,11 +27,19 @@ const stripe = async (method, path, body) => {
   return data;
 };
 
-// The price, found again by its lookup key. A price's amount can't change in Stripe, so after a change in plans.js a new
-// price takes over the key, on the same product. Subscriptions from before keep the old one.
+// The seat, found again by its first price's lookup key. Its default price is what new customers pay, and may have been
+// changed in Stripe since, so another amount only replaces it after a yes. Subscriptions from before keep theirs.
+const dollars = cents => "$" + (cents / 100).toFixed(2);
 let price = (await stripe("GET", "prices", { lookup_keys: ["nremote_seat"], limit: 1 })).data[0];
-if (price?.unit_amount !== plan.cents) price = await stripe("POST", "prices", { lookup_key: "nremote_seat", transfer_lookup_key: true, currency: "usd", unit_amount: plan.cents, tax_behavior: "exclusive", recurring: { interval: "month" },
+const was = price && (await stripe("GET", "products/" + price.product, { expand: ["default_price"] })).default_price;
+if (was) price = was;
+if (price && price.unit_amount !== plan.cents) {
+  const yes = await lines.question(`A seat costs ${dollars(price.unit_amount)} a month in Stripe. Make it ${dollars(plan.cents)}? Type yes or no: `);
+  if (yes.trim().toLowerCase() !== "yes") console.log(`Left at ${dollars(price.unit_amount)}.`); else price = { product: price.product };
+}
+if (!price?.id) price = await stripe("POST", "prices", { lookup_key: "nremote_seat", transfer_lookup_key: true, currency: "usd", unit_amount: plan.cents, tax_behavior: "exclusive", recurring: { interval: "month" },
   ...(price ? { product: price.product } : { product_data: { name: plan.name, tax_code: "txcd_10103001", metadata: { plan: "nremote" } } }) });
+if (was?.id !== price.id) await stripe("POST", "products/" + price.product, { default_price: price.id });
 
 // The customer portal: the number of seats, the card, bills, and cancelling at the end of the month.
 const settings = {
@@ -45,11 +53,11 @@ const settings = {
 };
 const had = (await stripe("GET", "billing_portal/configurations", { active: true, limit: 100 })).data.find(c => c.metadata.plan === "nremote");
 const portal = await stripe("POST", "billing_portal/configurations" + (had ? "/" + had.id : ""), settings);
-console.log(`Ready in Stripe.\n  NREMOTE_PRICE = "${price.id}"\n  PORTAL_URL = "${portal.login_page.url}"`);
+console.log(`Ready in Stripe.\n  NREMOTE_PRODUCT = "${price.product}"\n  PORTAL_URL = "${portal.login_page.url}"`);
 if (live) process.exit(0);
 
 // From here on: a made-up customer in the sandbox. The Worker reads the real sandbox; its report to nRemote is caught here.
-const env = { STRIPE_KEY: key, STRIPE_BASE: process.env.STRIPE_BASE, STRIPE_WEBHOOK_SECRET: randomBytes(16).toString("hex"), NREMOTE_KEY: randomBytes(32).toString("hex"), NREMOTE_PRICE: price.id, PORTAL_URL: "https://billing.stripe.com/p/login/x", SIGNUP: "on", REPORT_URL: "https://report.invalid/" };
+const env = { STRIPE_KEY: key, STRIPE_BASE: process.env.STRIPE_BASE, STRIPE_WEBHOOK_SECRET: randomBytes(16).toString("hex"), NREMOTE_KEY: randomBytes(32).toString("hex"), NREMOTE_PRODUCT: price.product, PORTAL_URL: "https://billing.stripe.com/p/login/x", SIGNUP: "on", REPORT_URL: "https://report.invalid/" };
 let last; const real = globalThis.fetch;
 globalThis.fetch = (url, init) => { if (url !== env.REPORT_URL) return real(url, init); last = JSON.parse(init.body); return Promise.resolve(new Response("{}")); };
 const told = async sub => {
@@ -62,7 +70,7 @@ const told = async sub => {
 let failed = 0;
 const check = (what, ok, got) => { console.log(`${ok ? "ok     " : "FAILED "} ${what}${ok ? "" : ": " + JSON.stringify(got)}`); if (!ok) failed++; };
 
-const r = await worker.fetch(new Request("https://b/subscribe", { method: "POST", headers: { Origin: SITE }, body: JSON.stringify({ plan: "nremote", seats: 3, agreed: plan.agreement }) }), env), page = await r.json();
+const r = await worker.fetch(new Request("https://b/subscribe", { method: "POST", headers: { Origin: SITE }, body: JSON.stringify({ plan: "nremote", seats: 3, agreed: plan.agreement, cents: price.unit_amount, name: "Seat Test", claim: "0".repeat(64) }) }), env), page = await r.json();
 check("sign-up opens Stripe's payment page", r.status === 200 && page.url?.startsWith("https://checkout.stripe.com/"), page);
 
 const customer = await stripe("POST", "customers", { name: "nRemote seat test", email: "seat-test@example.com", payment_method: "pm_card_visa", invoice_settings: { default_payment_method: "pm_card_visa" } });
