@@ -11,7 +11,7 @@ const SITE = {
   billing: "",
   // Address of the chat Worker (the CRM's wrangler.chat.jsonc).
   // Leave it empty ("") and no page has a chat box.
-  chat: "",
+  chat: "https://nonfinite-chat.nonfinite.workers.dev",
   pay: {
     "m1g2g": "",
     "m675-a": "",
