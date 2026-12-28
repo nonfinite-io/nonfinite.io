@@ -12,7 +12,7 @@ simple = { limit = 10, period = 60 }
 # "on" opens sign-up, once STRIPE_KEY and PORTAL_URL are both set.
 SIGNUP = "off"
 PORTAL_URL = ""
-NREMOTE_PRICE = ""
+NREMOTE_PRODUCT = ""
 ALLOWED_ORIGINS = "https://nonfinite.io,https://www.nonfinite.io"
 
 # The Stripe key is a secret, never put it in this file:
