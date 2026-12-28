@@ -82,65 +82,98 @@ const SITE = {
     });
   });
 
-  // Subscription sign-up (nRemote seats). The request form stays until the Worker says sign-up is open.
-  const planForm = document.querySelector("form[data-plan]");
-  if (planForm && SITE.billing) {
+  // Subscription sign-up (nRemote seats): pick the seats, accept the agreement on its page, pay at Stripe, then set up the
+  // sign-in. Until the Worker says sign-up is open there's a request form instead. The price is Stripe's, from the Worker.
+  const planForm = document.querySelector("form[data-plan]"), acceptForm = document.querySelector("form[data-accept]"), seatForm = planForm || acceptForm;
+  if (seatForm && SITE.billing) {
     const $ = sel => document.querySelector(sel);
-    const note = planForm.querySelector(".note"), button = planForm.querySelector("[type=submit]");
-    const api = async (path, init) => {
-      const r = await fetch(SITE.billing + path, { signal: AbortSignal.timeout(15000), ...init });
-      const body = await r.json();
-      if (!r.ok) throw Object.assign(new Error(body.error), { shown: true });
-      return body;
+    const note = seatForm.querySelector(".note"), button = seatForm.querySelector("[type=submit]"), seats = seatForm.elements.seats;
+    const dollars = cents => "$" + (cents % 100 ? (cents / 100).toFixed(2) : cents / 100);
+    const api = async (path, body) => {
+      const r = await fetch(SITE.billing + path, { signal: AbortSignal.timeout(20000), ...(body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}) });
+      const got = await r.json();
+      if (!r.ok) throw Object.assign(new Error(got.error), { shown: true, status: r.status, cents: got.cents });
+      return got;
     };
-    let attempt = crypto.randomUUID();
+    const key = "nremote-claim";  // the secret that shows this browser is the one that paid
+    let attempt = crypto.randomUUID(), cents = 0;
+    const price = now => {
+      cents = now;
+      document.querySelectorAll("[data-seat-price]").forEach(e => { e.textContent = dollars(cents); });
+    };
+    const update = () => {
+      attempt = crypto.randomUUID();
+      const total = seats.validity.valid ? "$" + (cents * seats.valueAsNumber / 100).toFixed(2) : "";
+      seatForm.querySelector("[data-total]").textContent = total || "\u2013";
+      if (!acceptForm) return;
+      acceptForm.querySelector("[data-renews]").textContent = `My card is charged ${total || "the monthly total"} plus tax today and every month until I cancel.`;
+      acceptForm.elements.agreed.checked = false;  // the tick is for this amount only
+    };
+    seats.addEventListener("input", update);
     api("/plans").then(({ open, plans, portal }) => {
-      const plan = plans[planForm.dataset.plan];
-      const portalLink = $("[data-portal]");
-      if (portal) { portalLink.href = portal; portalLink.hidden = false; }
-      if (!open || !plan) return;
-      const seats = planForm.elements.seats, agreed = planForm.elements.agreed;
+      const plan = plans[seatForm.dataset.plan || seatForm.dataset.accept], link = $("[data-portal]");
+      if (portal && link) { link.href = portal; link.hidden = false; }
+      if (!plan) return;
+      price(plan.cents);
+      if (!open) return;
       seats.min = plan.min; seats.max = plan.max;
-      const update = () => {
-        attempt = crypto.randomUUID();
-        const total = seats.validity.valid ? "$" + (plan.cents * seats.valueAsNumber / 100).toFixed(2) : "";
-        planForm.querySelector("[data-total]").textContent = total || "\u2013";
-        planForm.querySelector("[data-renews]").textContent = `My card is charged ${total || "the monthly total"} plus tax today and every month until I cancel.`;
-        agreed.checked = false;  // the tick is for this amount only
-      };
-      seats.addEventListener("input", update);
+      const asked = new URLSearchParams(location.search).get("seats");
+      if (acceptForm && /^\d+$/.test(asked)) seats.value = asked;
       update();
-      planForm.addEventListener("submit", async e => {
-        e.preventDefault();
-        button.disabled = true;
-        note.textContent = "Opening Stripe\u2026";
-        try {
-          const { url } = await api("/subscribe", {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan: planForm.dataset.plan, seats: seats.valueAsNumber, agreed: agreed.value, attempt })
-          });
-          location.href = url;
-        } catch (err) {
-          note.textContent = err.shown ? err.message : `That didn't go through. Try again, or email ${SITE.email}.`;
-          button.disabled = false;
-        }
-      });
-      // Back from Stripe with the browser's Back button: let them try again.
-      addEventListener("pageshow", e => { if (e.persisted) { button.disabled = false; note.textContent = ""; } });
-      $("[data-request]").hidden = true;
-      planForm.hidden = false;
-    }).catch(() => {}).finally(async () => {
-      const id = new URLSearchParams(location.search).get("subscribed");
-      if (!id) return;
+      if (planForm) { $("[data-request]").hidden = true; planForm.hidden = false; return; }
+      $("#accept").hidden = $("[data-accept-hint]").hidden = false;
+    }).catch(() => {}).finally(() => { if (planForm) subscribed(); });
+
+    acceptForm?.addEventListener("submit", async e => {
+      e.preventDefault();
+      button.disabled = true;
+      note.textContent = "Opening Stripe\u2026";
       try {
-        const { paid } = await api("/subscription?session_id=" + encodeURIComponent(id));
-        if (!paid) return;
-        $("[data-subscribed]").hidden = false;
-        planForm.hidden = $("[data-request]").hidden = true;
-      } catch {
-        note.textContent = `I couldn't check your payment just now. If Stripe emailed a receipt, you're subscribed. Questions: ${SITE.email}.`;
+        const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+        let secret = sessionStorage.getItem(key);
+        if (!secret) sessionStorage.setItem(key, secret = hex(crypto.getRandomValues(new Uint8Array(32))));
+        const claim = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)));
+        const { url } = await api("/subscribe", { plan: acceptForm.dataset.accept, seats: seats.valueAsNumber, cents, agreed: acceptForm.elements.agreed.value, name: acceptForm.elements.name.value, claim, attempt });
+        location.href = url;
+      } catch (err) {
+        if (err.cents) { price(err.cents); update(); }
+        note.textContent = err.shown ? err.message : `That didn't go through. Try again, or email ${SITE.email}.`;
+        button.disabled = false;
       }
     });
+    // Back from Stripe with the browser's Back button: let them try again.
+    addEventListener("pageshow", e => { if (e.persisted) { button.disabled = false; note.textContent = ""; } });
+
+    const subscribed = async () => {
+      const id = new URLSearchParams(location.search).get("subscribed"), say = $("[data-setup]"), go = $("[data-setup-link]");
+      if (!id) return;
+      let secret = "";
+      try {
+        secret = sessionStorage.getItem(key) || "";
+        if (!(await api("/subscription?session_id=" + encodeURIComponent(id))).paid) return;
+      } catch {
+        $("[data-request]").insertAdjacentText("beforebegin", `I couldn't check your payment just now. If Stripe emailed a receipt, you're subscribed. Questions: ${SITE.email}.`);
+        return;
+      }
+      $("[data-subscribed]").hidden = false;
+      planForm.hidden = $("[data-request]").hidden = true;
+      if (!secret) return;
+      const later = say.textContent;
+      say.textContent = "Your payment went through, and Stripe is emailing your receipt. Your account is being made. Keep this page open; it takes a minute or so.";
+      for (let i = 0; i < 25; i++) {
+        const { state, url, username } = await api("/claim", { session_id: id, secret }).catch(err => ({ state: err.status === 404 ? "none" : "wait" }));
+        if (state === "ready" && /^https:\/\//.test(url)) {
+          say.textContent = `Your account is ready. Your username is ${username}. Next, set your password and authenticator. The link works for an hour; if it has run out, reload this page.`;
+          go.href = url; go.hidden = false;
+          return;
+        }
+        if (state === "done") { say.textContent = "Your sign-in is set up. Use Log in at the top of this page, or sign in to the nRemote app."; return; }
+        if (state === "held") { say.textContent = `Your payment went through, and Stripe is emailing your receipt. I need to finish setting up your account myself, and I'll email you when it's ready. Questions: ${SITE.email}.`; return; }
+        if (state !== "wait") break;
+        await new Promise(done => setTimeout(done, 8000));
+      }
+      say.textContent = later;
+    };
   }
 
   // Sensor pod configurator: base price plus each ticked option.
